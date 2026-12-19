@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSC 508: an accessibility tree for terminal apps</title>
+<meta name="description" content="OSC 508 is a draft escape sequence protocol that lets terminal programs describe their interface to screen readers and AI agents, alongside every frame they draw.">
+<meta property="og:title" content="OSC 508: an accessibility tree for terminal apps">
+<meta property="og:description" content="A draft protocol that lets terminal programs describe their interface to screen readers and AI agents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://osc508.github.io/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible-next:400,600,700,800|atkinson-hyperlegible-mono:400,700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <header class="wrap bar">
+    <a class="brand" href="/" aria-current="page"><svg class="braille" viewBox="0 0 92 32" aria-hidden="true" fill="currentColor"><circle cx="5" cy="27" r="4"/><circle cx="15" cy="5" r="4"/><circle cx="15" cy="16" r="4"/><circle cx="15" cy="27" r="4"/><circle cx="29" cy="5" r="4"/><circle cx="39" cy="16" r="4"/><circle cx="53" cy="16" r="4"/><circle cx="63" cy="5" r="4"/><circle cx="63" cy="16" r="4"/><circle cx="77" cy="5" r="4"/><circle cx="77" cy="16" r="4"/><circle cx="87" cy="16" r="4"/></svg>OSC 508</a>
+    <nav aria-label="Site"><ul>
+      <li><a href="/spec/">Spec</a></li>
+      <li><a href="https://github.com/osc508">GitHub</a></li>
+    </ul></nav>
+  </header>
+  <div class="wrap hero">
+    <h1>Let terminal apps say what they show</h1>
+    <p>OSC 508 is a draft protocol for terminal programs to describe their interface as they draw it: this is a list, this item is selected, this is a button. Screen readers can read that description. So can AI agents.</p>
+    <p class="cta"><a class="button" href="/spec/">Read the spec</a> <a href="#status">See what exists today</a></p>
+  </div>
+  <div class="paving"></div>
+</div>
+
+<main id="main">
+<section class="demo wrap" aria-labelledby="demo-title">
+  <div class="demo-box">
+    <div class="demo-head">
+      <h2 id="demo-title">One screen, read three ways</h2>
+      <fieldset class="modes needs-js" hidden>
+        <legend class="vh">Protocol</legend>
+        <label><input type="radio" name="mode" value="off"> Cells only</label>
+        <label><input type="radio" name="mode" value="on" checked> With OSC 508</label>
+      </fieldset>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <h3>What you see</h3>
+        <div class="cells">
+          <div id="demo-search"><span aria-hidden="true">┌ Search history ──────────────────────┐
+│ &gt; cargo                    3 results │
+├──────────────────────────────────────┤</span><div id="demo-list" role="listbox" tabindex="0" aria-label="Demo search results" aria-activedescendant="demo-0"><span class="row" role="option" id="demo-0" aria-label="cargo build --release" aria-selected="true">│<span class="fill"> ▸ cargo build --release              </span>│</span><span class="row" role="option" id="demo-1" aria-label="cargo test" aria-selected="false">│<span class="fill">   cargo test                         </span>│</span><span class="row" role="option" id="demo-2" aria-label="cargo fmt" aria-selected="false">│<span class="fill">   cargo fmt                          </span>│</span></div><span aria-hidden="true">└──────────────────────────────────────┘</span></div>
+          <div id="demo-run" class="run" hidden></div>
+        </div>
+        <div class="controls needs-js" hidden>
+          <button type="button" id="demo-up">Move up</button>
+          <button type="button" id="demo-down">Move down</button>
+          <button type="button" id="demo-act" class="act">Activate it as an agent</button>
+        </div>
+        <p class="hint needs-js" hidden>You can also focus the list and use the arrow keys.</p>
+        <p id="demo-status" class="vh" role="status"></p>
+      </div>
+      <div>
+        <h3>What a screen reader can say</h3>
+        <p id="demo-said" class="said">cargo build --release, 1 of 3</p>
+        <h3>What an agent gets</h3>
+        <ul id="demo-tree" class="tree">
+          <li><span>group "Search history"</span><ul>
+            <li><span>searchbox "Search" = "cargo"</span></li>
+            <li><span>status "3 results"</span></li>
+            <li><span>listbox "Results"</span><ul>
+              <li><span class="on">option "cargo build --release" selected</span></li>
+              <li><span>option "cargo test"</span></li>
+              <li><span>option "cargo fmt"</span></li>
+            </ul></li>
+          </ul></li>
+        </ul>
+      </div>
+      <div class="wire needs-js" hidden>
+        <h3>What goes over the wire <span id="demo-wire-note">(this JSON, encoded as base64)</span></h3>
+        <pre id="demo-wire"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part wrap">
+  <h2>The meaning is there, then it gets thrown away</h2>
+  <p class="lede">Terminal programs are full applications now: git clients, file managers, editors, dashboards, coding agents. Each one knows which row is selected and which box takes text. Then it flattens all of that into a grid of characters, and the grid is the only thing that reaches the terminal. OSC 508 sends the structure along with it.</p>
+  <div class="readers">
+    <div>
+      <h3>For people using assistive technology</h3>
+      <p>The terminal passes the tree to the platform’s accessibility API. VoiceOver, NVDA, Orca, braille displays and voice control can then treat a terminal program like any other app, with lists, positions, text fields and buttons they can operate.</p>
+    </div>
+    <div>
+      <h3>For AI agents</h3>
+      <p>An agent gets roles, names and states instead of a screenful of text to interpret. It can activate “cargo test” by name, without counting how many times to press the down arrow.</p>
+    </div>
+  </div>
+  <p class="lede">Both read the same tree, and a program is never told which one is reading. So the work of describing an interface is done once, and everyone it helps benefits. Tests can assert on the same tree too.</p>
+</section>
+
+<section class="part wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><div><h3>The program asks</h3><p>It queries for support in a way that every terminal can safely answer or ignore. If the answer is no, it sends nothing else.</p></div>
+<pre>→ ESC [ ? 2508 $ p
+→ ESC [ c
+← ESC [ ? 2508 ; 2 $ y</pre></li>
+    <li><div><h3>The terminal says when</h3><p>Trees only need to flow when something wants them. Until then, the program doesn’t have to build one.</p></div>
+<pre>→ ESC [ ? 2508 h
+← ESC [ ? 508 ; 2 y</pre></li>
+    <li><div><h3>The tree travels with the frame</h3><p>First the full tree, then only the nodes that changed. Moving a selection takes a few hundred bytes.</p></div>
+<pre>→ ESC ] 508 ; t=update ; … ESC \</pre></li>
+    <li><div><h3>Actions come back</h3><p>When someone activates a node, the program receives it as input and responds as if they had used the keyboard.</p></div>
+<pre>← ESC [ ? 508 ; 4 ; 0 ; 6 ; 1 y</pre></li>
+  </ol>
+</section>
+
+<section class="part wrap">
+  <h2>Designed for the terminals we have</h2>
+  <div class="facts">
+    <div><h3>It goes where the program goes</h3><p>The tree travels in the same byte stream as the output, so it crosses ssh, <code>sudo</code> and containers with nothing extra to set up.</p></div>
+    <div><h3>It fails quietly</h3><p>A terminal without support never receives a tree. Replies use sequences chosen so that existing input parsers don’t mistake them for keys. Where one still would, the spec says so.</p></div>
+    <div><h3>It respects privacy</h3><p>A program learns that something is reading, never what. The spec forbids sending passwords, and forbids logging tree content by default.</p></div>
+    <div><h3>It uses familiar names</h3><p>Roles come from WAI-ARIA and updates work like AccessKit’s, so toolkit authors don’t have to learn a new vocabulary.</p></div>
+  </div>
+</section>
+
+<section class="part wrap" id="status">
+  <h2>What exists today</h2>
+  <p class="lede">OSC 508 is an early draft. Nothing is stable, and this is the best time to disagree with it.</p>
+  <table class="status">
+    <tbody>
+      <tr><th scope="row">Specification</th><td><a href="/spec/">Working draft</a>, with its <a href="/spec/#17-open-questions">open questions</a> listed.</td></tr>
+      <tr><th scope="row">Libraries</th><td>Planned for Rust, Go and TypeScript, shaped to fit frameworks such as Ratatui, Bubble Tea and Ink.</td></tr>
+      <tr><th scope="row">Terminals</th><td>None yet. Work on the first implementation is starting in Box, a macOS terminal.</td></tr>
+      <tr><th scope="row">Multiplexers</th><td>They need to support it themselves, because today’s drop sequences they don’t know. The spec includes a local socket as a way around them.</td></tr>
+      <tr><th scope="row">Input parsers</th><td>crossterm and Ink need small upstream changes before programs built on them can receive everything in-band.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="part wrap">
+  <h2>Where it came from</h2>
+  <div class="prose">
+    <p>Orhun Parmaksız’s <a href="https://blog.orhun.dev/introducing-molerat/">molerat</a> showed that a Rust TUI can publish a semantic tree for screen readers and agents with a small API. Then <a href="https://henry.catalinismith.se/2026/12/18/box-now-has-better-screen-reader-accessibility-than-rex/">a proof of concept in Box</a> carried atuin’s history search from molerat to VoiceOver, which read it as a real list.</p>
+    <p>That demo needed patched copies of everything and a private socket. OSC 508 is the attempt to turn it into something any program and any terminal can share.</p>
+    <p>The number is a nod to Section 508 of the US Rehabilitation Act, which requires federal agencies to make their technology accessible.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Build a terminal, a TUI framework or a screen reader? <a href="https://github.com/osc508">Find the project on GitHub</a>.</p>
+  <p>Set in Atkinson Hyperlegible, drawn by the Braille Institute for low-vision readers.</p>
+</div></footer>
+<script type="module" src="/assets/demo.js"></script>
+</body>
+</html>
