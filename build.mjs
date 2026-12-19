@@ -121,9 +121,7 @@ ${head}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="top">
-  ${header}
-</div>
+${header}
 <div class="wrap spec">
 <nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ul>
 ${toc}
