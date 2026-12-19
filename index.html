@@ -23,19 +23,30 @@
 </header>
 <main id="main" class="wrap home">
 <h1>An accessibility tree for terminal programs</h1>
-<p>OSC 508 is a draft escape sequence protocol. It lets a terminal program describe its interface alongside each frame it draws, so that screen readers and AI agents can work with lists, text fields and buttons instead of a grid of characters.</p>
-<p>For example, a program that draws this:</p>
-<pre class="art" role="img" aria-label="A search box containing “cargo”, above two results. The second, “cargo test”, is marked with an arrow.">&gt; cargo
-  cargo build
-▸ cargo test</pre>
-<p>could also send this, encoded as JSON:</p>
+<p>OSC 508 is a draft escape sequence protocol that lets a terminal program describe its interface using semantics similar to ARIA alongside each frame it draws. OSC 508 support enables screen readers and AI agents to work with lists, text fields and buttons instead of a grid of characters.</p>
+<p>For example, a program with OSC 508 support that draws the following TUI:</p>
+<pre class="art" role="img" aria-label="A search box containing “cargo”, above two results. The second, “cargo test”, is marked with an arrow.">
+┌─ Search commands ─────────────────────────┐
+│                                           │
+│  Search: [ cargo█                    ]    │
+│                                           │
+│  ┌─ Results (2) ───────────────────────┐  │
+│  │                                     │  │
+│  │    cargo build                      │  │
+│  │  ❯ cargo test              ◀        │  │
+│  │                                     │  │
+│  └─────────────────────────────────────┘  │
+│                                           │
+└───────────────────────────────────────────┘
+</pre>
+<p>would also send this, encoded as JSON:</p>
 <pre>searchbox "Search", value "cargo"
 listbox "Results"
   option "cargo build"
   option "cargo test", selected</pre>
-<p>The terminal passes the tree on, and sends actions such as “click” back to the program.</p>
+<p>A terminal emulator with OSC 508 support in turn makes that accessibility tree available to assistive technologies and forwards actions, such as clicks, back to the program.</p>
 <h2>Status</h2>
-<p>This is an early draft and nothing is stable. No terminal supports it yet. Libraries for Rust, Go and TypeScript are planned. <a href="/spec/">Read the spec</a>, including its <a href="/spec/#17-open-questions">open questions</a>.</p>
+<p>This is an early draft and a work in progress.
 </main>
 </body>
 </html>
