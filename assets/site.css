@@ -36,6 +36,7 @@ pre { margin: 0; background: var(--panel); padding: .9rem 1.1rem; overflow-x: au
 
 .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.25rem; }
 .brand { font-weight: 600; text-decoration: none; color: inherit; }
+.brand img { width: auto; height: 1.6em; margin-right: .5em; vertical-align: -.5em; }
 .bar ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
 .bar li [aria-current] { color: inherit; text-decoration: none; }
 
