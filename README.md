@@ -2,20 +2,9 @@
 
 The website for OSC 508, a draft protocol that lets terminal programs send an accessibility tree to the terminal.
 
-- `index.html` is the landing page.
-- `spec/osc508.md` is the specification. `spec/index.html` is generated from it.
+`index.html` is the landing page. The specification lives in [osc508/spec](https://github.com/osc508/spec), whose `gh-pages` branch is served at [osc508.github.io/spec](https://osc508.github.io/spec/). That page uses this site's `assets/site.css` and `assets/favicon.svg`, and has a copy of the header.
 
-## Updating the spec
-
-Edit `spec/osc508.md`, then run:
-
-```
-node build.mjs
-```
-
-Commit both files. The build needs Node and nothing else. It stops if a link or a `§` reference points to a section that doesn't exist. `node build.mjs --check` fails if the page is out of date.
-
-The header is shared: the build copies it from `index.html`, so rebuild after changing it.
+Don't add a `spec` folder here: the spec repository's page is served at that path.
 
 ## Previewing
 
