@@ -6,6 +6,8 @@ The website for OSC 508, a draft protocol that lets terminal programs send an ac
 
 Don't add a `spec` folder here: the spec repository's page is served at that path.
 
+Browsers keep `assets/site.css` for a while. When you change it, raise the `?v=` number in `index.html` and in the spec repository's `build.mjs`, so nobody gets new pages with old styles.
+
 ## Previewing
 
 ```
