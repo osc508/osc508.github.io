@@ -12,7 +12,7 @@
 <link rel="icon" href="/assets/tab-icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/tab-icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
 <h1>An accessibility tree for terminal programs</h1>
 <p>OSC 508 is a draft escape sequence protocol that lets a terminal program describe its interface using semantics similar to ARIA alongside each frame it draws. OSC 508 support enables screen readers and AI agents to work with lists, text fields and buttons instead of a grid of characters.</p>
 <p>For example, a program with OSC 508 support that draws the following TUI:</p>
-<pre class="art" role="img" aria-label="A search box containing “cargo”, above two results. The second, “cargo test”, is marked with an arrow.">
+<div class="scroll" tabindex="0" role="region" aria-label="Example interface"><pre class="art" role="img" aria-label="A search box containing “cargo”, above two results. The second, “cargo test”, is marked with an arrow.">
 ┌─ Search commands ─────────────────────────┐
 │                                           │
 │  Search: [ cargo█                    ]    │
@@ -41,7 +41,7 @@
 │  └─────────────────────────────────────┘  │
 │                                           │
 └───────────────────────────────────────────┘
-</pre>
+</pre></div>
 <p>would also send this, encoded as JSON:</p>
 <pre>searchbox "Search", value "cargo"
 listbox "Results"
