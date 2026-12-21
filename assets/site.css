@@ -84,7 +84,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .doc pre.art { font: .75rem/1.45 var(--cells); }
 .doc blockquote { margin: 0; padding-left: 1.1rem; border-left: 3px solid var(--line); }
 .doc blockquote p + p { margin-top: .8rem; }
-.doc figure { margin: 0; }
+.doc figure { margin-inline: 0; margin-bottom: 0; }
 .doc figcaption { margin-top: .5rem; padding-left: 1.1rem; color: var(--dim); font-size: .95rem; }
 .doc figcaption::before { content: "— "; }
 .doc table { border-collapse: collapse; font-size: .97rem; line-height: 1.45; min-width: 34rem; }
