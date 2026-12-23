@@ -1,8 +1,9 @@
 // Every link within the site has to lead to a file, and to a heading if it names one.
 // /rust/, /go/ and /typescript/ are other repositories' sites on the same address.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
-const pages = ["/", "/spec/"], elsewhere = /^\/(rust|go|typescript)\//;
+const pages = readdirSync("out", { recursive: true }).filter((f) => /(^|\/)index\.html$/.test(f) && !/^(404|_)/.test(f)).map((f) => `/${f.slice(0, -"index.html".length)}`);
+const elsewhere = /^\/(rust|go|typescript)\//;
 const html = new Map(pages.map((p) => [p, readFileSync(`out${p}index.html`, "utf8")]));
 const bad = [];
 let count = 0;
@@ -20,4 +21,4 @@ if (bad.length) {
   console.error(`Broken links:\n${bad.join("\n")}`);
   process.exit(1);
 }
-console.log(`All ${count} links within the site work`);
+console.log(`${pages.length} pages, and all ${count} links between them work`);

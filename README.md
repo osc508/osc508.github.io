@@ -11,7 +11,7 @@ npm run build    # writes out/, and checks every link
 ```
 
 - `content/landing.html` is the landing page.
-- `content/osc508.md` is a copy of the specification, which is written in [osc508/spec](https://github.com/osc508/spec). Don't edit it here.
+- `content/spec` has a copy of every version of the specification, which is written in [osc508/spec](https://github.com/osc508/spec). Don't edit them here. `/spec/` redirects to the latest, and `/spec/history/` lists them all.
 - `public/assets/site.css` styles the whole site. The library docs at `/rust/`, `/go/` and `/typescript/` use it and the icons beside it too, so keep them at the same address. When you change it, raise the `?v=` number in `app/layout.jsx`, so nobody gets new pages with old styles.
 
 ## Publishing a new version of the spec
@@ -22,4 +22,4 @@ Tag it in osc508/spec, and with that repository checked out beside this one, run
 npm run update-spec 0.3.18
 ```
 
-Then commit and push.
+That adds the version and makes it the latest, so the ones before it get a notice that they're outdated. Then commit and push.
