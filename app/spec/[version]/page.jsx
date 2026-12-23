@@ -14,6 +14,8 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description: "The draft specification of OSC 508, a protocol for terminal programs to send a semantic tree of their interface to the terminal.",
+    // Keeps outdated versions out of search results.
+    robots: version === latest ? undefined : "noindex",
     openGraph: { title, type: "article", url: `/spec/${version}/` },
   };
 }
