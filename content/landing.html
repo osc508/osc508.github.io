@@ -1,30 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OSC 508</title>
-<meta name="description" content="A draft escape sequence protocol that lets terminal programs describe their interface to screen readers and AI agents.">
-<meta property="og:title" content="OSC 508">
-<meta property="og:description" content="A draft escape sequence protocol that lets terminal programs describe their interface to screen readers and AI agents.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://osc508.github.io/">
-<link rel="icon" href="/assets/tab-icon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="/assets/tab-icon.svg" sizes="any" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=6">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap bar">
-  <a class="brand" href="/" aria-current="page"><img src="/assets/logo.svg" alt="" width="33" height="27">OSC 508</a>
-  <nav aria-label="Site"><ul>
-    <li><a href="/spec/">Spec</a></li>
-    <li><a href="https://github.com/osc508">GitHub</a></li>
-    <li><a id="stars" class="star" href="https://github.com/osc508/spec"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg>Stars<span class="vh"> for the spec on GitHub</span></span><span class="count" hidden></span></a></li>
-  </ul></nav>
-</header>
-<main id="main" class="wrap home">
 <h1>An accessibility tree for terminal programs</h1>
 <p>OSC 508 is a draft escape sequence protocol that lets a terminal program describe its interface using semantics similar to ARIA alongside each frame it draws. OSC 508 support gives assistive technology such as screen readers access to a semantic tree representation of the UI instead of a grid of characters.</p>
 <p>For example, a program with OSC 508 support that draws the following TUI:</p>
@@ -73,18 +46,3 @@ listbox "Results"
 <p>The OSC 508 spec repo has discussions enabled. Take a look at the <a href="https://github.com/osc508/spec/discussions">open discussions</a>, and <a href="https://github.com/osc508/spec/discussions/new/choose">create a new one</a> if you have something new to bring up.</p>
 <h2>Status</h2>
 <p>This is an early draft and a work in progress.
-</main>
-<script>
-  // Show the spec repository's star count. The button has no count if GitHub doesn't answer.
-  fetch("https://api.github.com/repos/osc508/spec")
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(({ stargazers_count: n }) => {
-      if (!Number.isInteger(n)) return;
-      const count = document.querySelector("#stars .count");
-      count.innerHTML = `<span class="vh">: </span>${n.toLocaleString("en")}`;
-      count.hidden = false;
-    })
-    .catch(() => {});
-</script>
-</body>
-</html>

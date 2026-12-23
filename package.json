@@ -1,0 +1,19 @@
+{
+  "name": "osc508.github.io",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "update-spec": "node scripts/update-spec.mjs",
+    "prepare-files": "node scripts/prepare-files.mjs",
+    "dev": "npm run prepare-files && next dev",
+    "build": "npm run prepare-files && next build && node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

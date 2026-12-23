@@ -2,14 +2,24 @@
 
 The website for OSC 508, a draft protocol that lets terminal programs send an accessibility tree to the terminal.
 
-`index.html` is the landing page. The specification lives in [osc508/spec](https://github.com/osc508/spec), whose `gh-pages` branch is served at [osc508.github.io/spec](https://osc508.github.io/spec/). That page uses this site's `assets/site.css` and the icons in `assets`, and has a copy of the header.
-
-Don't add a `spec` folder here: the spec repository's page is served at that path.
-
-Browsers keep `assets/site.css` for a while. When you change it, raise the `?v=` number in `index.html` and in the spec repository's `build.mjs`, so nobody gets new pages with old styles.
-
-## Previewing
+It's a Next.js site, built to plain files. A push to `main` publishes it.
 
 ```
-python3 -m http.server 5080
+npm ci
+npm run dev      # http://localhost:3000
+npm run build    # writes out/, and checks every link
 ```
+
+- `content/landing.html` is the landing page.
+- `content/osc508.md` is a copy of the specification, which is written in [osc508/spec](https://github.com/osc508/spec). Don't edit it here.
+- `public/assets/site.css` styles the whole site. The library docs at `/rust/`, `/go/` and `/typescript/` use it and the icons beside it too, so keep them at the same address. When you change it, raise the `?v=` number in `app/layout.jsx`, so nobody gets new pages with old styles.
+
+## Publishing a new version of the spec
+
+Tag it in osc508/spec, and with that repository checked out beside this one, run:
+
+```
+npm run update-spec 0.3.18
+```
+
+Then commit and push.
