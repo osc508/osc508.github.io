@@ -33,8 +33,6 @@ pre { margin: 0; background: var(--panel); padding: .9rem 1.1rem; white-space: p
 pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width: 100%; }
 .scroll { overflow-x: auto; }
 .wrap { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
-.skip { position: absolute; left: -999rem; }
-.skip:focus { left: 1rem; top: 1rem; background: var(--ground); padding: .5rem 1rem; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.25rem; }
