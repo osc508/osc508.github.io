@@ -1,5 +1,3 @@
-import { Stars } from "./stars.jsx";
-
 export function Header({ page }) {
   const here = (href) => (page === href ? "page" : undefined);
   return (
@@ -8,7 +6,6 @@ export function Header({ page }) {
       <nav aria-label="Site"><ul>
         <li><a href="/spec/" aria-current={here("/spec/")}>Spec</a></li>
         <li><a href="https://github.com/osc508">GitHub</a></li>
-        {page === "/" && <li><Stars /></li>}
       </ul></nav>
     </header>
   );
