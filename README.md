@@ -10,7 +10,7 @@ npm run dev      # http://localhost:3000
 npm run build    # writes out/, and checks every link
 ```
 
-- `content/landing.html` is the landing page.
+- `content/landing.html` is the landing page. `{latest}` in it becomes the latest version of the spec.
 - `content/spec` has a copy of every version of the specification, which is written in [osc508/spec](https://github.com/osc508/spec). Don't edit them here. `/spec/` redirects to the latest, and `/spec/history/` lists them all.
 - `public/assets/site.css` styles the whole site. The library docs at `/rust/`, `/go/` and `/typescript/` use it and the icons beside it too, so keep them at the same address. When you change it, raise the `?v=` number in `app/layout.jsx`, so nobody gets new pages with old styles.
 
