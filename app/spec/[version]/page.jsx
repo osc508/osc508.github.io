@@ -8,7 +8,9 @@ export const generateStaticParams = () => versions.map((version) => ({ version }
 
 export async function generateMetadata({ params }) {
   const { version } = await params;
-  const title = `${renderSpec(read(version)).title} ${version} (draft)`;
+  // Titles have included the version since 0.3.18.
+  const { title: heading } = renderSpec(read(version));
+  const title = heading.endsWith(` v${version}`) ? heading : `${heading} ${version} (draft)`;
   return {
     title,
     description: "The draft specification of OSC 508, a protocol for terminal programs to send a semantic tree of their interface to the terminal.",

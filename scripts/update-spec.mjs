@@ -12,6 +12,7 @@ if (!/^\d+(\.\d+)+$/.test(version ?? "")) {
 }
 const source = execFileSync("git", ["-C", process.env.SPEC ?? "../spec", "show", `v${version}:osc508.md`], { encoding: "utf8", maxBuffer: 1 << 26 });
 if (!source.includes(`**Revision ${version} `)) throw new Error(`The document tagged v${version} says it's another revision`);
-renderSpec(source, { isNew: true }); // stops at a broken reference
+const { title } = renderSpec(source, { isNew: true }); // stops at a broken reference
+if (!title.endsWith(` v${version}`)) throw new Error(`The title of v${version} names another version: ${title}`);
 writeFileSync(`content/spec/${version}.md`, source);
 console.log(`Added content/spec/${version}.md`);
