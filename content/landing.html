@@ -23,11 +23,17 @@ listbox "Results"
   option "cargo build"
   option "cargo test", selected</pre>
 <p>A terminal emulator with OSC 508 support in turn makes that accessibility tree available to assistive technologies and forwards actions, such as clicks, back to the program.</p>
+<h2 id="demo">Demo</h2>
+<iframe class="video" src="https://www.youtube-nocookie.com/embed/kS7hl6phQD8" title="OSC 508 full demo video" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+<p>This video demos OSC 508 patches for 10 programs and 7 terminal emulators in five different screen readers across Linux, macOS and Windows.</p>
+<p>A screen reader-accessible terminal ecosystem would require OSC 508 support in both terminal emulators and terminal programs. Part of the purpose of the demo is to make it easier for sighted developers to understand the value proposition of OSC 508 in order to hopeully help solve this chicken-and-egg problem. Without OSC 508, the user interactions depicted in the video above would be accompanied by a combination of silence and meaningless chaos in the screen reader announcements (this is the status quo OSC 508 aims to improve upon).</p>
+<p>Screen readers also differ significantly from one another in their behaviour, and the terminal is unfriendly territory for them at the best of times. Experienced accessibility specialists are likely to be somewhat skeptical of any attempt to solve the longstanding TUI accessibility problem. And so another part of the purpose of the video is to serve as proof of the level of care being taken on quality and compatbility. A dozen bugs were fixed in process of making the video itself. And around a quarter of commits on OSC 508-related projects so far at the time of writing relate to compatibility for a specific screen reader.</p>
+
 <h2>Specification</h2>
 <p>Latest version: <a href="/spec/{latest}/">v{latest}</a>. The <a href="/spec/history/">spec's version history</a> is also available.</p>
 <h2>Proof of concept</h2>
 <p>OSC 508 is currently being refined through a series of proofs of concept. This process involves patching in OSC 508 support to well known existing programs and terminal emulators. Identifying <a href="https://github.com/orgs/osc508/discussions/categories/ecosystem-obstacles">ecosystem obstacles</a> as well as <a href="https://github.com/orgs/osc508/discussions/categories/potential-spec-improvements">potential spec improvements</a> is the primary purpose of this.</p>
-<p>Another purpose is to help clarify the value proposition of OSC 508 for the developer community in general and for key stakeholders such as the maintainers of this software in particular. If the user impact of OSC 508 is unclear to you after reading the high-level overview above, the "Before" and "After" screen recordings at the links below will probably help to clarify things.</p>
+<p>Another purpose is to help clarify the technical details of OSC 508 support for the developer community in general and for key stakeholders such as the maintainers of this software in particular.</p>
 <ul>
   <li><a href="https://github.com/osc508/lazygit/pull/1">Lazygit</a></li>
   <li><a href="https://github.com/osc508/ghostty/pull/1">Ghostty</a></li>

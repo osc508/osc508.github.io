@@ -1,6 +1,6 @@
 // A link rather than an import, because the library docs at /rust/, /go/ and /typescript/ use this file too.
 // Browsers keep it for a while, so raise the number when it changes.
-const stylesheet = "/assets/site.css?v=12";
+const stylesheet = "/assets/site.css?v=13";
 
 export const metadata = {
   metadataBase: new URL("https://osc508.github.io"),

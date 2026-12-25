@@ -55,6 +55,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .home .art { font-size: min(.9rem, (100vw - 4.75rem) / 19.5); }
 .home h1 { font-size: 1.75rem; }
 .home h2 { font-size: 1.25rem; margin-top: 2.25rem; }
+.home .video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--panel); }
 
 /* Spec */
 .notice { background: var(--panel); border-left: 5px solid var(--notice); padding: .8rem 1rem; }
