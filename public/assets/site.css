@@ -1,10 +1,13 @@
 :root {
-  --ground: #fff;
-  --panel: #f4f4f4;
-  --text: #222;
-  --dim: #595959;
-  --line: #ccc;
-  --link: #0047a8;
+  /* Lightstar, the light half of Darkstar: https://github.com/henrycatalinismith/darkstar */
+  --ground: #f4f8f1;
+  --panel: #deedee;
+  --text: #1b282d;
+  --dim: #526165;
+  --line: #a9c3cb;
+  --link: #00588d;
+  --heading: #000;
+  --notice: #d53501;
   --mono: ui-monospace, Menlo, Consolas, monospace;
   /* Box-drawing characters need a face that has them all at one width. */
   --cells: Menlo, "DejaVu Sans Mono", Consolas, ui-monospace, monospace;
@@ -12,12 +15,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #1a1a1a;
-    --panel: #262626;
-    --text: #eee;
-    --dim: #b3b3b3;
-    --line: #444;
-    --link: #9cc4ff;
+    /* Darkstar */
+    --ground: #05181d;
+    --panel: #002b36;
+    --text: #d4e5ea;
+    --dim: #87979c;
+    --line: #204a56;
+    --link: #39a8f8;
+    --heading: #fff;
+    --notice: #fe7958;
   }
 }
 * { box-sizing: border-box; }
@@ -25,7 +31,7 @@ html { scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ground); color: var(--text); font: 1.0625rem/1.6 system-ui, sans-serif; }
 a { color: var(--link); text-underline-offset: .15em; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
+h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; margin: 0; }
 p { margin: 0; text-wrap: pretty; }
 code, pre { font-family: var(--mono); }
 pre { margin: 0; background: var(--panel); padding: .9rem 1.1rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; line-height: 1.5; }
@@ -51,7 +57,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .home h2 { font-size: 1.25rem; margin-top: 2.25rem; }
 
 /* Spec */
-.notice { background: var(--panel); border-left: 5px solid #e8850c; padding: .8rem 1rem; }
+.notice { background: var(--panel); border-left: 5px solid var(--notice); padding: .8rem 1rem; }
 .spec { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); padding-top: 1.5rem; }
 .toc { position: sticky; top: 1.5rem; align-self: start; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: .95rem; line-height: 1.35; }
 .toc summary { font-weight: 600; padding-block: .4rem; cursor: pointer; }
