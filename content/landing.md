@@ -1,0 +1,112 @@
+# OSC 508: Terminal Accessibility Tree
+
+OSC 508 is a draft escape sequence protocol that lets a terminal program describe its interface using semantics similar to ARIA alongside each frame it draws. OSC 508 support gives assistive technology such as screen readers access to a semantic tree representation of the UI instead of a grid of characters.
+
+For example, a program with OSC 508 support that draws the following TUI:
+
+<!-- alt: A search box containing “cargo”, above two results. The second, “cargo test”, is marked with an arrow. -->
+```
+┌─ Search commands ───────────┐
+│                             │
+│  Search: [ cargo█        ]  │
+│                             │
+│  ┌─ Results (2) ─────────┐  │
+│  │                       │  │
+│  │    cargo build        │  │
+│  │  ❯ cargo test      ◀  │  │
+│  │                       │  │
+│  └───────────────────────┘  │
+│                             │
+└─────────────────────────────┘
+```
+
+would also send this, encoded as JSON:
+
+```
+combobox "Search",
+  value "cargo",
+  active option "cargo test"
+listbox "Results"
+  option "cargo build"
+  option "cargo test", selected
+```
+
+A terminal emulator with OSC 508 support in turn makes that accessibility tree available to assistive technologies and forwards actions, such as clicks, back to the program.
+
+## Demo
+
+<iframe class="video" src="https://www.youtube-nocookie.com/embed/kS7hl6phQD8" title="OSC 508 full demo video" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+This video demos OSC 508 patches for 10 programs and 7 terminal emulators in five different screen readers across Linux, macOS and Windows.
+
+A screen reader-accessible terminal ecosystem would require OSC 508 support in both terminal emulators and terminal programs. Part of the purpose of the demo is to make it easier for sighted developers to understand the value proposition of OSC 508 in order to hopeully help solve this chicken-and-egg problem. Without OSC 508, the user interactions depicted in the video above would be accompanied by a combination of silence and meaningless chaos in the screen reader announcements (this is the status quo OSC 508 aims to improve upon).
+
+Screen readers also differ significantly from one another in their behaviour, and the terminal is unfriendly territory for them at the best of times. Experienced accessibility specialists are likely to be somewhat skeptical of any attempt to solve the longstanding TUI accessibility problem. And so another part of the purpose of the video is to serve as proof of the level of care being taken on quality and compatbility. A dozen bugs were fixed in process of making the video itself. And around a quarter of commits on OSC 508-related projects so far at the time of writing relate to compatibility for a specific screen reader.
+
+## Specification
+
+Latest version: [v{latest}](/spec/{latest}/). The [spec's version history](/spec/history/) is also available.
+
+## Proof of concept
+
+OSC 508 is currently being refined through a series of proofs of concept. This process involves patching in OSC 508 support to well known existing programs and terminal emulators. Identifying [ecosystem obstacles](https://github.com/orgs/osc508/discussions/categories/ecosystem-obstacles) as well as [potential spec improvements](https://github.com/orgs/osc508/discussions/categories/potential-spec-improvements) is the primary purpose of this.
+
+Another purpose is to help clarify the technical details of OSC 508 support for the developer community in general and for key stakeholders such as the maintainers of this software in particular.
+
+- [Lazygit](https://github.com/osc508/lazygit/pull/1)
+- [Ghostty](https://github.com/osc508/ghostty/pull/1)
+- [fzf](https://github.com/osc508/fzf/pull/1)
+- [Atuin](https://github.com/osc508/atuin/pull/1)
+- [Kitty](https://github.com/osc508/kitty/pull/1)
+- [OpenCode](https://github.com/osc508/opencode/pull/1)
+- [Zellij](https://github.com/osc508/zellij/pull/1)
+- [Ink](https://github.com/osc508/ink/pull/1)
+- [Nanocoder](https://github.com/osc508/nanocoder/pull/1)
+- [wiki-cli](https://github.com/osc508/wiki-cli/pull/1)
+- [GNOME Terminal](https://github.com/osc508/vte/pull/1)
+- [Konsole](https://github.com/osc508/konsole/pull/1)
+- [iTerm2](https://github.com/osc508/iTerm2/pull/1)
+- [Windows Terminal](https://github.com/osc508/windows-terminal/pull/1)
+- [Posting](https://github.com/osc508/posting/pull/1)
+- [dialog](https://github.com/osc508/dialog/pull/1)
+
+## Discussions
+
+The OSC 508 organization has discussions enabled. Take a look at the [open discussions](https://github.com/orgs/osc508/discussions), and [create a new one](https://github.com/orgs/osc508/discussions/new/choose) if you have something new to bring up.
+
+## Status
+
+This is an early draft and a work in progress.
+
+## Language support
+
+Libraries exist for the following languages.
+
+- [Rust](https://github.com/osc508/rust)
+- [Go](https://github.com/osc508/go)
+- [TypeScript](https://github.com/osc508/typescript)
+- [Python](https://github.com/osc508/python)
+- [C](https://github.com/osc508/c)
+
+## Screen reader support
+
+OSC 508 has been tested with JAWS, Narrator and NVDA on Windows, Orca on Linux, and VoiceOver on macOS. Together, these are the main desktop screen readers of the vast majority of respondents to [WebAIM's 2026 screen reader survey](https://webaim.org/projects/screenreadersurvey11/).
+
+## Related
+
+- [The text mode lie: why modern TUIs are a nightmare for accessibility](https://xogium.me/the-text-mode-lie-why-modern-tuis-are-a-nightmare-for-accessibility)\
+  A very impassioned rant that appeared on Lobste.rs in mid 2026.
+- [Mitchell Hashimoto's comment on the Lobste.rs post](https://lobste.rs/s/ifbdw1/text_mode_lie_why_modern_tuis_are#c_awixrd)\
+  "We need the equivalent of ARIA-style annotations but for terminal cells, runs, and regions. No such initiative exists."
+- [fzf#2452: accessibility improvements](https://github.com/junegunn/fzf/issues/2452)\
+  Blind Orca user demonstrating demand for an accessible TUI.
+- [Accessibility of Command Line Interfaces](https://research.google/pubs/accessibility-of-command-line-interfaces/)\
+  Google study from 2021 finding that being text-based doesn't make CLIs accessible, because screen readers need structure to navigate.
+- [molerat](https://github.com/orhun/molerat)\
+  Delivers screen reader accessible TUIs for one language and operating system, but doesn't work for TUIs over SSH as it depends on direct communication between processes on the same machine.
+- [AccessKit](https://github.com/AccessKit/accesskit)\
+  Accessibility infrastructure for UI toolkits. A lot of OSC 508's property set is based on this.
+- [opentui#423: Accessibility](https://github.com/anomalyco/opentui/issues/423)\
+  A discussion of how a TUI framework could support screen readers.
+- [terminal#14342: [Spec] VT Sequence for Screen Reader Control](https://github.com/microsoft/terminal/pull/14342)\
+  A proposed Windows Terminal spec for escape sequences that pause a screen reader's announcements and give it text to speak.
