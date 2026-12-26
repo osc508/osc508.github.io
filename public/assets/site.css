@@ -104,3 +104,14 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
   .toc { position: static; max-height: none; background: var(--panel); margin: 0; padding: .5rem 1rem; }
 }
 @media print { .toc, .bar ul { display: none; } .spec { display: block; } }
+
+/* Examples */
+.example h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+.example li + li { margin-top: .4rem; }
+.example :not(pre) > code { font-size: .9em; background: var(--panel); padding: .08em .3em; }
+.languages [role=tablist] { display: flex; flex-wrap: wrap; }
+.languages [role=tab] { font: inherit; color: var(--text); background: none; border: 0; border-bottom: 3px solid transparent; padding: .4rem .9rem; cursor: pointer; }
+.languages [role=tab]:hover { text-decoration: underline; }
+.languages [role=tab][aria-selected=true] { font-weight: 600; background: var(--panel); border-bottom-color: currentColor; }
+.languages pre { font-size: .8rem; tab-size: 4; }
+@media (forced-colors: active) { .languages [role=tab][aria-selected=true] { border-bottom-color: Highlight; } }

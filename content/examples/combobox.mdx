@@ -1,0 +1,150 @@
+import { Art, Code, Spec } from "../../components/example.jsx";
+
+export const title = "Combobox";
+export const description = "How a combobox works in a terminal program, what its users expect, and how to describe one with OSC 508 in Rust, Go, TypeScript, Python and C.";
+
+# Combobox
+
+A combobox is a text field with a list of suggestions. The user types to narrow the list down, moves through it with the arrow keys, and presses Enter to choose. Terminal programs are full of them: fuzzy finders, shell history search and command palettes are all comboboxes.
+
+This page is a terminal version of W3C's [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) for the web. The roles and most of the behaviour are the same. The biggest difference is what happens to the focus, which is explained below.
+
+The example is a field for choosing a fruit. Here the user has typed “b”:
+
+<Art alt="A field labelled Fruit containing “b”, with the text “3 matches” below it, then a list: Banana, Blackberry and Blueberry. Banana is marked with an arrow.">
+
+```
+Fruit: b█
+3 matches
+> Banana
+  Blackberry
+  Blueberry
+```
+
+</Art>
+
+And this is what the program tells the terminal:
+
+```
+combobox "Fruit", focused
+  value "b", caret at 1, expanded
+  controls listbox "Fruit"
+  active option "Banana"
+status "3 matches"
+listbox "Fruit"
+  option "Banana", 1 of 3, selected
+  option "Blackberry", 2 of 3
+  option "Blueberry", 3 of 3
+```
+
+## What users expect
+
+Screen reader users already know how comboboxes work from the web and from desktop programs. The closer yours is to those, the less they have to learn.
+
+In the text field:
+
+- **Typing** edits the text and updates the list. The first match becomes the current option straight away.
+- **Down** and **Up** go to the next and previous option. If the list is closed, they open it.
+- **Enter** chooses the current option, which puts it in the field and closes the list.
+- **Escape** closes the list and keeps the text. Pressed again, it clears the field.
+
+On an option:
+
+- **Down** and **Up** keep going, and wrap around at the ends.
+- **Enter** chooses the option.
+- **Escape** closes the list and goes back to the field.
+- **Typing**, **Backspace**, **Left** and **Right** go back to the field and do what they normally do there. Nobody should have to leave the list before they can fix a typo.
+
+What a user hears matters as much as what the keys do. They expect to hear each character they type, each option they move to, and how many matches there are. They also need to know when there aren't any.
+
+## Focus and the active descendant
+
+A combobox has two places that matter at the same time: the field that the user types in, and the current option. A screen reader follows one focus, so a combobox needs a way to point at the other place too. That's the active descendant.
+
+On the web, the focus stays on the field the whole time, and `aria-activedescendant` holds the id of the current option. OSC 508 has the same idea in a property called `active`. In the libraries it's `active_descendant`, `activeDescendant` or `ActiveDescendant`, depending on the language.
+
+What's different is that in OSC 508, the focus does move:
+
+- While the user is typing, `focus` is on the field, and `active` names the option that Enter would choose.
+- When the user goes to an option with the arrow keys, `focus` goes to that option.
+- As soon as the user edits the text or moves the caret, `focus` goes back to the field.
+
+This is only about what the program tells the terminal. Your program can keep sending every key to the same place.
+
+### One step at a time
+
+The user types “b”. The field has the focus, so the screen reader says the character. `active` says which option is current.
+
+```
+focus:  combobox "Fruit", value "b"
+active: option "Banana"
+```
+
+They press Down. The focus moves to the next option, and the screen reader reads it.
+
+```
+focus:  option "Blackberry", 2 of 3
+```
+
+They type “l”. The focus is back on the field, the list is shorter, and the first match is current again.
+
+```
+focus:  combobox "Fruit", value "bl"
+active: option "Blackberry"
+```
+
+They press Enter. The list closes, so there's no active option any more.
+
+```
+focus:  combobox "Fruit", value "Blackberry", not expanded
+```
+
+### Why not leave the focus on the field?
+
+That's what the web does, and it's what an earlier draft of OSC 508 recommended. It didn't work well enough in terminals. VoiceOver's cursor went to an option and then stayed there when the user typed again. NVDA and JAWS read out the field's text before every option. Orca said nothing about the options in one of the terminals.
+
+Leaving the focus on the option all the time is worse. Screen readers only echo typing in a focused text field, so users wouldn't hear what they type.
+
+Moving the focus back and forth worked with all four. It has one known drawback: on the first key after an option, NVDA and VoiceOver read the field instead of the character. The rules are in <Spec id="710-current-items-and-filter-lists">§7.10 of the spec</Spec>, and the test results are in <Spec id="appendix-d-implementation-notes">Appendix D</Spec>.
+
+## Roles and properties
+
+The field is a `combobox`:
+
+- `label` is its name. Keep it the same while the program runs, because terminals announce a label that changes.
+- `value` is the text, even when it's empty. A combobox without a value or a caret looks like one that the user can't type in.
+- The caret goes in `sel`, which the libraries call the selection. It counts Unicode code points, not bytes or columns.
+- `expanded` says whether the list is showing.
+- `controls` names the list, while there is one.
+- `active` names the current option, while there is one.
+
+The list is a `listbox` with a `label`, and has an `option` for each suggestion:
+
+- `label` is the suggestion.
+- `selected` is true for the current option.
+- `pos` and `size` are the option's place in the list and the length of the list. In a long list, only send the options that are on screen, but count all of them.
+- `actions` has `click`, so that screen reader users can choose an option without the arrow keys.
+
+The number of matches is a `status`. That asks screen readers to announce it when it changes, without moving the focus.
+
+The field and the options also have `bounds`, which say where they are on screen. Screen readers use them to highlight what they're reading.
+
+## Easy to get wrong
+
+- **Naming options after their row.** Each option needs a key that belongs to the suggestion itself. If the key is the row number, then every option seems to turn into a different one as the list changes.
+- **Leaving `active` behind.** When nothing matches, there's no current option, so leave `active` out and keep the focus on the field.
+- **Always making the first match current.** This example does, and so does fzf. If Enter does something with the user's own text instead, such as running a search, then leave `active` and `selected` out until the user presses an arrow key.
+
+## Example code
+
+This is a whole program in each language. It works in any terminal, and only sends the tree to a terminal that asks for it. The field only takes ASCII, to keep the example short.
+
+### Describing the combobox
+
+This is the part that's about accessibility. It runs after every frame, and turns what's on screen into a tree.
+
+<Code example="combobox" region="describe" label="Language of the description" />
+
+### The whole program
+
+<Code example="combobox" label="Language of the whole program" />
