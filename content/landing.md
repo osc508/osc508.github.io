@@ -34,13 +34,13 @@ A terminal emulator with OSC 508 support in turn makes that accessibility tree a
 
 ## Demo
 
-<iframe class="video" src="https://www.youtube-nocookie.com/embed/kS7hl6phQD8" title="OSC 508 full demo video" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+<iframe class="video" src="https://www.youtube-nocookie.com/embed/CjojAM1xKI0" title="OSC 508 full demo video" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
 
 This video demos OSC 508 patches for 10 programs and 7 terminal emulators in five different screen readers across Linux, macOS and Windows.
 
 A screen reader-accessible terminal ecosystem would require OSC 508 support in both terminal emulators and terminal programs. Part of the purpose of the demo is to make it easier for sighted developers to understand the value proposition of OSC 508 in order to hopeully help solve this chicken-and-egg problem. Without OSC 508, the user interactions depicted in the video above would be accompanied by a combination of silence and meaningless chaos in the screen reader announcements (this is the status quo OSC 508 aims to improve upon).
 
-Screen readers also differ significantly from one another in their behaviour, and the terminal is unfriendly territory for them at the best of times. Experienced accessibility specialists are likely to be somewhat skeptical of any attempt to solve the longstanding TUI accessibility problem. And so another part of the purpose of the video is to serve as proof of the level of care being taken on quality and compatbility. A dozen bugs were fixed in process of making the video itself. And around a quarter of commits on OSC 508-related projects so far at the time of writing relate to compatibility for a specific screen reader.
+Screen readers also differ significantly from one another in their behaviour, and the terminal is unfriendly territory for them at the best of times. Experienced accessibility specialists are likely to be somewhat skeptical of any attempt to solve the longstanding TUI accessibility problem. And so another part of the purpose of the video is to serve as proof of the level of care being taken on quality and compatbility. A dozen bugs were fixed in process of making the first version of this video and 18 more were identified in the resulting transcripts and fixed in the second version. And around a quarter of commits on OSC 508-related projects so far at the time of writing relate to compatibility for a specific screen reader.
 
 ## Specification
 
