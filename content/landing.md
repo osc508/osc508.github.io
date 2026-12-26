@@ -4,8 +4,7 @@ OSC 508 is a draft escape sequence protocol that lets a terminal program describ
 
 For example, a program with OSC 508 support that draws the following TUI:
 
-<!-- alt: A search box containing “cargo”, above two results. The second, “cargo test”, is marked with an arrow. -->
-```
+<pre class="art" role="img" aria-label="A search box containing “cargo”, above two results. The second, “cargo test”, is marked with an arrow.">
 ┌─ Search commands ───────────┐
 │                             │
 │  Search: [ cargo█        ]  │
@@ -18,7 +17,7 @@ For example, a program with OSC 508 support that draws the following TUI:
 │  └───────────────────────┘  │
 │                             │
 └─────────────────────────────┘
-```
+</pre>
 
 would also send this, encoded as JSON:
 
