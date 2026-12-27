@@ -39,14 +39,14 @@ const readers = [
 ];
 
 // A video of the example with each screen reader. A reader without one yet says so, and isn't the one that shows first.
-export function Demos({ example, title }) {
+export function Demos({ example }) {
   const tabs = readers.map(([name, terminal]) => {
     const file = `/assets/examples/${example}/${name.toLowerCase()}`;
     const has = (extension) => existsSync(`public${file}.${extension}`);
     if (!has("mp4")) return { name, panel: <p>This demo isn’t ready yet.</p> };
     return { name, ready: true, panel: (
       <>
-        <video controls preload="metadata" width="960" height="540" src={`${file}.mp4`} poster={`${file}.jpg`} aria-label={`${title} with ${name}`}>
+        <video controls preload="metadata" width="960" height="540" src={`${file}.mp4`} poster={`${file}.jpg`} aria-label={`Demo with ${name}`}>
           {has("vtt") && <track kind="captions" srcLang="en" label="What it says" src={`${file}.vtt`} />}
         </video>
         <p>{name} in {terminal}.</p>
