@@ -24,12 +24,11 @@ function pick(name, tab) {
 }
 
 // As in https://www.w3.org/WAI/ARIA/apg/patterns/tabs/. A tab shows its panel when it gets the focus.
-// Until the reader picks one, the tab at `first` shows.
-export function Tabs({ label, remember, tabs, first = 0 }) {
+// The first one shows until the reader picks another.
+export function Tabs({ label, remember, tabs }) {
   const id = useId();
   const remembered = useSyncExternalStore(subscribe, () => read(remember), () => null);
-  const index = tabs.findIndex(({ name }) => name === remembered);
-  const current = index === -1 ? first : index;
+  const current = Math.max(tabs.findIndex(({ name }) => name === remembered), 0);
 
   function show(tab, index) {
     // A video would go on talking in a hidden panel.

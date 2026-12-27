@@ -6,7 +6,7 @@ import lightstar from "../lib/themes/lightstar.json";
 import { latest } from "../lib/versions.mjs";
 import { Tabs } from "./tabs.jsx";
 
-const languages = [["Rust", "rs"], ["Go", "go"], ["TypeScript", "ts"], ["Python", "py"], ["C", "c"]];
+const languages = [["Python", "py"], ["Rust", "rs"], ["Go", "go"], ["TypeScript", "ts"], ["C", "c"]];
 
 const themes = { light: lightstar, dark: darkstar };
 const plain = lightstar.colors["editor.foreground"];
@@ -31,20 +31,20 @@ export async function Code({ example }) {
 }
 
 const readers = [
-  ["VoiceOver", "Ghostty on macOS"],
   ["NVDA", "Windows Terminal"],
+  ["VoiceOver", "Ghostty on macOS"],
   ["JAWS", "Windows Terminal"],
   ["Narrator", "Windows Terminal"],
   ["Orca", "GNOME Terminal on Linux"],
 ];
 
-// A video of the example with each screen reader. A reader without one yet says so, and isn't the one that shows first.
+// A video of the example with each screen reader. A reader without one yet says so.
 export function Demos({ example }) {
   const tabs = readers.map(([name, terminal]) => {
     const file = `/assets/examples/${example}/${name.toLowerCase()}`;
     const has = (extension) => existsSync(`public${file}.${extension}`);
     if (!has("mp4")) return { name, panel: <p>This demo isn’t ready yet.</p> };
-    return { name, ready: true, panel: (
+    return { name, panel: (
       <>
         <video controls preload="metadata" width="960" height="540" src={`${file}.mp4`} poster={`${file}.jpg`} aria-label={`Demo with ${name}`}>
           {has("vtt") && <track kind="captions" srcLang="en" label="What it says" src={`${file}.vtt`} />}
@@ -53,7 +53,7 @@ export function Demos({ example }) {
       </>
     ) };
   });
-  return <Tabs label="Screen reader" remember="screen-reader" tabs={tabs} first={Math.max(tabs.findIndex(({ ready }) => ready), 0)} />;
+  return <Tabs label="Screen reader" remember="screen-reader" tabs={tabs} />;
 }
 
 // A drawing of a program, which is a code block inside this, with a description of it.
