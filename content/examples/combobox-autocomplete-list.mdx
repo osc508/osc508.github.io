@@ -1,0 +1,32 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Editable Combobox With List Autocomplete";
+export const description = "A combobox for choosing a fruit in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Editable Combobox With List Autocomplete
+
+A field for choosing a fruit. Typing narrows down the list and makes the first match the current option. The arrow keys move through the list, and Enter chooses. It follows the [combobox pattern](/patterns/combobox/), which explains why it works the way it does.
+
+## Demos
+
+<Demos example="combobox-autocomplete-list" title={title} />
+
+## What the terminal gets
+
+This is what the program tells the terminal when the user has typed “b”:
+
+```
+combobox "Fruit", focused
+  value "b", caret at 1, expanded
+  controls listbox "Fruit"
+  active option "Banana"
+status "3 matches"
+listbox "Fruit"
+  option "Banana", 1 of 3, selected
+  option "Blackberry", 2 of 3
+  option "Blueberry", 3 of 3
+```
+
+## Code
+
+<Code example="combobox-autocomplete-list" />

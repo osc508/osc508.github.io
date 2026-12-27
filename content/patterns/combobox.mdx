@@ -23,7 +23,7 @@ This page is a terminal version of W3C's [combobox pattern](https://www.w3.org/W
 
 ## Example
 
-[Fruit Picker](/examples/fruit-picker/) is the combobox in the drawing, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.
+[Editable Combobox With List Autocomplete](/examples/combobox-autocomplete-list/) is the combobox in the drawing, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.
 
 ## What users expect
 
@@ -61,7 +61,7 @@ This is only about what the program tells the terminal. Your program can keep se
 
 ### One step at a time
 
-This is how it goes in the fruit picker. The user types “b”. The field has the focus, so the screen reader says the character. `active` says which option is current.
+This is how it goes in the example. The user types “b”. The field has the focus, so the screen reader says the character. `active` says which option is current.
 
 ```
 focus:  combobox "Fruit", value "b"
@@ -121,4 +121,4 @@ The field and the options also have `bounds`, which say where they are on screen
 
 - **Naming options after their row.** Each option needs a key that belongs to the suggestion itself. If the key is the row number, then every option seems to turn into a different one as the list changes.
 - **Leaving `active` behind.** When nothing matches, there's no current option, so leave `active` out and keep the focus on the field.
-- **Always making the first match current.** The fruit picker does, and so does fzf. If Enter does something with the user's own text instead, such as running a search, then leave `active` and `selected` out until the user presses an arrow key.
+- **Always making the first match current.** The example does, and so does fzf. If Enter does something with the user's own text instead, such as running a search, then leave `active` and `selected` out until the user presses an arrow key.
