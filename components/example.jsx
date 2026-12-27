@@ -30,10 +30,11 @@ export async function Code({ example }) {
   return <Tabs label="Language" remember="language" tabs={tabs} />;
 }
 
+// The most used first: https://webaim.org/projects/screenreadersurvey11/#used
 const readers = [
+  ["JAWS", "Windows Terminal"],
   ["NVDA", "Windows Terminal"],
   ["VoiceOver", "Ghostty on macOS"],
-  ["JAWS", "Windows Terminal"],
   ["Narrator", "Windows Terminal"],
   ["Orca", "GNOME Terminal on Linux"],
 ];
@@ -53,7 +54,7 @@ export function Demos({ example }) {
       </>
     ) };
   });
-  return <Tabs label="Screen reader" remember="screen-reader" tabs={tabs} />;
+  return <Tabs label="Screen reader" remember="screen-reader" tabs={tabs} open="NVDA" />;
 }
 
 // A drawing of a program, which is a code block inside this, with a description of it.
