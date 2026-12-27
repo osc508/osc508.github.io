@@ -119,3 +119,7 @@ OSC 508 has been tested with JAWS, Narrator and NVDA on Windows, Orca on Linux, 
   A discussion of how a TUI framework could support screen readers.
 - [terminal#14342: [Spec] VT Sequence for Screen Reader Control](https://github.com/microsoft/terminal/pull/14342)\
   A proposed Windows Terminal spec for escape sequences that pause a screen reader's announcements and give it text to speak.
+
+## About this page
+
+It's a known issue that this page has started to look a bit like a really long copypasted AI output. It's really not, though. What's happening here is that the kinds of content and documentation necessary for this project are still being worked out in real time. And while that's happening it doesn't make a lot of sense to lock in any particular design. So for now everything's being linked here in one big landing page document. Later once the overall structure starts to become clearer it'll be tidied up.
