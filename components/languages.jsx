@@ -58,9 +58,9 @@ export function Languages({ label, programs }) {
           </button>
         ))}
       </div>
-      {programs.map(({ language, code }, i) => (
+      {programs.map(({ language, html }, i) => (
         <div key={language} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} tabIndex={0} hidden={i !== current}>
-          <pre><code>{code}</code></pre>
+          <pre><code dangerouslySetInnerHTML={{ __html: html }} /></pre>
         </div>
       ))}
     </div>

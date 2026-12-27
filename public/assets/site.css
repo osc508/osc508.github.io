@@ -113,5 +113,6 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
 .languages [role=tab] { font: inherit; color: var(--text); background: none; border: 0; border-bottom: 3px solid transparent; padding: .4rem .9rem; cursor: pointer; }
 .languages [role=tab]:hover { text-decoration: underline; }
 .languages [role=tab][aria-selected=true] { font-weight: 600; background: var(--panel); border-bottom-color: currentColor; }
-.languages pre { font-size: .8rem; tab-size: 4; }
+/* The highlighting's colours have enough contrast on --ground, but not on --panel. */
+.languages pre { font-size: .8rem; tab-size: 4; background: var(--ground); border: 1px solid var(--line); }
 @media (forced-colors: active) { .languages [role=tab][aria-selected=true] { border-bottom-color: Highlight; } }
