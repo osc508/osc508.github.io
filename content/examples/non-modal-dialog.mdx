@@ -1,0 +1,52 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Non-Modal Dialog";
+export const description = "A find and replace dialog that leaves the text behind it usable in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Non-Modal Dialog Example
+
+This non-modal dialog for finding and replacing text in a note follows the [dialog pattern](/patterns/dialog/).
+This example illustrates a dialog that stays open while the user works on what's behind it.
+
+## Demo Video
+
+<Demos example="non-modal-dialog" />
+
+## Modal vs non-modal dialogs
+
+A non-modal dialog is one where the interface outside the dialog can still be reached while the dialog is open.
+
+On the web, calling `show` instead of `showModal` to display a dialog leaves the content outside it reachable. With OSC 508, the program does this by keeping the surrounding UI in the accessibility tree it sends while the dialog is open.
+
+An [example of a modal dialog](/examples/modal-dialog/) is also available.
+
+## Announcing Changes Behind The Dialog
+
+"Find Next" selects a match in the note, but the focus stays on the button. Screen readers follow the focus, so the user wouldn't hear what was found. This example puts the line with the match in a `status` inside the dialog, which is announced without moving the focus.
+
+## Example Code
+
+<Code example="non-modal-dialog" />
+
+## Example OSC 508 Accessibility Tree
+
+When the user has pressed "Find Next", the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Notes"
+  textbox "Note"
+    value "Boil the potatoes in the stock."
+          "Fry the leeks in butter."
+          "Add the leeks to the stock."
+          "Serve with bread."
+    selected "leeks" on line 2
+  dialog "Find and Replace"
+    textbox "Find"
+      value "leeks"
+    textbox "Replace with"
+      value "onions"
+    status "Line 2: Fry the leeks in butter."
+    button "Find Next", focused
+    button "Replace"
+    button "Close"
+```

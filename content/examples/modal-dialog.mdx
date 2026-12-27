@@ -18,6 +18,8 @@ A modal dialog is one where the interface outside the dialog is deliberately mad
 
 On the web, calling `showModal` to display a dialog makes the content outside it inert, so it can't be reached. OSC 508 lacks an equivalent of this, because it's not necessary. As the program has full control of its own description of the UI in the accessibility tree it sends, the surrounding UI can be made unreachable by omitting it from the description while the dialog is open.
 
+An [example of a non-modal dialog](/examples/non-modal-dialog/) is also available.
+
 ## Example Code
 
 <Code example="modal-dialog" />
