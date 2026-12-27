@@ -69,6 +69,14 @@ Another purpose is to help clarify the technical details of OSC 508 support for 
 - [Posting](https://github.com/osc508/posting/pull/1)
 - [dialog](https://github.com/osc508/dialog/pull/1)
 
+## Documentation
+
+Widespread adoption seems unlikely without comprehensive documentation. It's coming.
+
+Before getting around to the easy, obvious things like API docs for the libraries, focus is on the harder, more unknown things. The ongoing work on the proofs of concept is surfacing terminal-specific screen reader accessibility quirks that are documenting.
+
+- [Combobox Pattern](/patterns/combobox/)
+
 ## Discussions
 
 The OSC 508 organization has discussions enabled. Take a look at the [open discussions](https://github.com/orgs/osc508/discussions), and [create a new one](https://github.com/orgs/osc508/discussions/new/choose) if you have something new to bring up.
