@@ -1,0 +1,26 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Button Pattern";
+export const description = "How to deliver an accessible button in a terminal program using OSC 508";
+
+# Button Pattern
+
+A button is a widget that lets the user trigger an action, such as submitting a form, closing a dialog or playing a song.
+
+<Art alt="A button labelled Play, drawn as the word Play between square brackets.">
+
+```
+[ Play ]
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) for the web. The role and the keys are the same: Space and Enter both press the button.
+
+## Examples
+
+- [Button With Changing Label](/examples/button-changing-label/)
+
+## Labels
+
+Terminal programs often draw a button's edges with characters, such as the brackets above. Those characters are decoration, and so is any icon next to the text. Leave them out of the button's label, so that the screen reader says "Play" and nothing else.

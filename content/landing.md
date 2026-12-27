@@ -75,6 +75,7 @@ Widespread adoption seems unlikely without comprehensive documentation. It's com
 
 Before getting around to the easy, obvious things like API docs for the libraries, focus is on the harder, more unknown things. The ongoing work on the proofs of concept is surfacing terminal-specific screen reader accessibility quirks that are documenting.
 
+- [Button Pattern](/patterns/button/)
 - [Combobox Pattern](/patterns/combobox/)
 
 ## Discussions
