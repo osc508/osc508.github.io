@@ -42,6 +42,21 @@ A screen reader-accessible terminal ecosystem would require OSC 508 support in b
 
 Screen readers also differ significantly from one another in their behaviour, and the terminal is unfriendly territory for them at the best of times. Experienced accessibility specialists are likely to be somewhat skeptical of any attempt to solve the longstanding TUI accessibility problem. And so another part of the purpose of the video is to serve as proof of the level of care being taken on quality and compatbility. A dozen bugs were fixed in process of making the first version of this video and 18 more were identified in the resulting transcripts and fixed in the second version. And around a quarter of commits on OSC 508-related projects so far at the time of writing relate to compatibility for a specific screen reader.
 
+## Try it
+
+Ectoplasm is an experimental terminal for trying OSC 508 with your own screen reader. You can install it alongside your usual terminal. It's available for macOS so far. Most programs don't support OSC 508 yet, so there's also a version of fzf, a search tool, that does.
+
+1. Download [Ectoplasm for macOS](https://github.com/osc508/ectoplasm/releases/latest/download/Ectoplasm-macos.zip) and [fzf with OSC 508](https://github.com/osc508/ectoplasm/releases/latest/download/fzf-osc508-macos.zip). Both work on Apple silicon and Intel Macs with macOS 13 or later.
+2. Open both zip files in Finder, unless your browser has already done it.
+3. Move Ectoplasm to your Applications folder.
+4. Open Ectoplasm, and choose Open when macOS asks.
+5. With your screen reader on, type `ls | ~/Downloads/fzf/fzf` and press Return. If macOS asks whether Ectoplasm may use your Downloads folder, choose Allow.
+6. Type to search the files in your home folder, and use the up and down arrow keys to move through the results. Press Escape to leave.
+
+Ectoplasm doesn't update itself. Its [README](https://github.com/osc508/ectoplasm#readme) lists the known problems and explains how to build it for Linux and Windows.
+
+Ectoplasm is based on [Ghostty](https://ghostty.org), but isn't affiliated with or supported by the Ghostty project. Please [report problems to us](https://github.com/osc508/ectoplasm/issues) and not to them.
+
 ## Specification
 
 Latest version: [v{latest}](/spec/{latest}/). The [spec's version history](/spec/history/) is also available.
