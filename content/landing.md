@@ -69,6 +69,7 @@ Another purpose is to help clarify the technical details of OSC 508 support for 
 - [Posting](https://github.com/osc508/posting/pull/1)
 - [dialog](https://github.com/osc508/dialog/pull/1)
 - [ncurses](https://github.com/osc508/ncurses/pull/1)
+- [GhostWin](https://github.com/osc508/ghostwin/pull/1)
 
 ## Documentation
 
