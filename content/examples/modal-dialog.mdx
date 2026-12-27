@@ -1,0 +1,48 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Modal Dialog";
+export const description = "A dialog with a form for a delivery address in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Modal Dialog Example
+
+This modal dialog for adding a delivery address follows the [dialog pattern](/patterns/dialog/).
+This example illustrates a dialog with a form in it.
+
+## Demo Video
+
+<Demos example="modal-dialog" />
+
+## Modal vs non-modal dialogs
+
+A modal dialog is one where the interface outside the dialog is deliberately made unreachable while the dialog is open.
+
+On the web, calling `showModal` to display a dialog makes the content outside it inert, so it can't be reached. OSC 508 lacks an equivalent of this, because it's not necessary. As the program has full control of its own description of the UI in the accessibility tree it sends, the surrounding UI can be made unreachable by omitting it from the description while the dialog is open.
+
+## Example Code
+
+<Code example="modal-dialog" />
+
+## Example OSC 508 Accessibility Tree
+
+When the user has typed a street and moved on to the city, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Checkout"
+  dialog "Add Delivery Address"
+    textbox "Street"
+      value "1 Main St"
+    textbox "City", focused
+      value "", caret at 0
+    textbox "State"
+      value ""
+    textbox "Zip"
+      value ""
+    textbox "Special instructions"
+      value ""
+      described by text "For example, gate code or other information to help the driver find you"
+    text "For example, gate code or other information to help the driver find you"
+    status ""
+    button "Verify Address"
+    button "Add"
+    button "Cancel"
+```

@@ -1,0 +1,37 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Dialog Pattern";
+export const description = "How to deliver an accessible dialog in a terminal program using OSC 508";
+
+# Dialog Pattern
+
+A dialog is a window on top of the rest of a program. While a modal dialog is open, the user can only interact with what's inside it. A non-modal dialog leaves the rest of the program usable.
+
+<Art alt="A line that says 42 commands and a Clear history button, with a dialog titled Clear history? open below them, drawn as a box. In the box are the text “You can't undo this.” and two buttons, Cancel and Clear.">
+
+```
+42 commands
+
+[ Clear history ]
+
+  ┌─ Clear history? ───────────┐
+  │ You can't undo this.       │
+  │                            │
+  │ [ Cancel ] [ Clear ]       │
+  └────────────────────────────┘
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) for the web. The roles and the keys are the same.
+
+## Examples
+
+- [Alert Dialog](/examples/alert-dialog/)
+- [Modal Dialog](/examples/modal-dialog/)
+
+## Focus Management
+
+A modal dialog doesn't need a focus trap in the terminal. Every key press goes to the program, and focus only ever moves where the program puts it.
+
+The part that needs care is the moment a dialog opens. The terminal announces a dialog's title when focus moves into it, and a dialog that opens without the focus isn't announced. So when a dialog takes the focus as it opens, which a modal dialog always should, the first tree with the dialog in it should already have its focus inside the dialog.

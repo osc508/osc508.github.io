@@ -1,0 +1,60 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Alert Dialog";
+export const description = "A dialog that asks for confirmation in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Alert Dialog Example
+
+This dialog for confirming that a history should be cleared follows the [dialog pattern](/patterns/dialog/).
+This example illustrates a dialog whose message is announced when it opens.
+
+## Demo Video
+
+<Demos example="alert-dialog" />
+
+## Announcing The Message
+
+The terminal announces the description of an `alertdialog` along with its title. For an ordinary `dialog`, it announces only the title. There are two ways to give a dialog a description.
+
+This example uses `described_by`, which works like `aria-describedby`. It names the key of the text that holds the message, so the message is in the tree only once.
+
+```tree
+alertdialog "Clear history?"
+  described by text "You can't undo this."
+  text "You can't undo this."
+```
+
+The other way is `description`, which works like `aria-description` and holds the words themselves. It suits a message that should sound different from what's on the screen, such as a summary of a long text.
+
+```tree
+alertdialog "Delete 3 files?"
+  description "2 of them have unsaved changes."
+  text "report.md (unsaved)"
+  text "notes.md (unsaved)"
+  text "todo.md"
+```
+
+## Example Code
+
+<Code example="alert-dialog" />
+
+## Example OSC 508 Accessibility Tree
+
+While the dialog is open, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "History"
+  alertdialog "Clear history?"
+    described by text "You can't undo this."
+    text "You can't undo this."
+    button "Cancel", focused
+    button "Clear"
+```
+
+After it's closed, the button that opened it has the focus again.
+
+```tree
+group "History"
+  text "42 commands"
+  button "Clear history", focused
+```

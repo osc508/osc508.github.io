@@ -77,6 +77,7 @@ Before getting around to the easy, obvious things like API docs for the librarie
 
 - [Button Pattern](/patterns/button/)
 - [Combobox Pattern](/patterns/combobox/)
+- [Dialog Pattern](/patterns/dialog/)
 
 ## Discussions
 
