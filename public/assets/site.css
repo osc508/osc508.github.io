@@ -105,14 +105,16 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
 }
 @media print { .toc, .bar ul { display: none; } .spec { display: block; } }
 
-/* Examples */
+/* Patterns and examples */
 .example h3 { font-size: 1.08rem; margin-top: 1.8rem; }
 .example li + li { margin-top: .4rem; }
 .example :not(pre) > code { font-size: .9em; background: var(--panel); padding: .08em .3em; }
-.languages [role=tablist] { display: flex; flex-wrap: wrap; }
-.languages [role=tab] { font: inherit; color: var(--text); background: none; border: 0; border-bottom: 3px solid transparent; padding: .4rem .9rem; cursor: pointer; }
-.languages [role=tab]:hover { text-decoration: underline; }
-.languages [role=tab][aria-selected=true] { font-weight: 600; background: var(--panel); border-bottom-color: currentColor; }
+.tabs [role=tablist] { display: flex; flex-wrap: wrap; }
+.tabs [role=tab] { font: inherit; color: var(--text); background: none; border: 0; border-bottom: 3px solid transparent; padding: .4rem .9rem; cursor: pointer; }
+.tabs [role=tab]:hover { text-decoration: underline; }
+.tabs [role=tab][aria-selected=true] { font-weight: 600; background: var(--panel); border-bottom-color: currentColor; }
 /* The highlighting's colours have enough contrast on --ground, but not on --panel. */
-.languages pre { font-size: .8rem; tab-size: 4; background: var(--ground); border: 1px solid var(--line); }
-@media (forced-colors: active) { .languages [role=tab][aria-selected=true] { border-bottom-color: Highlight; } }
+.tabs pre { font-size: .8rem; tab-size: 4; background: var(--ground); border: 1px solid var(--line); }
+@media (forced-colors: active) { .tabs [role=tab][aria-selected=true] { border-bottom-color: Highlight; } }
+.tabs video { display: block; width: 100%; height: auto; background: var(--panel); }
+.tabs [role=tabpanel] > p { margin-top: .6rem; color: var(--dim); }

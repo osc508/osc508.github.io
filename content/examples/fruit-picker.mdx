@@ -1,0 +1,36 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Fruit Picker";
+export const description = "A combobox for choosing a fruit in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Fruit Picker
+
+A field for choosing a fruit. Typing narrows down the list, the arrow keys move through it, and Enter chooses. It follows the [combobox pattern](/patterns/combobox/), which explains why it works the way it does.
+
+## Demos
+
+<Demos example="fruit-picker" title={title} />
+
+## What the terminal gets
+
+This is what the program tells the terminal when the user has typed “b”:
+
+```
+combobox "Fruit", focused
+  value "b", caret at 1, expanded
+  controls listbox "Fruit"
+  active option "Banana"
+status "3 matches"
+listbox "Fruit"
+  option "Banana", 1 of 3, selected
+  option "Blackberry", 2 of 3
+  option "Blueberry", 3 of 3
+```
+
+## Code
+
+This is the whole program in each language. It works in any terminal, and only sends the tree to a terminal that asks for it. The field only takes ASCII, to keep the example short.
+
+The part that's about accessibility is `describe`, near the top. It runs after every frame, and turns what's on screen into a tree.
+
+<Code example="fruit-picker" />

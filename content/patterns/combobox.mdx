@@ -1,15 +1,11 @@
-import { Art, Code, Spec } from "../../components/example.jsx";
+import { Art, Spec } from "../../components/example.jsx";
 
-export const title = "Combobox";
-export const description = "How a combobox works in a terminal program, what its users expect, and how to describe one with OSC 508 in Rust, Go, TypeScript, Python and C.";
+export const title = "Combobox Pattern";
+export const description = "How a combobox works in a terminal program, what its users expect, and how to describe one with OSC 508.";
 
-# Combobox
+# Combobox Pattern
 
 A combobox is a text field with a list of suggestions. The user types to narrow the list down, moves through it with the arrow keys, and presses Enter to choose. Terminal programs are full of them: fuzzy finders, shell history search and command palettes are all comboboxes.
-
-This page is a terminal version of W3C's [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) for the web. The roles and most of the behaviour are the same. The biggest difference is what happens to the focus, which is explained below.
-
-The example is a field for choosing a fruit. Here the user has typed “b”:
 
 <Art alt="A field labelled Fruit containing “b”, with the text “3 matches” below it, then a list: Banana, Blackberry and Blueberry. Banana is marked with an arrow.">
 
@@ -23,19 +19,11 @@ Fruit: b█
 
 </Art>
 
-And this is what the program tells the terminal:
+This page is a terminal version of W3C's [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) for the web. The roles and most of the behaviour are the same. The biggest difference is what happens to the focus, which is explained below.
 
-```
-combobox "Fruit", focused
-  value "b", caret at 1, expanded
-  controls listbox "Fruit"
-  active option "Banana"
-status "3 matches"
-listbox "Fruit"
-  option "Banana", 1 of 3, selected
-  option "Blackberry", 2 of 3
-  option "Blueberry", 3 of 3
-```
+## Example
+
+[Fruit Picker](/examples/fruit-picker/) is the combobox in the drawing, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.
 
 ## What users expect
 
@@ -73,7 +61,7 @@ This is only about what the program tells the terminal. Your program can keep se
 
 ### One step at a time
 
-The user types “b”. The field has the focus, so the screen reader says the character. `active` says which option is current.
+This is how it goes in the fruit picker. The user types “b”. The field has the focus, so the screen reader says the character. `active` says which option is current.
 
 ```
 focus:  combobox "Fruit", value "b"
@@ -133,12 +121,4 @@ The field and the options also have `bounds`, which say where they are on screen
 
 - **Naming options after their row.** Each option needs a key that belongs to the suggestion itself. If the key is the row number, then every option seems to turn into a different one as the list changes.
 - **Leaving `active` behind.** When nothing matches, there's no current option, so leave `active` out and keep the focus on the field.
-- **Always making the first match current.** This example does, and so does fzf. If Enter does something with the user's own text instead, such as running a search, then leave `active` and `selected` out until the user presses an arrow key.
-
-## Example code
-
-This is a whole program in each language. It works in any terminal, and only sends the tree to a terminal that asks for it. The field only takes ASCII, to keep the example short.
-
-The part that's about accessibility is `describe`, near the top. It runs after every frame, and turns what's on screen into a tree.
-
-<Code example="combobox" label="Language of the example code" />
+- **Always making the first match current.** The fruit picker does, and so does fzf. If Enter does something with the user's own text instead, such as running a search, then leave `active` and `selected` out until the user presses an arrow key.
