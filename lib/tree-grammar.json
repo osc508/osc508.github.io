@@ -1,0 +1,10 @@
+{
+  "name": "tree",
+  "scopeName": "source.osc508-tree",
+  "patterns": [
+    { "match": "\"[^\"]*\"", "name": "string.quoted.double" },
+    { "match": "\\b(value|caret|controls|active|focused|expanded|selected)\\b", "name": "entity.other.attribute-name" },
+    { "match": "\\b[a-z]+(?= \")", "name": "entity.name.tag" },
+    { "match": "\\b\\d+\\b", "name": "constant.numeric" }
+  ]
+}

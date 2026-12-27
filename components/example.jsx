@@ -1,8 +1,9 @@
 // What the pages in content/patterns and content/examples are made of, besides Markdown.
 import { existsSync, readFileSync } from "node:fs";
-import { codeToTokensWithThemes } from "shiki";
+import { getSingletonHighlighter } from "shiki";
 import darkstar from "../lib/themes/darkstar.json";
 import lightstar from "../lib/themes/lightstar.json";
+import tree from "../lib/tree-grammar.json";
 import { latest } from "../lib/versions.mjs";
 import { Tabs } from "./tabs.jsx";
 
@@ -14,18 +15,26 @@ const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
 // The code as HTML, with colours from the themes that the rest of the site's colours come from.
 async function highlight(code, lang) {
-  const lines = await codeToTokensWithThemes(code, { lang, themes });
+  const highlighter = await getSingletonHighlighter({ langs: [lang], themes: Object.values(themes) });
+  const lines = highlighter.codeToTokensWithThemes(code, { lang: lang.name ?? lang, themes });
   return lines.map((line) => line.map(({ content, variants: { light, dark } }) => {
     if (!content.trim() || light.color.toLowerCase() === plain) return escape(content);
     return `<span style="color:light-dark(${light.color},${dark.color})">${escape(content)}</span>`;
   }).join("")).join("\n");
 }
 
+// A code block in Markdown. One marked as `tree`, which is how we write down what a program tells the terminal, gets colours too.
+export async function Block({ children }) {
+  const { className, children: code } = children.props;
+  if (className !== "language-tree") return <pre>{children}</pre>;
+  return <pre className="code"><code dangerouslySetInnerHTML={{ __html: await highlight(code.trimEnd(), tree) }} /></pre>;
+}
+
 // The example's program in every language, highlighted when the site is built.
 export async function Code({ example }) {
   const tabs = await Promise.all(languages.map(async ([name, extension]) => {
     const code = readFileSync(`content/examples/${example}/${example}.${extension}`, "utf8").trimEnd();
-    return { name, panel: <pre><code dangerouslySetInnerHTML={{ __html: await highlight(code, extension) }} /></pre> };
+    return { name, panel: <pre className="code"><code dangerouslySetInnerHTML={{ __html: await highlight(code, extension) }} /></pre> };
   }));
   return <Tabs label="Language" remember="language" tabs={tabs} />;
 }

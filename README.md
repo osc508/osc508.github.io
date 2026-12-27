@@ -12,7 +12,7 @@ npm run build    # writes out/, and checks every link
 
 - `content/landing.md` is the landing page. `{latest}` in it becomes the latest version of the spec.
 - `content/spec` has a copy of every version of the specification, which is written in [osc508/spec](https://github.com/osc508/spec). Don't edit them here. `/spec/` redirects to the latest, and `/spec/history/` lists them all.
-- `content/patterns` and `content/examples` have the pages under `/patterns/` and `/examples/`, in MDX. A pattern explains how something should work, and links to its examples. An example has a folder of the same name with its program in every language. The page shows those files, so they can be compiled and run as they are. Its demo videos are in `public/assets/examples`.
+- `content/patterns` and `content/examples` have the pages under `/patterns/` and `/examples/`, in MDX. A pattern explains how something should work, and links to its examples. An example has a folder of the same name with its program in every language. The page shows those files, so they can be compiled and run as they are. Its demo videos are in `public/assets/examples`. A code block marked `tree` gets the colours for our way of writing down a tree, from `lib/tree-grammar.json`.
 - `public/assets/site.css` styles the whole site. The library docs at `/rust/`, `/go/` and `/typescript/` use it and the icons beside it too, so keep them at the same address. When you change it, raise the `?v=` number in `app/layout.jsx`, so nobody gets new pages with old styles.
 
 ## Publishing a new version of the spec

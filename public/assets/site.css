@@ -114,7 +114,8 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
 .tabs [role=tab]:hover { text-decoration: underline; }
 .tabs [role=tab][aria-selected=true] { font-weight: 600; background: var(--panel); border-bottom-color: currentColor; }
 /* The highlighting's colours have enough contrast on --ground, but not on --panel. */
-.tabs pre { font-size: .8rem; tab-size: 4; background: var(--ground); border: 1px solid var(--line); }
+.example .code { background: var(--ground); border: 1px solid var(--line); }
+.tabs .code { font-size: .8rem; tab-size: 4; }
 @media (forced-colors: active) { .tabs [role=tab][aria-selected=true] { border-bottom-color: Highlight; } }
 .tabs video { display: block; width: 100%; height: auto; background: var(--panel); }
 .tabs [role=tabpanel] > p { margin-top: .6rem; color: var(--dim); }
