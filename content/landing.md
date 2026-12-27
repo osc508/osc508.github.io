@@ -73,7 +73,7 @@ Another purpose is to help clarify the technical details of OSC 508 support for 
 
 Widespread adoption seems unlikely without comprehensive documentation. It's coming.
 
-Before getting around to the easy, obvious things like API docs for the libraries, focus is on the harder, more unknown things. The ongoing work on the proofs of concept is surfacing terminal-specific screen reader accessibility quirks that are documenting.
+Before getting around to the easy, obvious things like API docs for the libraries, focus is on the harder, more unknown things. The ongoing work on the proofs of concept is surfacing terminal-specific screen reader accessibility quirks that need documenting.
 
 - [Button Pattern](/patterns/button/)
 - [Combobox Pattern](/patterns/combobox/)

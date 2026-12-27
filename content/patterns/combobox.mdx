@@ -33,7 +33,7 @@ Accessibility practitioners with web-centric experience are advised that combobo
 
 In a web-based combobox, focus stays on the text input field at all times. Even when arrowing through the results, a web-based combobox's focus remains on the text input, and the `aria-activedescendant` property is what changes on each arrow keypress.
 
-That approach hasn't tested well in the terminal. Leaving focus in the input field and relying on the active descendant produced unexpected behaviour. It caused NVDA and JAWS to read out the input field's text value in full before every option. It caused VoiceOver's cursor to remain on the active descendant even while typing further text in the input field. And in some terminals it caused Orca to announce nothing for the options.
+That approach hasn't tested well in the terminal. Leaving focus in the input field and relying on the active descendant produced unexpected behaviour. It caused NVDA and JAWS to read out the input field's text value in full before every option. It caused VoiceOver's cursor to remain on the active descendant even while typing further text in the input field. And in one terminal it caused Orca to announce nothing for the options.
 
 The approach that delivered the best results under testing for screen readers in the terminal was to move focus rather than relying on the active descendant. This means that while typing, the input field is focused, and while arrowing through the results, the active result is focused. And when more typing occurs while arrowing through the results, focus must be moved back to the input field.
  
