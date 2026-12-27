@@ -16,6 +16,8 @@ This example illustrates a dialog whose message is announced when it opens.
 
 The terminal announces the description of an `alertdialog` along with its title. For an ordinary `dialog`, it announces only the title. There are two ways to give a dialog a description.
 
+In our tests with Windows Terminal, JAWS read the dialog's title and buttons, but not its message.
+
 This example uses `described_by`, which works like `aria-describedby`. It names the key of the text that holds the message, so the message is in the tree only once.
 
 ```tree
