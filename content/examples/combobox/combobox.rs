@@ -18,22 +18,7 @@ struct Picker {
 }
 
 impl Picker {
-    fn options(&self) -> Vec<&'static str> {
-        let text = self.text.to_lowercase();
-        let matches = |fruit: &&str| self.is_open && fruit.to_lowercase().starts_with(&text);
-        FRUITS.into_iter().filter(matches).collect()
-    }
-
-    fn status(&self) -> String {
-        match self.options().len() {
-            _ if !self.is_open => String::new(),
-            0 => "No matches".into(),
-            1 => "1 match".into(),
-            count => format!("{count} matches"),
-        }
-    }
-
-    // region describe
+    /// Describes the screen to screen readers. Runs after every frame.
     fn describe(&self) -> Tree {
         let shown = self.options();
         let active = shown.get(self.current).copied();
@@ -85,7 +70,21 @@ impl Picker {
             ..Tree::default()
         }
     }
-    // endregion
+
+    fn options(&self) -> Vec<&'static str> {
+        let text = self.text.to_lowercase();
+        let matches = |fruit: &&str| self.is_open && fruit.to_lowercase().starts_with(&text);
+        FRUITS.into_iter().filter(matches).collect()
+    }
+
+    fn status(&self) -> String {
+        match self.options().len() {
+            _ if !self.is_open => String::new(),
+            0 => "No matches".into(),
+            1 => "1 match".into(),
+            count => format!("{count} matches"),
+        }
+    }
 
     fn draw(&self, client: &Client) -> io::Result<()> {
         let mut lines = vec![format!("Fruit: {}", self.text), self.status()];

@@ -5,20 +5,12 @@ import { Languages } from "./languages.jsx";
 
 const languages = [["Rust", "rs"], ["Go", "go"], ["TypeScript", "ts"], ["Python", "py"], ["C", "c"]];
 
-// The example's program in every language, or one region of it:
-// what's between a "region name" comment and the next "endregion" comment.
-export function Code({ example, region, label }) {
-  const programs = languages.map(([language, extension]) => {
-    let lines = readFileSync(`content/examples/${example}/${example}.${extension}`, "utf8").trimEnd().split("\n");
-    if (region) {
-      const start = lines.findIndex((line) => line.includes(` region ${region}`));
-      const end = lines.findIndex((line, i) => i > start && line.includes(" endregion"));
-      if (start < 0 || end < 0) throw new Error(`${example}.${extension} has no region ${region}`);
-      const indent = /^\s*/.exec(lines[start])[0];
-      lines = lines.slice(start + 1, end).map((line) => (line.startsWith(indent) ? line.slice(indent.length) : line));
-    }
-    return { language, code: lines.filter((line) => !/^\s*(\/\/|#|\/\*) (end)?region\b/.test(line)).join("\n").trimEnd() };
-  });
+// The example's program in every language.
+export function Code({ example, label }) {
+  const programs = languages.map(([language, extension]) => ({
+    language,
+    code: readFileSync(`content/examples/${example}/${example}.${extension}`, "utf8").trimEnd(),
+  }));
   return <Languages label={label} programs={programs} />;
 }
 

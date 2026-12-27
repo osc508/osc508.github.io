@@ -18,30 +18,10 @@ static int is_open;
 static int current; /* the option that Enter chooses */
 static int in_list; /* whether the user has moved to it with the arrow keys */
 
-/* Fills in the options that are showing, and returns how many there are. */
-static int options(const char *shown[FRUITS])
-{
-	int i, count = 0;
-	for (i = 0; i < FRUITS; i++)
-		if (is_open && strncasecmp(fruits[i], text, strlen(text)) == 0)
-			shown[count++] = fruits[i];
-	return count;
-}
+static int options(const char *shown[FRUITS]);
+static const char *status(void);
 
-static const char *status(void)
-{
-	static char line[32];
-	const char *shown[FRUITS];
-	int count = options(shown);
-	if (!is_open)
-		return "";
-	if (count == 0)
-		return "No matches";
-	snprintf(line, sizeof line, count == 1 ? "%d match" : "%d matches", count);
-	return line;
-}
-
-/* region describe */
+/* Describes the screen to screen readers. Runs after every frame. */
 static void describe(struct osc508_tree *tree)
 {
 	struct osc508_element *root, *combobox, *listbox, *option;
@@ -80,7 +60,29 @@ static void describe(struct osc508_tree *tree)
 		osc508_set_bounds(option, 0, i + 2, 27, 1);
 	}
 }
-/* endregion */
+
+/* Fills in the options that are showing, and returns how many there are. */
+static int options(const char *shown[FRUITS])
+{
+	int i, count = 0;
+	for (i = 0; i < FRUITS; i++)
+		if (is_open && strncasecmp(fruits[i], text, strlen(text)) == 0)
+			shown[count++] = fruits[i];
+	return count;
+}
+
+static const char *status(void)
+{
+	static char line[32];
+	const char *shown[FRUITS];
+	int count = options(shown);
+	if (!is_open)
+		return "";
+	if (count == 0)
+		return "No matches";
+	snprintf(line, sizeof line, count == 1 ? "%d match" : "%d matches", count);
+	return line;
+}
 
 static void draw(void)
 {

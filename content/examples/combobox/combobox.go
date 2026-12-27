@@ -22,32 +22,7 @@ var (
 	inList  bool // whether the user has moved to it with the arrow keys
 )
 
-func options() []string {
-	var shown []string
-	typed := strings.ToLower(text)
-	for _, fruit := range fruits {
-		if isOpen && strings.HasPrefix(strings.ToLower(fruit), typed) {
-			shown = append(shown, fruit)
-		}
-	}
-	return shown
-}
-
-func status() string {
-	count := len(options())
-	switch {
-	case !isOpen:
-		return ""
-	case count == 0:
-		return "No matches"
-	case count == 1:
-		return "1 match"
-	default:
-		return fmt.Sprintf("%d matches", count)
-	}
-}
-
-// region describe
+// Describes the screen to screen readers. Runs after every frame.
 func describe() osc508.Tree {
 	shown := options()
 	combobox := &osc508.Element{
@@ -92,7 +67,31 @@ func describe() osc508.Tree {
 	return osc508.Tree{Root: root, Focus: focus}
 }
 
-// endregion
+func options() []string {
+	var shown []string
+	typed := strings.ToLower(text)
+	for _, fruit := range fruits {
+		if isOpen && strings.HasPrefix(strings.ToLower(fruit), typed) {
+			shown = append(shown, fruit)
+		}
+	}
+	return shown
+}
+
+func status() string {
+	count := len(options())
+	switch {
+	case !isOpen:
+		return ""
+	case count == 0:
+		return "No matches"
+	case count == 1:
+		return "1 match"
+	default:
+		return fmt.Sprintf("%d matches", count)
+	}
+}
+
 func draw() {
 	lines := []string{"Fruit: " + text, status()}
 	for i, fruit := range options() {

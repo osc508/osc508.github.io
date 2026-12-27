@@ -10,19 +10,7 @@ let isOpen = false
 let current = 0 // the option that Enter chooses
 let inList = false // whether the user has moved to it with the arrow keys
 
-function options(): string[] {
-  if (!isOpen) return []
-  const typed = text.toLowerCase()
-  return fruits.filter((fruit) => fruit.toLowerCase().startsWith(typed))
-}
-
-function status(): string {
-  const count = options().length
-  if (!isOpen) return ""
-  return count === 0 ? "No matches" : count === 1 ? "1 match" : `${count} matches`
-}
-
-// region describe
+// Describes the screen to screen readers. Runs after every frame.
 function describe(): Tree {
   const shown = options()
   const active = shown[current]
@@ -64,7 +52,18 @@ function describe(): Tree {
     focus: inList ? active : "fruit",
   }
 }
-// endregion
+
+function options(): string[] {
+  if (!isOpen) return []
+  const typed = text.toLowerCase()
+  return fruits.filter((fruit) => fruit.toLowerCase().startsWith(typed))
+}
+
+function status(): string {
+  const count = options().length
+  if (!isOpen) return ""
+  return count === 0 ? "No matches" : count === 1 ? "1 match" : `${count} matches`
+}
 
 function draw() {
   const lines = [`Fruit: ${text}`, status()]

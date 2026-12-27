@@ -16,20 +16,7 @@ current = 0  # the option that Enter chooses
 in_list = False  # whether the user has moved to it with the arrow keys
 
 
-def options():
-    if not is_open:
-        return []
-    return [fruit for fruit in FRUIT if fruit.lower().startswith(text.lower())]
-
-
-def status():
-    count = len(options())
-    if not is_open:
-        return ""
-    return "No matches" if count == 0 else "1 match" if count == 1 else f"{count} matches"
-
-
-# region describe
+# Describes the screen to screen readers. Runs after every frame.
 def describe():
     shown = options()
     active = shown[current] if shown else None
@@ -67,7 +54,19 @@ def describe():
         Element("group", key="root", label="Fruit picker", children=children),
         focus=active if in_list else "fruit",
     )
-# endregion
+
+
+def options():
+    if not is_open:
+        return []
+    return [fruit for fruit in FRUIT if fruit.lower().startswith(text.lower())]
+
+
+def status():
+    count = len(options())
+    if not is_open:
+        return ""
+    return "No matches" if count == 0 else "1 match" if count == 1 else f"{count} matches"
 
 
 def draw():
