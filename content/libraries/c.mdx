@@ -1,4 +1,5 @@
 import { Program } from "../../components/example.jsx";
+import { ReferenceLink } from "../../components/reference.jsx";
 
 export const title = "C Library";
 export const description = "How to install the OSC 508 library for C and use it to make a terminal program accessible.";
@@ -42,3 +43,7 @@ cc -o button button.c osc508.c -lm
 Press Space or Enter to press the button, and Ctrl+C to leave. To hear it with a screen reader, run it in a terminal that supports OSC 508, such as [Ectoplasm](/downloads/ectoplasm/).
 
 There are more programs in C in the examples for the [combobox](/patterns/combobox/) and [dialog](/patterns/dialog/) patterns.
+
+## API Reference
+
+Every function and type is described in the <ReferenceLink lang="c" />.

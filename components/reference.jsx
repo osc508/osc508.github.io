@@ -42,6 +42,9 @@ export function Reference({ lang, version, slug }) {
   );
 }
 
+// For a library's own page. It goes to the latest version, whichever that is.
+export const ReferenceLink = ({ lang }) => <a href={url(lang, versions(lang)[0])}>{LANGS[lang]} API reference for version {versions(lang)[0]}</a>;
+
 const Overview = ({ lang, version }) => groups(lang, version).map(({ name, pages }) => (
   <section key={name}>
     <h2 id={name.toLowerCase()}>{name}</h2>
