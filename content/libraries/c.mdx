@@ -1,0 +1,50 @@
+import { Program } from "../../components/example.jsx";
+
+export const title = "C Library";
+export const description = "How to install the OSC 508 library for C and use it to make a terminal program accessible.";
+
+# C Library
+
+This library adds OSC 508 support to terminal programs written in C.
+
+You need a C99 compiler and a POSIX system, such as Linux or macOS. The library works with ncurses or without it.
+
+## Installation
+
+There's no package to install. The library is two files, `osc508.h` and `osc508.c`, which you copy into your program:
+
+```sh
+curl -O https://raw.githubusercontent.com/osc508/c/v0.2.0/osc508.h
+curl -O https://raw.githubusercontent.com/osc508/c/v0.2.0/osc508.c
+```
+
+Compile `osc508.c` along with your own code, and link the maths library with `-lm`.
+
+To update, download both files again from the [newest version](https://github.com/osc508/c/tags).
+
+### With ncurses
+
+ncurses reads the keyboard for you, so it needs to be told [what the terminal's messages start with](https://github.com/osc508/c#with-ncurses).
+
+## Example
+
+This is a whole program with a play and pause button, from the [Button With Changing Label example](/examples/button-changing-label/).
+
+<Program example="button-changing-label" extension="c" />
+
+To run it, save it as `button.c` beside the two files:
+
+```sh
+cc -o button button.c osc508.c -lm
+./button
+```
+
+Press Space or Enter to press the button, and Ctrl+C to leave. To hear it with a screen reader, run it in a terminal that supports OSC 508, such as [Ectoplasm](/ectoplasm/).
+
+There are more programs in C in the examples for the [combobox](/patterns/combobox/) and [dialog](/patterns/dialog/) patterns.
+
+## More
+
+- [Source code and documentation](https://github.com/osc508/c)
+- [osc508.h](https://github.com/osc508/c/blob/main/osc508.h), which explains every type and function
+- [All the libraries](/libraries/)

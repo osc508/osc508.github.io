@@ -97,13 +97,13 @@ This is an early draft and a work in progress.
 
 ## Language support
 
-Libraries exist for the following languages.
+[Libraries](/libraries/) exist for the following languages.
 
-- [Rust](https://github.com/osc508/rust)
-- [Go](https://github.com/osc508/go)
-- [TypeScript](https://github.com/osc508/typescript)
-- [Python](https://github.com/osc508/python)
-- [C](https://github.com/osc508/c)
+- [Rust](/libraries/rust/)
+- [Go](/libraries/go/)
+- [TypeScript](/libraries/typescript/)
+- [Python](/libraries/python/)
+- [C](/libraries/c/)
 
 ## Screen reader support
 

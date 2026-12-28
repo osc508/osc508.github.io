@@ -1,0 +1,47 @@
+import { Program } from "../../components/example.jsx";
+
+export const title = "Go Library";
+export const description = "How to install the OSC 508 library for Go and use it to make a terminal program accessible.";
+
+# Go Library
+
+This library adds OSC 508 support to terminal programs written in Go.
+
+You need Go 1.24 or later. The library has no dependencies, and works with any TUI framework.
+
+## Installation
+
+```sh
+go get github.com/osc508/go
+```
+
+The package is called `osc508`, which doesn't match the end of the module's path, so name it when you import it:
+
+```go
+import osc508 "github.com/osc508/go"
+```
+
+## Example
+
+This is a whole program with a play and pause button, from the [Button With Changing Label example](/examples/button-changing-label/).
+
+<Program example="button-changing-label" extension="go" />
+
+To run it, save it as `main.go` in an empty folder:
+
+```sh
+go mod init player
+go mod tidy
+go run .
+```
+
+Press Space or Enter to press the button, and Ctrl+C to leave. To hear it with a screen reader, run it in a terminal that supports OSC 508, such as [Ectoplasm](/ectoplasm/).
+
+There are more programs in Go in the examples for the [combobox](/patterns/combobox/) and [dialog](/patterns/dialog/) patterns.
+
+## More
+
+- [API documentation](https://osc508.github.io/go/)
+- [Source code](https://github.com/osc508/go)
+- [osc508 on pkg.go.dev](https://pkg.go.dev/github.com/osc508/go)
+- [All the libraries](/libraries/)

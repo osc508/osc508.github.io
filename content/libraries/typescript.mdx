@@ -1,0 +1,47 @@
+import { Program } from "../../components/example.jsx";
+
+export const title = "TypeScript Library";
+export const description = "How to install the OSC 508 library for TypeScript and use it to make a terminal program accessible.";
+
+# TypeScript Library
+
+This library adds OSC 508 support to terminal programs written in TypeScript or JavaScript.
+
+You need Node 22 or later, or Bun. The library works from JavaScript too. It has no dependencies, and works with any TUI framework.
+
+## Installation
+
+With npm:
+
+```sh
+npm install osc508
+```
+
+With Bun:
+
+```sh
+bun add osc508
+```
+
+## Example
+
+This is a whole program with a play and pause button, from the [Button With Changing Label example](/examples/button-changing-label/).
+
+<Program example="button-changing-label" extension="ts" />
+
+To run it, save it as `button.ts` in a project with the library installed. Node runs TypeScript by itself from version 22.18:
+
+```sh
+node button.ts
+```
+
+Press Space or Enter to press the button, and Ctrl+C to leave. To hear it with a screen reader, run it in a terminal that supports OSC 508, such as [Ectoplasm](/ectoplasm/).
+
+There are more programs in TypeScript in the examples for the [combobox](/patterns/combobox/) and [dialog](/patterns/dialog/) patterns.
+
+## More
+
+- [API documentation](https://osc508.github.io/typescript/)
+- [Source code](https://github.com/osc508/typescript)
+- [osc508 on npm](https://www.npmjs.com/package/osc508)
+- [All the libraries](/libraries/)

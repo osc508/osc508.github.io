@@ -1,6 +1,6 @@
 import createMDX from "@next/mdx";
 
-// The pages under /examples/ are MDX, in content/examples.
+// The pages under /patterns/, /examples/ and /libraries/ are MDX, in content.
 const withMDX = createMDX();
 
 // Plain files in out/, which is all that GitHub Pages can serve.

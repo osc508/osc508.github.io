@@ -1,4 +1,4 @@
-// What the pages in content/patterns and content/examples are made of, besides Markdown.
+// What the pages in content/patterns, content/examples and content/libraries are made of, besides Markdown.
 import { existsSync, readFileSync } from "node:fs";
 import { getSingletonHighlighter } from "shiki";
 import darkstar from "../lib/themes/darkstar.json";
@@ -30,12 +30,15 @@ export async function Block({ children }) {
   return <pre className="code"><code dangerouslySetInnerHTML={{ __html: await highlight(code.trimEnd(), tree) }} /></pre>;
 }
 
-// The example's program in every language, highlighted when the site is built.
-export async function Code({ example }) {
-  const tabs = await Promise.all(languages.map(async ([name, extension]) => {
-    const code = readFileSync(`content/examples/${example}/${example}.${extension}`, "utf8").trimEnd();
-    return { name, panel: <pre className="code"><code dangerouslySetInnerHTML={{ __html: await highlight(code, extension) }} /></pre> };
-  }));
+// The example's program in one language, highlighted when the site is built.
+export async function Program({ example, extension }) {
+  const code = readFileSync(`content/examples/${example}/${example}.${extension}`, "utf8").trimEnd();
+  return <pre className="code program"><code dangerouslySetInnerHTML={{ __html: await highlight(code, extension) }} /></pre>;
+}
+
+// The same in every language.
+export function Code({ example }) {
+  const tabs = languages.map(([name, extension]) => ({ name, panel: <Program example={example} extension={extension} /> }));
   return <Tabs label="Language" remember="language" tabs={tabs} />;
 }
 

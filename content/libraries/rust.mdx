@@ -1,0 +1,54 @@
+import { Program } from "../../components/example.jsx";
+
+export const title = "Rust Library";
+export const description = "How to install the OSC 508 library for Rust and use it to make a terminal program accessible.";
+
+# Rust Library
+
+This library adds OSC 508 support to terminal programs written in Rust.
+
+You need Rust 1.88 or later. The library works on Linux, macOS and Windows, and with any TUI framework.
+
+## Installation
+
+```sh
+cargo add osc508
+```
+
+### With crossterm
+
+crossterm, which Ratatui uses by default, drops the terminal's OSC 508 messages before your program sees them. Until that changes, use our [patched version](https://github.com/osc508/crossterm/tree/osc508), which passes them on as `Event::Sequence`. Add this to your `Cargo.toml`:
+
+```toml
+[dependencies]
+crossterm = { version = "0.29", features = ["unknown-sequences"] }
+
+[patch.crates-io]
+crossterm = { git = "https://github.com/osc508/crossterm", branch = "osc508" }
+```
+
+Then [pass those events to the client](https://github.com/osc508/rust#with-crossterm).
+
+## Example
+
+This is a whole program with a play and pause button, from the [Button With Changing Label example](/examples/button-changing-label/).
+
+<Program example="button-changing-label" extension="rs" />
+
+It reads the keyboard itself, so it works with the ordinary version of crossterm. To run it, put it in `src/main.rs` in a new project:
+
+```sh
+cargo add osc508 crossterm
+cargo run
+```
+
+Press Space or Enter to press the button, and Ctrl+C to leave. To hear it with a screen reader, run it in a terminal that supports OSC 508, such as [Ectoplasm](/ectoplasm/).
+
+There are more programs in Rust in the examples for the [combobox](/patterns/combobox/) and [dialog](/patterns/dialog/) patterns.
+
+## More
+
+- [API documentation](https://osc508.github.io/rust/)
+- [Source code](https://github.com/osc508/rust)
+- [osc508 on crates.io](https://crates.io/crates/osc508)
+- [All the libraries](/libraries/)
