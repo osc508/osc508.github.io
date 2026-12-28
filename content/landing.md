@@ -50,10 +50,6 @@ Ectoplasm is a Ghostty fork with OSC 508 patched in. It's available to download 
 - [Install fzf](/downloads/fzf/)
 - [Install Posting](/downloads/posting/)
 
-## Specification
-
-Latest version: [v{latest}](/specification/{latest}/). The [spec's version history](/specification/history/) is also available.
-
 ## Proof of concept
 
 OSC 508 is currently being refined through a series of proofs of concept. This process involves patching in OSC 508 support to well known existing programs and terminal emulators. Identifying [ecosystem obstacles](https://github.com/orgs/osc508/discussions/categories/ecosystem-obstacles) as well as [potential spec improvements](https://github.com/orgs/osc508/discussions/categories/potential-spec-improvements) is the primary purpose of this.
