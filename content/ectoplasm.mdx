@@ -50,7 +50,7 @@ sudo apt install git libgtk-4-dev libgtk4-layer-shell-dev libadwaita-1-dev bluep
 Ubuntu 26.04, where the packaged blueprint-compiler is too old, so you build that first:
 
 ```sh
-sudo apt install git libgtk-4-dev libgtk4-layer-shell-dev libadwaita-1-dev meson gettext libxml2-utils
+sudo apt install git libgtk-4-dev libgtk4-layer-shell-dev libadwaita-1-dev meson python3-gi gettext libxml2-utils
 git clone --branch v0.22.2 https://gitlab.gnome.org/GNOME/blueprint-compiler
 cd blueprint-compiler
 meson setup build --prefix="$HOME/.local"
