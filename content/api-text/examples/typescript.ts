@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process"
-import type { Client } from "osc508"
+import { Client, type Action, type Tree } from "osc508"
 
 export function publish(client: Client, draw: () => void, log: (error: Error) => void) {
   // #publish
@@ -25,5 +25,109 @@ export async function suspend(client: Client, editor: string, path: string) {
   await client.suspend()
   spawnSync(editor, [path], { stdio: "inherit" })
   client.resume()
+  // #end
+}
+
+interface App {
+  redraw(): void
+  act(action: Action): void
+  onInput(handle: (input: string) => void): void
+  handleKeys(input: string): void
+  afterDraw(handle: () => void): void
+  tree(): Tree
+  run(): Promise<void>
+}
+
+export async function whole(app: App, log: (error: Error) => void) {
+  // #type.client
+  const client = new Client({
+    name: "myapp",
+    write: (data) => process.stdout.write(data),
+    onDemand: () => app.redraw(),
+    onAction: (action) => app.act(action),
+  })
+  client.start()
+
+  app.onInput((input) => {
+    if (!client.feed(input)) app.handleKeys(input)
+  })
+  app.afterDraw(() => {
+    if (client.wanted) {
+      const error = client.publish(app.tree())
+      if (error) log(error)
+    }
+  })
+
+  await app.run()
+  await client.close()
+  // #end
+}
+
+export function create(app: App) {
+  // #new
+  const client = new Client({
+    name: "myapp",
+    write: (data) => process.stdout.write(data),
+    onDemand: () => app.redraw(),
+    onAction: (action) => app.act(action),
+  })
+  client.start()
+  // #end
+  return client
+}
+
+export function start(client: Client) {
+  // #start
+  process.stdin.setRawMode(true)
+  client.start()
+  // #end
+}
+
+export function feed(client: Client, handleKeys: (input: string) => void) {
+  // #feed
+  process.stdin.setEncoding("utf8")
+  process.stdin.on("data", (input: string) => {
+    if (!client.feed(input)) handleKeys(input)
+  })
+  // #end
+}
+
+export function wanted(client: Client, tree: () => Tree, log: (error: Error) => void) {
+  // #wanted
+  if (client.wanted) {
+    const error = client.publish(tree())
+    if (error) log(error)
+  }
+  // #end
+}
+
+export function clear(client: Client, drawChart: () => void) {
+  // #clear
+  drawChart()
+  client.clear()
+  // #end
+}
+
+export function announce(client: Client, copySelection: () => void) {
+  // #announce
+  copySelection()
+  client.announce("Copied to clipboard")
+  // #end
+}
+
+export async function resume(client: Client, openEditor: () => void, draw: () => void) {
+  // #resume
+  await client.suspend()
+  openEditor()
+  process.stdin.setRawMode(true)
+  client.resume()
+  draw()
+  // #end
+}
+
+export async function close(client: Client) {
+  // #close
+  await client.close()
+  process.stdin.setRawMode(false)
   // #end
 }

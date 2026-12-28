@@ -44,7 +44,7 @@
     "name": "osc508_presentation",
     "short": "osc508_presentation",
     "group": "Types",
-    "concept": "presentation",
+    "concept": "type.presentation",
     "signature": "enum osc508_presentation {\n\tOSC508_PRESENTATION_REPLACE,\n\tOSC508_PRESENTATION_SUPPLEMENT\n};",
     "summary": "What a tree does to the terminal's own text (§11.3).",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L89"
@@ -54,7 +54,7 @@
     "name": "osc508_priority",
     "short": "osc508_priority",
     "group": "Types",
-    "concept": "priority",
+    "concept": "type.priority",
     "signature": "enum osc508_priority {\n\tOSC508_PRIORITY_POLITE,\n\tOSC508_PRIORITY_ASSERTIVE\n};",
     "summary": "How soon an announcement is spoken (§4).",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L95"
@@ -246,7 +246,7 @@
     "group": "Client",
     "concept": "new",
     "signature": "struct osc508_client *osc508_new(int in, int out, const struct osc508_options *);",
-    "summary": "Makes a client that reads the terminal from the file descriptor in, and writes to out.",
+    "summary": "Makes a client.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L319"
   },
   {
@@ -256,7 +256,7 @@
     "group": "Client",
     "concept": "start",
     "signature": "void osc508_start(struct osc508_client *);",
-    "summary": "Asks the terminal whether it supports the protocol.",
+    "summary": "Asks the terminal whether it supports OSC 508.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L325"
   },
   {
@@ -266,7 +266,7 @@
     "group": "Client",
     "concept": "feed",
     "signature": "enum osc508_input osc508_feed(struct osc508_client *, const char *input, size_t length);",
-    "summary": "Takes the program's input, which can be split anywhere, and looks for the terminal's messages in it.",
+    "summary": "Looks for the terminal's messages in your program's input.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L331"
   },
   {
@@ -276,7 +276,7 @@
     "group": "Client",
     "concept": "supported",
     "signature": "int osc508_supported(const struct osc508_client *);",
-    "summary": "1 if the terminal supports the protocol, 0 if not, -1 if it hasn't said.",
+    "summary": "Says whether the terminal supports OSC 508.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L334"
   },
   {
@@ -286,7 +286,7 @@
     "group": "Client",
     "concept": "wanted",
     "signature": "int osc508_wanted(const struct osc508_client *);",
-    "summary": "Whether anything is reading trees.",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L340"
   },
   {
@@ -296,7 +296,7 @@
     "group": "Client",
     "concept": "publish",
     "signature": "enum osc508_error osc508_publish(struct osc508_client *, const struct osc508_tree *);",
-    "summary": "Sends what has changed since the last tree.",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L349"
   },
   {
@@ -306,7 +306,7 @@
     "group": "Client",
     "concept": "clear",
     "signature": "enum osc508_error osc508_clear(struct osc508_client *);",
-    "summary": "Says that there's no tree right now, such as on a screen the program can't describe yet (§4).",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L357"
   },
   {
@@ -316,7 +316,7 @@
     "group": "Client",
     "concept": "announce",
     "signature": "enum osc508_error osc508_announce(struct osc508_client *, const char *text,\n\t\t\t\t   enum osc508_priority);",
-    "summary": "Asks for something to be said that isn't on screen as an element, such as \"Copied to clipboard\" (§4).",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L364"
   },
   {
@@ -326,7 +326,7 @@
     "group": "Client",
     "concept": "suspend",
     "signature": "void osc508_suspend(struct osc508_client *);",
-    "summary": "Ends the session before the program hands the terminal to another, such as an editor, or stops itself (§6.4).",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L373"
   },
   {
@@ -336,7 +336,7 @@
     "group": "Client",
     "concept": "resume",
     "signature": "void osc508_resume(struct osc508_client *);",
-    "summary": "Starts a session again after [`osc508_suspend`](osc508_suspend.md).",
+    "summary": "Starts the session again after [`osc508_suspend`](osc508_suspend.md).",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L375"
   },
   {
@@ -346,7 +346,7 @@
     "group": "Client",
     "concept": "close",
     "signature": "void osc508_close(struct osc508_client *);",
-    "summary": "Ends the session as [`osc508_suspend`](osc508_suspend.md) does, and frees it.",
+    "summary": "Ends the session and frees the client.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L378"
   },
   {

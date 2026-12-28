@@ -4,7 +4,26 @@
 def clear(self) -> None
 ```
 
-Says that there's no tree right now, such as on a screen the program can't describe yet
-(§4). Consumers go back to the terminal's text, and the session goes on, so publish a tree
-again when there is one. It does nothing if the terminal has no tree, or if no one wants
-trees.
+Tells the terminal that your program has no tree for what's on screen now. Screen readers then go back to reading the terminal's text.
+
+Call it when your program shows a screen that it can't describe yet. Without it, a screen reader goes on describing the last screen that you published.
+
+When you have a tree again, call [`Client.publish`](client-publish.md) as usual.
+
+
+
+## Example
+
+```python
+draw_chart()
+client.clear()
+```
+
+## Things to know
+
+- If the terminal has no tree, or nothing is reading trees, it does nothing.
+- To hand the terminal to another program, call [`Client.suspend`](client-suspend.md) instead.
+
+## See also
+
+[`Client.publish`](client-publish.md), [`Client.suspend`](client-suspend.md)

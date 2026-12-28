@@ -21,19 +21,19 @@ Give it the whole tree each time. The library works out what's different from th
 ```c
 draw();
 
-if (osc508_wanted(session)) {
+if (osc508_wanted(client)) {
 	struct osc508_tree *tree = osc508_tree_new();
 	struct osc508_element *list, *item;
 	enum osc508_error error;
 
-	list = osc508_add(tree, NULL, OSC508_LISTBOX, "files");
+	list = osc508_add(tree, NULL, OSC508_ROLE_LISTBOX, "files");
 	list->label = "Files";
-	item = osc508_add(tree, list, OSC508_OPTION, "file:main.c");
+	item = osc508_add(tree, list, OSC508_ROLE_OPTION, "file:main.c");
 	item->label = "main.c, modified";
 	item->selected = OSC508_TRUE;
 	tree->focus = "file:main.c";
 
-	error = osc508_publish(session, tree);
+	error = osc508_publish(client, tree);
 	if (error)
 		log_error(osc508_strerror(error));
 	osc508_tree_free(tree);

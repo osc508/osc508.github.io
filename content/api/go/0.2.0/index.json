@@ -76,7 +76,7 @@
     "group": "Client",
     "concept": "type.client",
     "signature": "type Client struct {\n\t// contains filtered or unexported fields\n}",
-    "summary": "Client is a program's side of a session.",
+    "summary": "Your program's connection to the terminal for OSC 508.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L55"
   },
   {
@@ -86,7 +86,7 @@
     "group": "Client",
     "concept": "new",
     "signature": "func New(out io.Writer, options Options) *Client",
-    "summary": "New makes a client that writes to the terminal through out.",
+    "summary": "Makes a client.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L89"
   },
   {
@@ -96,7 +96,7 @@
     "group": "Client",
     "concept": "announce",
     "signature": "func (c *Client) Announce(text string, priority Priority) error",
-    "summary": "Announce asks for something to be said that isn't on screen as an element, such as \"Copied to clipboard\" (§4).",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L293"
   },
   {
@@ -106,7 +106,7 @@
     "group": "Client",
     "concept": "clear",
     "signature": "func (c *Client) Clear() error",
-    "summary": "Clear says that there's no tree right now, such as on a screen the program can't describe yet (§4).",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L275"
   },
   {
@@ -116,7 +116,7 @@
     "group": "Client",
     "concept": "close",
     "signature": "func (c *Client) Close()",
-    "summary": "Close ends the session.",
+    "summary": "Ends the session for good.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L351"
   },
   {
@@ -126,7 +126,7 @@
     "group": "Client",
     "concept": "feed",
     "signature": "func (c *Client) Feed(input []byte) bool",
-    "summary": "Feed takes the program's input, which can be split anywhere, and looks for the terminal's messages in it.",
+    "summary": "Looks for the terminal's messages in your program's input.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L117"
   },
   {
@@ -136,7 +136,7 @@
     "group": "Client",
     "concept": "publish",
     "signature": "func (c *Client) Publish(tree Tree) error",
-    "summary": "Publish sends what has changed since the last tree.",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L226"
   },
   {
@@ -146,7 +146,7 @@
     "group": "Client",
     "concept": "resume",
     "signature": "func (c *Client) Resume()",
-    "summary": "Resume starts a session again after Suspend.",
+    "summary": "Starts the session again after [`Client.Suspend`](client-suspend.md).",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L336"
   },
   {
@@ -156,7 +156,7 @@
     "group": "Client",
     "concept": "start",
     "signature": "func (c *Client) Start()",
-    "summary": "Start asks the terminal whether it supports the protocol, unless SkipQuery is set.",
+    "summary": "Asks the terminal whether it supports OSC 508.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L95"
   },
   {
@@ -166,7 +166,7 @@
     "group": "Client",
     "concept": "supported",
     "signature": "func (c *Client) Supported() (supported, answered bool)",
-    "summary": "Supported reports whether the terminal supports the protocol, and whether it has answered yet.",
+    "summary": "Says whether the terminal supports OSC 508.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L210"
   },
   {
@@ -176,7 +176,7 @@
     "group": "Client",
     "concept": "suspend",
     "signature": "func (c *Client) Suspend()",
-    "summary": "Suspend ends the session before the program hands the terminal to another, such as an editor, or stops itself (§6.4).",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L324"
   },
   {
@@ -186,7 +186,7 @@
     "group": "Client",
     "concept": "wanted",
     "signature": "func (c *Client) Wanted() bool",
-    "summary": "Wanted reports whether anything is reading trees.",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L218"
   },
   {

@@ -3,7 +3,7 @@ export const LANGS = { rust: "Rust", go: "Go", typescript: "TypeScript", python:
 export const EXT = { rust: "rs", go: "go", typescript: "ts", python: "py", c: "c" };
 const SAME = {
   c: { osc508_tree: "type.tree", osc508_element: "type.element", osc508_error: "type.error", osc508_role: "type.role", osc508_actions: "type.actionname",
-       osc508_action: "type.action", osc508_options: "type.options", osc508_live: "type.live", osc508_state: "type.state", osc508_custom_action: "type.customaction", osc508_input: "type.input" },
+       osc508_action: "type.action", osc508_options: "type.options", osc508_live: "type.live", osc508_priority: "type.priority", osc508_presentation: "type.presentation", osc508_state: "type.state", osc508_custom_action: "type.customaction", osc508_input: "type.input" },
   go: { Errors: "type.error", StateOf: "bool" },
   rust: { "Client::start": "new", "Action::new": "action.new", "Element::new": "element.new" },
   typescript: { "new Client": "new", "new TreeError": "error.new", TreeError: "type.error" },

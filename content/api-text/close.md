@@ -1,0 +1,52 @@
+:::go typescript python
+Ends the session for good. Call it before your program exits, while the terminal is still in raw mode.
+:::
+:::c
+Ends the session and frees the client. Call it before your program exits, while the terminal is still in raw mode.
+:::
+
+The terminal stops showing your program's tree. Without this, its last messages could end up in the shell as if someone had typed them.
+
+:::python
+## Parameters
+
+- `timeout`: How many seconds to wait for the terminal's last messages. 1 if you leave it out. With 0, it doesn't wait.
+:::
+
+## Returns
+
+:::go c
+Nothing. By the time it returns, the terminal has sent its last messages, or a second has passed.
+:::
+:::typescript
+A promise that resolves once the terminal has sent its last messages, or after a second.
+:::
+:::python
+`True` if the terminal has sent its last messages, or `False` if the time ran out first.
+:::
+
+## Example
+
+@example
+
+## Things to know
+
+:::go
+- The terminal's last messages arrive through {feed}, so keep passing input to it from another goroutine until this returns. Otherwise it takes the whole second.
+:::
+:::typescript
+- The terminal's last messages arrive through {feed}, so keep passing input to it until the promise resolves.
+:::
+:::python
+- The terminal's last messages arrive through {feed}, so keep passing input to it from another thread. If your program reads its input on the same thread, pass a `timeout` of 0, and then keep reading input until {drained} is true.
+:::
+:::c
+- It reads the terminal itself while it waits, and drops what it reads, so make sure that nothing else is reading the terminal's input at the time.
+- In an ncurses program, call it before `endwin`.
+- Passing `NULL` does nothing. Don't use the client afterwards.
+:::
+- If your program is only making way for another one, call {suspend} instead.
+
+## See also
+
+{suspend}, {feed}, {start}

@@ -6,7 +6,7 @@
     "group": "Client",
     "concept": "type.client",
     "signature": "class Client",
-    "summary": "A program's side of a session.",
+    "summary": "Your program's connection to the terminal for OSC 508.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L38"
   },
   {
@@ -16,7 +16,7 @@
     "group": "Client",
     "concept": "new",
     "signature": "Client(name: str, write: Callable[[str], object], *, on_demand: Callable[[], object] | None=None, on_action: Callable[[Action], object] | None=None, text_actions: bool=False)",
-    "summary": "Args: name.",
+    "summary": "Makes a client.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L55"
   },
   {
@@ -26,7 +26,7 @@
     "group": "Client",
     "concept": "supported",
     "signature": "@property\ndef supported(self) -> bool | None",
-    "summary": "Whether the terminal supports the protocol, or None if it hasn't answered yet.",
+    "summary": "Says whether the terminal supports OSC 508.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L98"
   },
   {
@@ -36,7 +36,7 @@
     "group": "Client",
     "concept": "wanted",
     "signature": "@property\ndef wanted(self) -> bool",
-    "summary": "Whether anything is reading trees.",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L103"
   },
   {
@@ -46,7 +46,7 @@
     "group": "Client",
     "concept": "start",
     "signature": "def start(self) -> None",
-    "summary": "Asks the terminal whether it supports the protocol.",
+    "summary": "Asks the terminal whether it supports OSC 508.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L107"
   },
   {
@@ -56,7 +56,7 @@
     "group": "Client",
     "concept": "feed",
     "signature": "def feed(self, data: str) -> bool",
-    "summary": "Takes the program's input, which can be split anywhere, and looks for the terminal's messages in it.",
+    "summary": "Looks for the terminal's messages in your program's input.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L115"
   },
   {
@@ -66,7 +66,7 @@
     "group": "Client",
     "concept": "publish",
     "signature": "def publish(self, tree: Tree) -> TreeError | None",
-    "summary": "Sends what has changed since the last tree.",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L194"
   },
   {
@@ -76,7 +76,7 @@
     "group": "Client",
     "concept": "clear",
     "signature": "def clear(self) -> None",
-    "summary": "Says that there's no tree right now, such as on a screen the program can't describe yet (§4).",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L229"
   },
   {
@@ -86,7 +86,7 @@
     "group": "Client",
     "concept": "announce",
     "signature": "def announce(self, text: str, priority: Priority=\"polite\") -> None",
-    "summary": "Asks for something to be said that isn't on screen as an element, such as \"Copied to clipboard\" (§4).",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L241"
   },
   {
@@ -96,7 +96,7 @@
     "group": "Client",
     "concept": "suspend",
     "signature": "def suspend(self, timeout: float=1.0) -> bool",
-    "summary": "Ends the session before the program hands the terminal to another, such as an editor, or stops itself (§6.4).",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L254"
   },
   {
@@ -106,7 +106,7 @@
     "group": "Client",
     "concept": "resume",
     "signature": "def resume(self) -> None",
-    "summary": "Starts a session again after [`Client.suspend`](client-suspend.md).",
+    "summary": "Starts the session again after [`Client.suspend`](client-suspend.md).",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L268"
   },
   {
@@ -126,7 +126,7 @@
     "group": "Client",
     "concept": "drained",
     "signature": "@property\ndef drained(self) -> bool",
-    "summary": "Whether the terminal has answered everything it was asked.",
+    "summary": "Says whether the terminal has answered everything that the client asked it.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_client.py#L285"
   },
   {

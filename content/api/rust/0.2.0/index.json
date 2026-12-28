@@ -26,7 +26,7 @@
     "group": "Client",
     "concept": "type.client",
     "signature": "pub struct Client;",
-    "summary": "A program's side of a session.",
+    "summary": "Your program's connection to the terminal for OSC 508.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L79"
   },
   {
@@ -36,7 +36,7 @@
     "group": "Client",
     "concept": "new",
     "signature": "pub fn start(name: &str) -> Self",
-    "summary": "Asks the terminal whether it supports the protocol, without waiting for the answer.",
+    "summary": "Makes a client and asks the terminal whether it supports OSC 508.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L148"
   },
   {
@@ -46,7 +46,7 @@
     "group": "Client",
     "concept": "probe",
     "signature": "pub fn probe(name: &str) -> (Self, Vec<u8>)",
-    "summary": "Like [`Client::start`](client-start.md), for a program that can't pass its input to [`Client::feed`](client-feed.md).",
+    "summary": "Makes a client for a program that can't pass its input to [`Client::feed`](client-feed.md), such as one whose framework reads the terminal and drops what it doesn't recognise.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L176"
   },
   {
@@ -56,7 +56,7 @@
     "group": "Client",
     "concept": "set-waker",
     "signature": "pub fn set_waker(&self, wake: impl Fn() + Send + Sync + 'static)",
-    "summary": "Sets a callback for when the program has something to do: the terminal wants a tree, so draw a frame and publish it, or an action has arrived.",
+    "summary": "Sets a function to call when the terminal gives your program something to do.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L202"
   },
   {
@@ -66,7 +66,7 @@
     "group": "Client",
     "concept": "feed",
     "signature": "pub fn feed(&self, input: &[u8]) -> bool",
-    "summary": "Takes the program's input, which can be split anywhere, and looks for the terminal's messages in it.",
+    "summary": "Looks for the terminal's messages in your program's input.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L211"
   },
   {
@@ -76,7 +76,7 @@
     "group": "Client",
     "concept": "supported",
     "signature": "pub fn supported(&self) -> Option<bool>",
-    "summary": "Whether the terminal supports the protocol, or `None` if it hasn't answered yet.",
+    "summary": "Says whether the terminal supports OSC 508.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L232"
   },
   {
@@ -86,7 +86,7 @@
     "group": "Client",
     "concept": "wanted",
     "signature": "pub fn wanted(&self) -> bool",
-    "summary": "Whether anything is reading trees.",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L242"
   },
   {
@@ -96,7 +96,7 @@
     "group": "Client",
     "concept": "publish",
     "signature": "pub fn publish(&self, tree: &Tree) -> Result<(), Error>",
-    "summary": "Sends what has changed since the last tree.",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L253"
   },
   {
@@ -106,7 +106,7 @@
     "group": "Client",
     "concept": "clear",
     "signature": "pub fn clear(&self) -> Result<(), Error>",
-    "summary": "Says that there's no tree right now, such as on a screen the program can't describe yet (§4).",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L265"
   },
   {
@@ -116,7 +116,7 @@
     "group": "Client",
     "concept": "announce",
     "signature": "pub fn announce(&self, text: &str, priority: Priority) -> Result<(), Error>",
-    "summary": "Asks for something to be said that isn't on screen as an element, such as \"Copied to clipboard\" (§4).",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L277"
   },
   {
@@ -126,7 +126,7 @@
     "group": "Client",
     "concept": "drain-actions",
     "signature": "pub fn drain_actions(&self) -> Vec<Action>",
-    "summary": "Takes the actions that have arrived.",
+    "summary": "Takes the actions that have arrived since the last call.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L292"
   },
   {
@@ -136,7 +136,7 @@
     "group": "Client",
     "concept": "suspend",
     "signature": "pub fn suspend(&self)",
-    "summary": "Ends the session before the program hands the terminal to another, such as an editor, or stops itself (§6.4).",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L300"
   },
   {
@@ -146,7 +146,7 @@
     "group": "Client",
     "concept": "resume",
     "signature": "pub fn resume(&self)",
-    "summary": "Starts a session again after [`Client::suspend`](client-suspend.md).",
+    "summary": "Starts the session again after [`Client::suspend`](client-suspend.md).",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/client.rs#L308"
   },
   {

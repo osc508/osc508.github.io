@@ -66,9 +66,11 @@ try {
       }
     }
     writeFileSync(join(out, `${item.slug}.md`), tidy(parts) + "\n");
-    const first = (item.doc.split("\n\n")[0].replace(/\s+/g, " ").match(/^.*?[.:](?= [A-Z]|$)/)?.[0] ?? item.doc.split("\n\n")[0].replace(/\s+/g, " ")).replace(/:$/, ".");
+    // The overview has the first sentence.
+    const lead = (full ? own(readFileSync(text, "utf8"), item) : item.doc).trim().split("\n\n")[0].replace(/\s+/g, " ");
+    const first = (lead.match(/^.*?[.:](?= [A-Z]|$)/)?.[0] ?? lead).replace(/:$/, ".");
     return { slug: item.slug, name: item.name, short: item.owner === "Client" && item.name !== "New" ? item.name.replace(/^Client(\.|::)/, "") : item.name, group: group(item), concept: item.concept,
-      signature: item.sig, summary: item.doc ? comment(first, item) : "", source: `https://github.com/osc508/${lang}/blob/${ref}/${item.file}#L${item.line}` };
+      signature: item.sig, summary: full ? first : item.doc ? comment(first, item) : "", source: `https://github.com/osc508/${lang}/blob/${ref}/${item.file}#L${item.line}` };
   });
   writeFileSync(join(out, "index.json"), JSON.stringify(index, null, 2) + "\n");
   mkdirSync(join(target, ".."), { recursive: true });

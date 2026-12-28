@@ -6,7 +6,7 @@
     "group": "Client",
     "concept": "type.client",
     "signature": "class Client",
-    "summary": "A program's side of a session.",
+    "summary": "Your program's connection to the terminal for OSC 508.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L59"
   },
   {
@@ -16,7 +16,7 @@
     "group": "Client",
     "concept": "new",
     "signature": "new Client(options: Options)",
-    "summary": "",
+    "summary": "Makes a client.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L86"
   },
   {
@@ -26,7 +26,7 @@
     "group": "Client",
     "concept": "start",
     "signature": "start(): void",
-    "summary": "Asks the terminal whether it supports the protocol.",
+    "summary": "Asks the terminal whether it supports OSC 508.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L94"
   },
   {
@@ -36,7 +36,7 @@
     "group": "Client",
     "concept": "feed",
     "signature": "feed(input: string): boolean",
-    "summary": "Takes the program's input, which can be split anywhere, and looks for the terminal's messages in it.",
+    "summary": "Looks for the terminal's messages in your program's input.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L105"
   },
   {
@@ -46,7 +46,7 @@
     "group": "Client",
     "concept": "supported",
     "signature": "get supported(): boolean | undefined",
-    "summary": "Whether the terminal supports the protocol, or undefined if it hasn't answered yet.",
+    "summary": "Says whether the terminal supports OSC 508.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L170"
   },
   {
@@ -56,7 +56,7 @@
     "group": "Client",
     "concept": "wanted",
     "signature": "get wanted(): boolean",
-    "summary": "Whether anything is reading trees.",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L175"
   },
   {
@@ -66,7 +66,7 @@
     "group": "Client",
     "concept": "publish",
     "signature": "publish(tree: Tree): TreeError | undefined",
-    "summary": "Sends what has changed since the last tree.",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L185"
   },
   {
@@ -76,7 +76,7 @@
     "group": "Client",
     "concept": "clear",
     "signature": "clear(): void",
-    "summary": "Says that there's no tree right now, such as on a screen the program can't describe yet (§4).",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L217"
   },
   {
@@ -86,7 +86,7 @@
     "group": "Client",
     "concept": "announce",
     "signature": "announce(text: string, priority: Priority = \"polite\"): void",
-    "summary": "Asks for something to be said that isn't on screen as an element, such as \"Copied to clipboard\" (§4).",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L229"
   },
   {
@@ -96,7 +96,7 @@
     "group": "Client",
     "concept": "suspend",
     "signature": "suspend(): Promise<void>",
-    "summary": "Ends the session before the program hands the terminal to another, such as an editor, or stops itself (§6.4).",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L243"
   },
   {
@@ -106,7 +106,7 @@
     "group": "Client",
     "concept": "resume",
     "signature": "resume(): void",
-    "summary": "Starts a session again after [`Client.suspend`](client-suspend.md).",
+    "summary": "Starts the session again after [`Client.suspend`](client-suspend.md).",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L251"
   },
   {
@@ -116,7 +116,7 @@
     "group": "Client",
     "concept": "close",
     "signature": "close(): Promise<void>",
-    "summary": "Ends the session.",
+    "summary": "Ends the session for good.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L261"
   },
   {

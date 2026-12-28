@@ -1,0 +1,29 @@
+Makes a client for a program that can't pass its input to {feed}, such as one whose framework reads the terminal and drops what it doesn't recognise. If your program can pass its input on, use {new} instead.
+
+This waits for the terminal's answer, for up to half a second. Call it before anything else starts reading the terminal's input.
+
+## Parameters
+
+- `name`: Your program's name, as people should hear it.
+
+## Returns
+
+The client, and any other input that arrived while it waited. Someone typed that before your program was ready, so handle it as usual.
+
+## Example
+
+@example
+
+## What's different without input
+
+- {wanted} is true whenever the terminal supports OSC 508, because the client can't hear whether anything is reading trees.
+- Each {publish} that changes something sends the whole tree, not only the changes.
+- Nobody can act on your program's elements through the tree, so {drain-actions} is always empty.
+
+## Things to know
+
+- The terminal can still send messages later, so your framework has to ignore escape sequences that it doesn't know. crossterm 0.29 doesn't, and loses key presses after one. With crossterm, use our [patched version](https://github.com/osc508/crossterm/tree/osc508) and {new}.
+
+## See also
+
+{new}, {feed}, {publish}

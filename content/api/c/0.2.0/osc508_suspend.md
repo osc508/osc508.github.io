@@ -16,9 +16,9 @@ Nothing. By the time it returns, the terminal has sent its last messages, or a s
 ## Example
 
 ```c
-osc508_suspend(session);
+osc508_suspend(client);
 open_editor(path);
-osc508_resume(session);
+osc508_resume(client);
 ```
 
 ## Waiting for the terminal

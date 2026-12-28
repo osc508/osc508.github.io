@@ -1,0 +1,59 @@
+Looks for the terminal's messages in your program's input. Pass it everything your program reads from the terminal, before you handle the input yourself.
+
+The terminal's messages arrive mixed in with key presses. They tell the client whether OSC 508 is supported, when something wants a tree, and what someone has asked your program to do. Without them, {wanted} never becomes true and no tree is sent.
+
+## Parameters
+
+:::rust go typescript
+- `input`: What your program read. It can be split anywhere, even in the middle of a message.
+:::
+:::python
+- `data`: What your program read. It can be split anywhere, even in the middle of a message.
+:::
+:::c
+- `input`: What your program read. It can be split anywhere, even in the middle of a message.
+- `length`: How many bytes that is.
+:::
+
+## Returns
+
+:::rust go typescript
+`true` if the input was nothing but whole messages for the client, so you can skip it. Otherwise `false`, and you handle the input as usual.
+:::
+:::python
+`True` if the input was nothing but whole messages for the client, so you can skip it. Otherwise `False`, and you handle the input as usual.
+:::
+:::c
+An {type.input}:
+
+- `OSC508_INPUT_MESSAGE`: it was nothing but whole messages for the client, so you can skip it.
+- `OSC508_INPUT_PARTIAL`: it ends partway through a sequence. If your program reads one byte at a time, keep passing it more until you get one of the others.
+- `OSC508_INPUT_OTHER`: there was something else in it, so handle it as usual.
+:::
+
+## Example
+
+@example
+
+## Things to know
+
+:::rust
+- If this gives your program something to do, the function you gave {set-waker} is called before it returns.
+:::
+:::go typescript c
+- The callbacks in the {type.options} are called before this returns.
+:::
+:::python
+- The callbacks you gave {new} are called before this returns.
+:::
+- When a message and a key press arrive in the same read, it counts as something to handle. Your own input handling then sees the message too, so it has to ignore escape sequences that it doesn't know.
+:::rust
+- crossterm drops the terminal's messages before your program sees them. Our [patched version](https://github.com/osc508/crossterm/tree/osc508) passes them on as `Event::Sequence`.
+:::
+:::go typescript python
+- Keep calling it while {suspend} or {close} is waiting, because that's how they find out that the terminal has finished.
+:::
+
+## See also
+
+{wanted}, {supported}, {new}
