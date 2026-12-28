@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// The spec's contents list. It marks the section that's being read, and folds on small screens.
+// The contents list beside the spec, patterns and examples. It marks the section that's being read, and folds on small screens.
 export function Contents({ sections }) {
   const nav = useRef(null);
   useEffect(() => {
@@ -12,7 +12,7 @@ export function Contents({ sections }) {
     fold();
 
     const links = new Map([...toc.querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
-    const headings = [...document.querySelectorAll(".doc h2")];
+    const headings = [...document.querySelectorAll("main h2")];
     let current;
     const mark = () => {
       const passed = headings.filter((h) => h.getBoundingClientRect().top < innerHeight / 3);
