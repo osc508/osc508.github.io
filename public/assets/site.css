@@ -49,12 +49,17 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 /* The site's own header, which is as wide as the frame below it. The library docs only have the bar. */
 .top { border-bottom: 1px solid var(--line); }
 .top .wrap, .frame, footer .wrap { max-width: 88rem; }
-.top .bar { align-items: center; padding-block: .8rem; }
+.top .bar { align-items: center; padding-block: 0; row-gap: 0; }
+.top .brand { padding-block: .8rem; }
 .top ul { align-items: center; gap: .25rem; }
-.top li a { display: block; padding: .35rem .75rem; border-radius: 6px; color: var(--text); text-decoration: none; }
+.top li a { display: block; padding: 1.15rem .75rem; color: var(--text); text-decoration: none; }
 .top li a:hover { text-decoration: underline; }
-.top li [aria-current] { background: var(--panel); color: var(--heading); box-shadow: inset 0 -2px var(--link); }
-@media (max-width: 40rem) { .top ul { flex-wrap: wrap; margin-inline: -.6rem; column-gap: 0; } .top li a { padding-inline: .6rem; } }
+/* The bar covers the header's own line. */
+.top li [aria-current] { color: var(--heading); border-bottom: 3px solid var(--link); margin-bottom: -1px; padding-bottom: calc(1.15rem - 2px); }
+.top :focus-visible { outline-offset: -3px; }
+@media (max-width: 40rem) { .top ul { flex-wrap: wrap; margin-inline: -.6rem; column-gap: 0; } .top .brand { padding-bottom: .2rem; } .top li a { padding: .5rem .6rem .7rem; } .top li [aria-current] { padding-bottom: calc(.7rem - 2px); } }
+/* Keeps the links on one line on the narrowest phones. */
+@media (max-width: 22rem) { .top ul { margin-inline: -.35rem; } .top li a { padding-inline: .35rem; } }
 
 /* Every page has the same frame: the menu, the page, and its contents. Nothing moves from one page to the next. */
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 1; background: var(--ground); padding: .5rem 1rem; }
@@ -74,7 +79,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .side section + section { margin-top: 1.4rem; }
 .side h2 { font-size: .95rem; font-weight: 600; padding: .3rem .7rem; }
 .side a { padding: .3rem .7rem; border-radius: 6px; }
-.side [aria-current] { box-shadow: inset 3px 0 var(--link); }
+.side [aria-current] { border-radius: 0 6px 6px 0; box-shadow: inset 3px 0 var(--link); }
 .side ul ul { margin: .2rem 0 .4rem .9rem; border-left: 1px solid var(--line); padding-left: .4rem; }
 
 .toc { grid-area: 1 / 3; top: calc(2.5rem - var(--room)); }
