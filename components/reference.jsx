@@ -2,6 +2,7 @@
 import { LANGS, counterparts, groups, history, page, pages, summary, url, versions } from "../lib/api.mjs";
 import { CodeBlock } from "./example.jsx";
 import { Frame } from "./frame.jsx";
+import { Versions } from "./versions.jsx";
 
 const Html = ({ as: Tag = "div", html, ...props }) => <Tag {...props} dangerouslySetInnerHTML={{ __html: html }} />;
 
@@ -12,13 +13,13 @@ export function Reference({ lang, version, slug }) {
   const others = languages(lang, self);
   // The same page in another version, or that version's overview if it doesn't have it.
   const other = (v) => url(lang, v, self && pages(lang, v).find(({ name }) => name === self.name)?.slug);
+  const minor = (v) => v.split(".").slice(0, 2).join(".");
+  const rows = [...new Set(versions(lang).map(minor))].map((m) => ({ minor: m, links: versions(lang).filter((v) => minor(v) === m).map((v) => ({ v, href: other(v) })) }));
   return (
     <Frame here={url(lang, version, slug)} sections={[...sections, ...(others.length ? [{ id: "in-other-languages", html: "In other languages" }] : []), ...(self ? [{ id: "history", html: "History" }] : [])]}>
       <main id="main" className="home example api">
         <h1>{self ? <code>{self.name}</code> : `${LANGS[lang]} API Reference`}</h1>
-        <nav className="versions" aria-label="Version"><span aria-hidden="true">Version</span><ul>
-          {versions(lang).map((v) => <li key={v}><a href={other(v)} aria-current={v === version ? "page" : undefined}>{v}</a></li>)}
-        </ul></nav>
+        <Versions rows={rows} version={version} latest={newest} />
         {version !== newest && <p className="notice"><strong>This version is outdated.</strong> The latest is <a href={other(newest)}>{newest}</a>.</p>}
         {self ? parts.map(({ html, code, lang: language }, n) => (html ? <Html key={n} className="text" html={html} /> : <CodeBlock key={n} code={code} lang={language} />))
           : <Overview lang={lang} version={version} />}

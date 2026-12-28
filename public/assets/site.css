@@ -209,9 +209,13 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .api dd { margin: .2rem 0 0; }
 .api .gap { color: var(--dim); font-style: italic; }
 .api pre { tab-size: 4; }
-.versions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .9rem; font-size: .95rem; }
-.versions span { color: var(--dim); }
-.versions ul { display: flex; flex-wrap: wrap; gap: .25rem .9rem; list-style: none; margin: 0; padding: 0; }
+.versions { position: relative; font-size: .95rem; }
+.versions summary { width: fit-content; padding-block: .15rem; font-weight: 600; color: var(--heading); cursor: pointer; }
+.versions ul { list-style: none; margin: 0; padding: 0; }
+.versions details > ul { position: absolute; z-index: 1; top: 100%; left: 0; min-width: min(20rem, 100%); max-width: 100%; max-height: min(20rem, 60vh); overflow-y: auto; margin-top: .4rem; padding: .6rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgb(0 0 0 / .3); }
+.versions details > ul > li { display: flex; align-items: baseline; gap: 1rem; padding-block: .15rem; }
+.versions span { flex: none; min-width: 2.5rem; color: var(--dim); }
+.versions li ul { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
 .example .versions li + li { margin-top: 0; }
 .versions a { display: block; padding-block: .15rem; }
 .versions [aria-current] { color: var(--heading); font-weight: 600; text-decoration: none; border-bottom: 3px solid var(--link); }
