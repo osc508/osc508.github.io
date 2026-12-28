@@ -108,6 +108,7 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
 @media print { .toc, .bar ul { display: none; } .spec { display: block; } }
 
 /* Patterns and examples */
+.example .shot { display: block; width: 100%; max-width: 34rem; height: auto; margin-block: 1.6rem; }
 .example h3 { font-size: 1.08rem; margin-top: 1.8rem; }
 .example li + li { margin-top: .4rem; }
 .example :not(pre) > code { font-size: .9em; background: var(--panel); padding: .08em .3em; }
