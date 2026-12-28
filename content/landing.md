@@ -46,21 +46,7 @@ Screen readers also differ significantly from one another in their behaviour, an
 
 Ectoplasm is a Ghostty fork with OSC 508 patched in. It's available to download today.
 
-- [Ectoplasm for macOS](https://github.com/osc508/ectoplasm/releases/latest/download/Ectoplasm-macos.zip)
-- [fzf with OSC 508 for macOS](https://github.com/osc508/ectoplasm/releases/latest/download/fzf-osc508-macos.zip), a search tool to try in it, because most programs don't support OSC 508 yet
-
-Both work on Apple silicon and Intel Macs with macOS 13 or later. To try them with your screen reader:
-
-1. Download both.
-2. Open both zip files in Finder, unless your browser has already done it.
-3. Move Ectoplasm to your Applications folder.
-4. Open Ectoplasm, and choose Open when macOS asks.
-5. With your screen reader on, type `ls | ~/Downloads/fzf/fzf` and press Return. If macOS asks whether Ectoplasm may use your Downloads folder, choose Allow.
-6. Type to search the files in your home folder, and use the up and down arrow keys to move through the results. Press Escape to leave.
-
-Ectoplasm doesn't update itself. Its [README](https://github.com/osc508/ectoplasm#readme) lists the known problems and explains how to build it for Linux and Windows.
-
-Ectoplasm isn't affiliated with or supported by the [Ghostty](https://ghostty.org) project. Please [report problems to us](https://github.com/osc508/ectoplasm/issues) and not to them.
+- [Install Ectoplasm](/ectoplasm/)
 
 ## Specification
 
