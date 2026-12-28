@@ -9,7 +9,7 @@ export function Redirect({ title, url, children }) {
       <script dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(url)} + location.hash)` }} />
       <noscript><meta httpEquiv="refresh" content={`0; url=${url}`} /></noscript>
       <Header />
-      <main id="main" className="wrap home">
+      <main id="main" tabIndex={-1} className="wrap home">
         <h1>{title}</h1>
         {children}
       </main>

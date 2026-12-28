@@ -21,7 +21,7 @@ export function articles(folder, load, { contents = false } = {}) {
       const { default: Article } = await load(slug);
       return (
         <Frame here={`/${folder}/${slug}/`} sections={contents ? sections(`content/${folder}/${slug}.mdx`) : []}>
-          <main id="main" className="home example"><Article /></main>
+          <main id="main" tabIndex={-1} className="home example"><Article /></main>
         </Frame>
       );
     },

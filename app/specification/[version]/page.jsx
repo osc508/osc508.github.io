@@ -27,7 +27,7 @@ export default async function Page({ params }) {
   const html = version === latest ? spec.html : spec.html.replace("</h1>", `</h1>\n${outdated}`);
   return (
     <Frame here={`/specification/${version}/`} sections={spec.toc}>
-      <main id="main" className="doc" dangerouslySetInnerHTML={{ __html: html }} />
+      <main id="main" tabIndex={-1} className="doc" dangerouslySetInnerHTML={{ __html: html }} />
     </Frame>
   );
 }

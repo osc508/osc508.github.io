@@ -6,7 +6,7 @@ export const metadata = { title: `${title}: OSC 508`, description, openGraph: { 
 export default function Page() {
   return (
     <Frame here="/libraries/">
-      <main id="main" className="home example"><Article /></main>
+      <main id="main" tabIndex={-1} className="home example"><Article /></main>
     </Frame>
   );
 }

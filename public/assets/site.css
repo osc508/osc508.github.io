@@ -64,6 +64,8 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 /* Every page has the same frame: the menu, the page, and its contents. Nothing moves from one page to the next. */
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 1; background: var(--ground); padding: .5rem 1rem; }
 .skip:focus { top: .5rem; }
+/* It takes the focus from the skip link, because Safari doesn't move VoiceOver there otherwise. */
+#main:focus { outline: none; }
 .frame { display: grid; grid-template-columns: 14rem minmax(0, 46rem) 14rem; justify-content: space-between; column-gap: clamp(2rem, 4vw, 4rem); padding-top: 2.5rem; }
 .frame > main { grid-area: 1 / 2; min-width: 0; }
 /* Both lists scroll, so they cut off whatever sticks out. The padding leaves room for focus outlines, and the margin takes it back. */

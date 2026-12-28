@@ -21,7 +21,7 @@ export function Reference({ lang, at, slug }) {
   const rows = [...new Set(versions(lang).map(minor))].map((m) => ({ minor: m, links: versions(lang).filter((v) => minor(v) === m).map((v) => ({ v, href: other(v), current: v === version && (other(v) === here ? "page" : "true") })) }));
   return (
     <Frame here={here} sections={[...sections, ...(others.length ? [{ id: "in-other-languages", html: "In other languages" }] : []), ...(self ? [{ id: "history", html: "History" }, { id: "source-code", html: "Source code" }] : [])]}>
-      <main id="main" className="home example api">
+      <main id="main" tabIndex={-1} className="home example api">
         <h1>{self ? <code>{self.name}</code> : overviewTitle(lang, at)}</h1>
         <Versions rows={rows} version={version} latest={newest} />
         {version !== newest && <p className="notice"><strong>This version is outdated.</strong> The latest is <a href={other(newest)}>{newest}</a>.</p>}

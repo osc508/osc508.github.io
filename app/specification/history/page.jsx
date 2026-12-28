@@ -8,7 +8,7 @@ export const metadata = { title, description, openGraph: { title, description, t
 export default function Page() {
   return (
     <Frame here="/specification/history/">
-      <main id="main" className="home">
+      <main id="main" tabIndex={-1} className="home">
         <h1>{title}</h1>
         <ul>
           {versions.map((version) => (

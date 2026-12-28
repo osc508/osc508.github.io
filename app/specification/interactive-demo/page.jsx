@@ -9,7 +9,7 @@ export const metadata = { title, description, openGraph: { title, description, t
 export default function Page() {
   return (
     <Frame here="/specification/interactive-demo/">
-      <main id="main" className="home wide">
+      <main id="main" tabIndex={-1} className="home wide">
         <h1>{title}</h1>
         <p>This is a small terminal program for making a commit. Each time its screen changes, it sends the terminal an OSC 508 message that says what’s different. Use the program to see each message, as it was sent and decoded.</p>
         <ul>

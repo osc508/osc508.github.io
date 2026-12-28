@@ -12,7 +12,7 @@ export default function Page() {
   const { html, toc } = renderSpec(source, { isNew: true, isLanding: true });
   return (
     <Frame here="/" sections={toc}>
-      <main id="main" className="home" dangerouslySetInnerHTML={{ __html: html }} />
+      <main id="main" tabIndex={-1} className="home" dangerouslySetInnerHTML={{ __html: html }} />
     </Frame>
   );
 }
