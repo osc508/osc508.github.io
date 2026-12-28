@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { Header } from "../components/header.jsx";
+import { Frame } from "../components/frame.jsx";
 import { renderSpec } from "../lib/render-spec.mjs";
 import { latest } from "../lib/versions.mjs";
 
@@ -9,11 +9,10 @@ export const metadata = { title, description, openGraph: { title, description, t
 
 export default function Page() {
   const source = readFileSync("content/landing.md", "utf8").replaceAll("{latest}", latest);
-  const { html } = renderSpec(source, { isNew: true, isLanding: true });
+  const { html, toc } = renderSpec(source, { isNew: true, isLanding: true });
   return (
-    <>
-      <Header page="/" />
-      <main id="main" className="wrap home" dangerouslySetInnerHTML={{ __html: html }} />
-    </>
+    <Frame here="/" sections={toc}>
+      <main id="main" className="home" dangerouslySetInnerHTML={{ __html: html }} />
+    </Frame>
   );
 }

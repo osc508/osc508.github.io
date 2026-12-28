@@ -1,4 +1,4 @@
-import { Header } from "../../../components/header.jsx";
+import { Frame } from "../../../components/frame.jsx";
 import { dateOf, latest, versions } from "../../../lib/versions.mjs";
 
 const title = "OSC 508 spec: version history";
@@ -7,9 +7,8 @@ export const metadata = { title, description, openGraph: { title, description, t
 
 export default function Page() {
   return (
-    <>
-      <Header />
-      <main id="main" className="wrap home">
+    <Frame here="/specification/history/">
+      <main id="main" className="home">
         <h1>{title}</h1>
         <ul>
           {versions.map((version) => (
@@ -17,6 +16,6 @@ export default function Page() {
           ))}
         </ul>
       </main>
-    </>
+    </Frame>
   );
 }

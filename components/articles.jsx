@@ -1,8 +1,7 @@
 // The pages of a folder in content that has an MDX file for each, such as content/examples.
 import { readdirSync, readFileSync } from "node:fs";
 import { slug as anchor } from "../lib/render-spec.mjs";
-import { Contents } from "./contents.jsx";
-import { Header } from "./header.jsx";
+import { Frame } from "./frame.jsx";
 
 // The page's sections, from its ## headings. They're plain text, and code blocks can have lines that look like them.
 const sections = (file) => readFileSync(file, "utf8").replace(/^```[^]*?^```/gm, "")
@@ -20,20 +19,10 @@ export function articles(folder, load, { contents = false } = {}) {
     async Page({ params }) {
       const { slug } = await params;
       const { default: Article } = await load(slug);
-      if (contents) return (
-        <>
-          <Header />
-          <div className="wrap spec">
-            <Contents sections={sections(`content/${folder}/${slug}.mdx`)} />
-            <main id="main" className="home example"><Article /></main>
-          </div>
-        </>
-      );
       return (
-        <>
-          <Header />
-          <main id="main" className="wrap home example"><Article /></main>
-        </>
+        <Frame here={`/${folder}/${slug}/`} sections={contents ? sections(`content/${folder}/${slug}.mdx`) : []}>
+          <main id="main" className="home example"><Article /></main>
+        </Frame>
       );
     },
   };

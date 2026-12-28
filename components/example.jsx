@@ -5,9 +5,12 @@ import darkstar from "../lib/themes/darkstar.json";
 import lightstar from "../lib/themes/lightstar.json";
 import tree from "../lib/tree-grammar.json";
 import { latest } from "../lib/versions.mjs";
+import { Copy } from "./copy.jsx";
 import { Tabs } from "./tabs.jsx";
 
 const languages = [["Python", "py"], ["Rust", "rs"], ["Go", "go"], ["TypeScript", "ts"], ["C", "c"]];
+
+const names = { sh: "Shell", tree: "Accessibility tree", toml: "TOML", c: "C", json: "JSON", go: "Go", rust: "Rust" };
 
 const themes = { light: lightstar, dark: darkstar };
 const plain = lightstar.colors["editor.foreground"];
@@ -28,14 +31,16 @@ async function highlight(code, lang) {
 export async function Block({ children }) {
   const { className, children: code } = children.props;
   const lang = className?.slice("language-".length);
-  if (!lang || lang === "sh") return <pre>{children}</pre>;
-  return <pre className="code"><code dangerouslySetInnerHTML={{ __html: await highlight(code.trimEnd(), lang === "tree" ? tree : lang) }} /></pre>;
+  if (!lang) return <pre>{children}</pre>;
+  const strip = <div className="strip"><span>{names[lang] ?? lang}</span><Copy /></div>;
+  if (lang === "sh") return <div className="block">{strip}<pre>{children}</pre></div>;
+  return <div className="block">{strip}<pre className="code"><code dangerouslySetInnerHTML={{ __html: await highlight(code.trimEnd(), lang === "tree" ? tree : lang) }} /></pre></div>;
 }
 
 // The example's program in one language, highlighted when the site is built.
 export async function Program({ example, extension }) {
   const code = readFileSync(`content/examples/${example}/${example}.${extension}`, "utf8").trimEnd();
-  return <pre className="code program"><code dangerouslySetInnerHTML={{ __html: await highlight(code, extension) }} /></pre>;
+  return <div className="block"><div className="strip"><span>{example}.{extension}</span><Copy /></div><pre className="code program"><code dangerouslySetInnerHTML={{ __html: await highlight(code, extension) }} /></pre></div>;
 }
 
 // The same in every language.

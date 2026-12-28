@@ -1,5 +1,4 @@
-import { Contents } from "../../../components/contents.jsx";
-import { Header } from "../../../components/header.jsx";
+import { Frame } from "../../../components/frame.jsx";
 import { renderSpec } from "../../../lib/render-spec.mjs";
 import { latest, read, versions } from "../../../lib/versions.mjs";
 
@@ -28,11 +27,9 @@ export default async function Page({ params }) {
   const html = version === latest ? spec.html : spec.html.replace("</h1>", `</h1>\n${outdated}`);
   return (
     <>
-      <Header page={version === latest ? "/specification/" : undefined} />
-      <div className="wrap spec">
-        <Contents sections={spec.toc} />
+      <Frame here={`/specification/${version}/`} sections={spec.toc}>
         <main id="main" className="doc" dangerouslySetInnerHTML={{ __html: html }} />
-      </div>
+      </Frame>
       <footer><div className="wrap">
         <p><a href={`/specification/${version}/osc508.md`}>This document as Markdown</a></p>
         <p><a href="/specification/history/">Version history</a></p>
