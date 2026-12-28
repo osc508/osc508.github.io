@@ -1,0 +1,33 @@
+export const title = "Posting";
+export const description = "How to install a version of Posting that supports OSC 508, and try it with a screen reader.";
+
+# Posting
+
+Posting sends requests to web APIs. This is a version of [Posting](https://github.com/darrenburns/posting) with OSC 508 patched in. Use it in a terminal that supports OSC 508, such as [Ectoplasm](/ectoplasm/).
+
+## Installation
+
+First [install uv](https://docs.astral.sh/uv/getting-started/installation/), a tool for installing Python programs. Then run:
+
+```sh
+uv tool install git+https://github.com/osc508/posting@osc508
+```
+
+The command is `posting`, the same as the normal version. If you installed that with uv, this takes its place. To go back to it:
+
+```sh
+uv tool install --force posting
+```
+
+## Try it with a screen reader
+
+1. Turn on your screen reader and open Ectoplasm.
+2. Type `posting` and press Return. Your screen reader should announce the URL field.
+3. Type an address, and press Return to send a request to it.
+4. Press Control and C to leave.
+
+## Updates and problems
+
+To get the latest version, run `uv tool upgrade posting`.
+
+Please [report problems](https://github.com/orgs/osc508/discussions) to us and not to the Posting project. This version isn't affiliated with or supported by it. The source is in [osc508/posting](https://github.com/osc508/posting).

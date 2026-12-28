@@ -1,0 +1,106 @@
+export const title = "fzf";
+export const description = "How to install a version of fzf that supports OSC 508, and try it with a screen reader.";
+
+# fzf
+
+fzf searches files and lists. This is a version of [fzf](https://github.com/junegunn/fzf) with OSC 508 patched in. Use it in a terminal that supports OSC 508, such as [Ectoplasm](/ectoplasm/).
+
+The command is still `fzf`, so shell shortcuts and editor plugins use it too. It also means that it takes the place of the normal fzf if you have it.
+
+- [Install on macOS](#macos)
+- [Install on Linux](#linux)
+- [Install on Windows](#windows)
+- [Try it with a screen reader](#try-it-with-a-screen-reader)
+
+## macOS
+
+You need macOS 13 or later, on Apple silicon or Intel.
+
+If you already have fzf from Homebrew, take it out of the way first:
+
+```sh
+brew unlink fzf
+```
+
+Then install ours:
+
+```sh
+brew install --cask osc508/tap/fzf
+```
+
+To go back to the normal version:
+
+```sh
+brew uninstall --cask osc508/tap/fzf
+brew link fzf
+```
+
+Without Homebrew, [download fzf for macOS](https://github.com/osc508/fzf/releases/latest/download/fzf-macos.zip) and open the zip file in Finder.
+
+## Linux
+
+### Ubuntu and Debian
+
+On an Intel or AMD computer:
+
+```sh
+curl -LO https://github.com/osc508/fzf/releases/latest/download/fzf-linux-amd64.deb
+sudo apt install ./fzf-linux-amd64.deb
+```
+
+On an Arm computer:
+
+```sh
+curl -LO https://github.com/osc508/fzf/releases/latest/download/fzf-linux-arm64.deb
+sudo apt install ./fzf-linux-arm64.deb
+```
+
+This removes the normal fzf if you have it. To go back:
+
+```sh
+sudo apt install fzf
+```
+
+### Other distributions
+
+If you use Homebrew on Linux, the commands are the same as on macOS.
+
+Otherwise, download the archive for your computer. It has a single program in it, which you can put anywhere on your `PATH`.
+
+- [fzf for Linux on Intel and AMD](https://github.com/osc508/fzf/releases/latest/download/fzf-linux-amd64.tar.gz)
+- [fzf for Linux on Arm](https://github.com/osc508/fzf/releases/latest/download/fzf-linux-arm64.tar.gz)
+
+## Windows
+
+The Windows version isn't signed yet. Windows may warn you about it, and blocks it completely if Smart App Control is on.
+
+With [Scoop](https://scoop.sh):
+
+```sh
+scoop bucket add osc508 https://github.com/osc508/homebrew-tap
+scoop install osc508/fzf
+```
+
+If Scoop says that fzf is already installed, run `scoop uninstall fzf` first.
+
+Without Scoop, download the zip file for your computer and extract it.
+
+- [fzf for Windows on Intel and AMD](https://github.com/osc508/fzf/releases/latest/download/fzf-windows-amd64.zip)
+- [fzf for Windows on Arm](https://github.com/osc508/fzf/releases/latest/download/fzf-windows-arm64.zip)
+
+## Try it with a screen reader
+
+1. Turn on your screen reader and open Ectoplasm.
+2. Type `ls | fzf` and press Return. Your screen reader should announce a search field.
+3. Type to search the files, and use the up and down arrow keys to move through the results.
+4. Press Escape to leave.
+
+To compare, run it again without OSC 508: `ls | fzf --no-semantic-tree`.
+
+To check that you have our version, run `fzf --version`. The answer has `osc508` in it, or `devel` on macOS.
+
+## Updates and problems
+
+fzf doesn't update itself. New versions are on the [releases page](https://github.com/osc508/fzf/releases).
+
+Please [report problems](https://github.com/orgs/osc508/discussions) to us and not to the fzf project. This version isn't affiliated with or supported by it. The source is in [osc508/fzf](https://github.com/osc508/fzf).

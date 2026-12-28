@@ -19,20 +19,20 @@ Ectoplasm needs macOS 13 or later, and works on both Apple silicon and Intel.
 ### With Homebrew
 
 ```sh
-brew install --cask osc508/tap/ectoplasm osc508/tap/fzf-osc508
+brew install --cask osc508/tap/ectoplasm osc508/tap/fzf
 ```
 
-This also installs a version of the search tool fzf that supports OSC 508, so that there's something to try in it. It's called `fzf-osc508`, so it doesn't replace the fzf you may already have.
+This also installs a version of the search tool fzf that supports OSC 508, so that there's something to try in it. If you already have fzf from Homebrew, run `brew unlink fzf` first.
 
 To update both later:
 
 ```sh
-brew upgrade --cask ectoplasm fzf-osc508
+brew upgrade --cask osc508/tap/ectoplasm osc508/tap/fzf
 ```
 
 ### Without Homebrew
 
-1. Download [Ectoplasm](https://github.com/osc508/ectoplasm/releases/latest/download/Ectoplasm-macos.zip) and [fzf with OSC 508](https://github.com/osc508/ectoplasm/releases/latest/download/fzf-osc508-macos.zip).
+1. Download [Ectoplasm](https://github.com/osc508/ectoplasm/releases/latest/download/Ectoplasm-macos.zip) and [fzf with OSC 508](https://github.com/osc508/fzf/releases/latest/download/fzf-macos.zip).
 2. Open both zip files in Finder, unless your browser has already done it.
 3. Move Ectoplasm to your Applications folder.
 4. Open Ectoplasm, and choose Open when macOS asks.
@@ -106,13 +106,13 @@ Most programs don't support OSC 508 yet, so use the version of fzf that does.
 
 1. Turn on your screen reader and open Ectoplasm.
 2. Run fzf:
-   - If you used Homebrew, type `ls | fzf-osc508` and press Return.
+   - If you used Homebrew, type `ls | fzf` and press Return.
    - If you downloaded the zip files, type `ls | ~/Downloads/fzf/fzf` and press Return. If macOS asks whether Ectoplasm may use your Downloads folder, choose Allow.
-   - On Linux and Windows, [build fzf](https://github.com/osc508/ectoplasm#trying-it-out) first.
+   - On Linux and Windows, [install our fzf](/downloads/fzf/), then type `ls | fzf` and press Return.
 3. Type to search the files, and use the up and down arrow keys to move through the results.
 4. Press Escape to leave.
 
-There are [more programs with OSC 508 support](/#proof-of-concept) to build and try.
+There are [more programs with OSC 508 support](/downloads/) to install, and [others to build](/#proof-of-concept).
 
 ## Problems
 
