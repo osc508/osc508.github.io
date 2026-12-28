@@ -21,7 +21,7 @@ Something a consumer asked the program to do.
 key: str
 ```
 
-The key of the element to act on.
+The key of the element to act on. It's always one that was in the last tree you published.
 
 ### `name`
 
@@ -29,7 +29,7 @@ The key of the element to act on.
 name: ActionName
 ```
 
-_Not described yet._
+What to do to it. It's always something that the element listed. See [`ActionName`](actionname.md).
 
 ### `custom_id`
 
@@ -54,7 +54,7 @@ and tabs if the element is multiline.
 num: Optional[float] = None
 ```
 
-_Not described yet._
+The number to change the element to, when someone sets the value of something with a number, such as a slider.
 
 ### `selection`
 

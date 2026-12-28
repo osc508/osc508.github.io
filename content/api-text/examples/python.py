@@ -4,7 +4,7 @@ import time
 import tty
 from typing import Any, Callable
 
-from osc508 import Client, Element, Tree
+from osc508 import Bounds, Client, Element, Tree
 
 
 def publish(client: Client, draw: Callable[[], object], log: Callable[[Exception], object]) -> None:
@@ -127,3 +127,19 @@ def drained(client: Client, read_input: Callable[[float], str]) -> None:
     while not client.drained and time.monotonic() < deadline:
         client.feed(read_input(0.1))  # waits for up to 0.1 seconds
     # #end
+
+
+def element() -> Element:
+    # #type.element
+    file = Element(
+        "option",
+        key="file:main.py",
+        label="main.py, modified",
+        selected=True,
+        pos=212,
+        size=5000,
+        actions=["focus", "click"],
+        bounds=Bounds(col=0, row=4, cols=80, rows=1),
+    )
+    # #end
+    return file

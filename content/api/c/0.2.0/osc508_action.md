@@ -21,7 +21,7 @@ Something a screen reader or another consumer asked the program to do.
 const char *key;
 ```
 
-The key of the element to act on.
+The key of the element to act on. It's always one that was in the last tree you published.
 
 ### `name`
 
@@ -29,7 +29,7 @@ The key of the element to act on.
 unsigned name;
 ```
 
-One of the standard actions.
+What to do to it. It's always something that the element listed. See [`osc508_actions`](osc508_actions.md).
 
 ### `custom_id`
 
@@ -55,12 +55,20 @@ is multiline.
 double num;
 ```
 
-_Not described yet._
+The number to change the element to, when someone sets the value of something with a number, such as a slider. It counts only for `OSC508_ACTION_SET_VALUE`, and only when `value` is `NULL`.
 
-### `anchor, caret`
+### `anchor`
 
 ```c
-long anchor, caret;
+long anchor;
 ```
 
-For `OSC508_ACTION_SET_SELECTION`.
+Where the new selection starts, for `OSC508_ACTION_SET_SELECTION`. It's counted in Unicode code points from 0.
+
+### `caret`
+
+```c
+long caret;
+```
+
+Where the caret goes, for `OSC508_ACTION_SET_SELECTION`. It's the same as `anchor` if nothing should be selected.

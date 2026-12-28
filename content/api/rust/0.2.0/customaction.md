@@ -17,7 +17,7 @@ An action of the program's own (§9.2).
 pub id: u16
 ```
 
-From 1 to 65535. An action with 0 isn't sent.
+A number from 1 to 65535 that tells the action apart from the element's others. Your program gets it back when someone chooses the action. An action with any other number isn't sent.
 
 ### `label`
 
@@ -25,4 +25,4 @@ From 1 to 65535. An action with 0 isn't sent.
 pub label: String
 ```
 
-What users are told it does.
+What the action does, in the words that people choose it by, such as "Stage file".

@@ -21,7 +21,7 @@ reading, so give it to the focused element and to those that take actions.
 pub col: u16
 ```
 
-_Not described yet._
+The column of its left edge, counted from 0.
 
 ### `row`
 
@@ -29,7 +29,7 @@ _Not described yet._
 pub row: u16
 ```
 
-_Not described yet._
+The row of its top edge, counted from 0.
 
 ### `cols`
 
@@ -37,7 +37,7 @@ _Not described yet._
 pub cols: u16
 ```
 
-_Not described yet._
+How many columns wide it is.
 
 ### `rows`
 
@@ -45,4 +45,4 @@ _Not described yet._
 pub rows: u16
 ```
 
-_Not described yet._
+How many rows tall it is.

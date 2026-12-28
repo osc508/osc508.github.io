@@ -17,7 +17,7 @@ The part of the screen an inline program draws in (§7.5).
 rows: number
 ```
 
-_Not described yet._
+How many rows of the screen your program draws in.
 
 ### `cursor`
 
@@ -25,4 +25,4 @@ _Not described yet._
 cursor?: number
 ```
 
-The region's row the cursor is on after a frame, from 0. The last one if it's left out.
+Which of those rows the cursor is on once a frame is drawn, counted from 0. Leave it out if that's the last one, which is where most inline programs leave it.

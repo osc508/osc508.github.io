@@ -10,7 +10,7 @@ struct osc508_options {
 };
 ```
 
-Only name is needed.
+What a client needs to know about your program, and what to call when the terminal wants something. Only the name is needed. Pass it to [`osc508_new`](osc508_new.md).
 
 ## Fields
 

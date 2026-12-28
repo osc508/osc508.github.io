@@ -18,7 +18,9 @@ points into an element's value (§7.8).
 pub anchor: usize
 ```
 
-Where the selection starts.
+Where the selection starts, which is the end that stays put while people change it. It can come after `focus`.
+
+It's counted in Unicode code points from 0, not in bytes.
 
 ### `focus`
 
@@ -26,4 +28,4 @@ Where the selection starts.
 pub focus: usize
 ```
 
-Where it ends, which is where the caret is.
+Where the caret is, counted in the same way. It's the same as `anchor` when nothing is selected.

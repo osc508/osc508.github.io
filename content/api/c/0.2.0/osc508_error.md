@@ -13,7 +13,9 @@ enum osc508_error {
 };
 ```
 
-_Not described yet._
+Why a tree couldn't be sent. It nearly always means a bug in how the tree is built, because the terminal would turn the same tree down. The terminal keeps the last tree that could be sent.
+
+[`osc508_publish`](osc508_publish.md), [`osc508_clear`](osc508_clear.md) and [`osc508_announce`](osc508_announce.md) return it, and [`osc508_strerror`](osc508_strerror.md) puts it in words. `OSC508_OK` is 0, so you can write `if (error)`.
 
 ## Values
 

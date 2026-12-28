@@ -19,7 +19,7 @@ A program's whole interface, as it is on screen now.
 pub root: Element
 ```
 
-The outermost element.
+The element that everything else is inside.
 
 ### `focus`
 
@@ -27,8 +27,7 @@ The outermost element.
 pub focus: String
 ```
 
-The key of the element the user's attention is on. Empty, or missing
-from the tree, means the root.
+The key of the element that the keyboard is on, such as the current item in a list. A screen reader reads it when it changes. If you leave it out, or nothing in the tree has that key, the focus is on the root.
 
 ### `region`
 
@@ -36,8 +35,7 @@ from the tree, means the root.
 pub region: Option<Region>
 ```
 
-The part of the screen an inline program draws in, which bounds are
-relative to. `None` for a fullscreen program.
+The part of the screen that your program draws in, if it doesn't fill the screen. [`Bounds`](bounds.md) are counted from its top row. See [`Region`](region.md).
 
 ### `presentation`
 
@@ -45,4 +43,4 @@ relative to. `None` for a fullscreen program.
 pub presentation: Presentation
 ```
 
-Whether the tree stands in for the terminal's text or adds to it.
+Whether the tree takes the place of the terminal's own text or adds to it. Replacing is the default, and suits a program that fills the screen. Adding suits one that mostly prints output and has a small interactive part, such as a prompt with a menu. See [`Presentation`](presentation.md).

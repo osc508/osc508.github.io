@@ -16,7 +16,9 @@ A caret, when both ends are equal, or a selection, as indexes into an element's 
 anchor: int
 ```
 
-_Not described yet._
+Where the selection starts, which is the end that stays put while people change it. It can come after `focus`.
+
+It's counted in characters from 0, as Python's own string indexes are.
 
 ### `focus`
 
@@ -24,4 +26,4 @@ _Not described yet._
 focus: int
 ```
 
-_Not described yet._
+Where the caret is, counted in the same way. It's the same as `anchor` when nothing is selected.

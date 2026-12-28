@@ -18,7 +18,7 @@ is reading, so give it to the focused element and to those that take actions.
 Col int
 ```
 
-_Not described yet._
+The column of its left edge, counted from 0.
 
 ### `Row`
 
@@ -26,7 +26,7 @@ _Not described yet._
 Row int
 ```
 
-_Not described yet._
+The row of its top edge, counted from 0.
 
 ### `Cols`
 
@@ -34,7 +34,7 @@ _Not described yet._
 Cols int
 ```
 
-_Not described yet._
+How many columns wide it is.
 
 ### `Rows`
 
@@ -42,4 +42,4 @@ _Not described yet._
 Rows int
 ```
 
-_Not described yet._
+How many rows tall it is.

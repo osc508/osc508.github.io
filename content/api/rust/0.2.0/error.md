@@ -10,8 +10,9 @@ pub enum Error {
 }
 ```
 
-Why a tree can't be sent. All but `Error::Write` are bugs in the program:
-the terminal would turn the tree down too.
+Why a tree couldn't be sent. It nearly always means a bug in how the tree is built, because the terminal would turn the same tree down. The terminal keeps the last tree that could be sent.
+
+[`Client::publish`](client-publish.md) returns it.
 
 ## Values
 

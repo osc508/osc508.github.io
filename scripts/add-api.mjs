@@ -52,6 +52,7 @@ try {
     const text = join(here, "content/api-text", `${item.concept}.md`);
     const full = shared && existsSync(text);
     if (!full && !item.doc) missing.push(item.name);
+    const fields = shared ? fieldTexts(item) : new Map();
     const parts = [`# \`${item.name}\``];
     if (item.sig) parts.push("```" + lang + "\n" + item.sig + "\n```");
     parts.push(full ? own(readFileSync(text, "utf8"), item) : item.doc ? comment(item.doc, item) : "_Not described yet._");
@@ -61,8 +62,9 @@ try {
       for (const m of item.members) {
         if (values && !m.doc) { parts.push(`- \`${m.sig}\``); continue; }
         if (values) { parts.push(`- \`${m.sig}\`: ${comment(m.doc, item).replace(/\s+/g, " ")}`); continue; }
-        if (!m.doc) missing.push(`${item.name}.${m.name}`);
-        parts.push(`### \`${m.name}\``, "```" + lang + "\n" + m.sig + "\n```", m.doc ? comment(m.doc, item) : "_Not described yet._");
+        const field = fields.get(m.name);
+        if (!field && !m.doc) missing.push(`${item.name}.${m.name}`);
+        parts.push(`### \`${m.name}\``, "```" + lang + "\n" + m.sig + "\n```", field ?? (m.doc ? comment(m.doc, item) : "_Not described yet._"));
       }
     }
     writeFileSync(join(out, `${item.slug}.md`), tidy(parts) + "\n");
@@ -99,6 +101,29 @@ try {
       .replace(/^@example$/m, () => "```" + lang + "\n" + example(self.concept) + "\n```")
       .replace(/^(`[^`]+`)\n: (.*)$/gm, "- $1: $2")
       .replace(/\{([a-z][\w.-]*)\}/g, (_, c) => { const i = items.find((i) => i.concept === c); if (!i) throw new Error(`${LANGS[lang]} has nothing called ${c}`); return link(i, self); });
+  }
+  // What each field of a type is for, from a section for each in content/api-text/fields. A section lists every name the
+  // field has in some language, and {.name} in its text is the field's name in this one.
+  function fieldTexts(item) {
+    const file = join(here, "content/api-text/fields", `${item.concept}.md`);
+    if (!existsSync(file)) return new Map();
+    const plain = (n) => n.toLowerCase().replace(/[-_]/g, "");
+    const sections = readFileSync(file, "utf8").split(/^## /m).slice(1).map((s) => {
+      const end = s.indexOf("\n");
+      return { names: s.slice(0, end).split(", ").map(plain), text: s.slice(end + 1).trim() };
+    });
+    const member = (n) => {
+      const names = sections.find((s) => s.names.includes(plain(n)))?.names ?? [plain(n)];
+      return item.members.find((m) => names.includes(plain(m.name)));
+    };
+    return new Map(sections.filter((s) => member(s.names[0])).map((s) => {
+      const text = own(s.text, item).replace(/\{\.([\w-]+)\}/g, (_, n) => {
+        if (!member(n)) throw new Error(`${item.name} has no field called ${n}`);
+        return member(n).name;
+      });
+      if (!text.trim()) throw new Error(`${item.name}.${member(s.names[0]).name} has an empty text`);
+      return [member(s.names[0]).name, text];
+    }));
   }
   function example(name) {
     const m = new RegExp(`^([ \\t]*)[^\\n]*#${name}\\b[^\\n]*\\n([\\s\\S]*?)\\n[^\\n]*#end`, "m").exec(readFileSync(join(here, "content/api-text/examples", `${lang}.${EXT[lang]}`), "utf8"));

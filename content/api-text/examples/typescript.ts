@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process"
-import { Client, type Action, type Tree } from "osc508"
+import { Client, type Action, type Element, type Tree } from "osc508"
 
 export function publish(client: Client, draw: () => void, log: (error: Error) => void) {
   // #publish
@@ -130,4 +130,20 @@ export async function close(client: Client) {
   await client.close()
   process.stdin.setRawMode(false)
   // #end
+}
+
+export function element(): Element {
+  // #type.element
+  const file: Element = {
+    key: "file:main.ts",
+    role: "option",
+    label: "main.ts, modified",
+    selected: true,
+    pos: 212,
+    size: 5000,
+    actions: ["focus", "click"],
+    bounds: { col: 0, row: 4, cols: 80, rows: 1 },
+  }
+  // #end
+  return file
 }

@@ -17,7 +17,9 @@ A caret, when both ends are equal, or a selection, in code points into `value`. 
 anchor: number
 ```
 
-_Not described yet._
+Where the selection starts, which is the end that stays put while people change it. It can come after `focus`.
+
+It's counted in Unicode code points from 0, which isn't how JavaScript counts. [`codePointOffset`](codepointoffset.md) converts from an index in a string.
 
 ### `focus`
 
@@ -25,4 +27,4 @@ _Not described yet._
 focus: number
 ```
 
-_Not described yet._
+Where the caret is, counted in the same way. It's the same as `anchor` when nothing is selected.

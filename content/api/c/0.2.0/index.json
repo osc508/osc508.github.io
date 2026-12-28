@@ -86,7 +86,7 @@
     "group": "Types",
     "concept": "type.element",
     "signature": "struct osc508_element {\n\tenum osc508_role role;\n\tconst char *label;\n\tconst char *value;\n\tconst char *description;\n\tconst char *placeholder;\n\tconst char *lang;\n\tunsigned actions;\n\tconst struct osc508_custom_action *custom_actions;\n\tsize_t custom_action_count;\n\tenum osc508_state selected, checked, expanded, pressed;\n\tunsigned busy : 1;\n\tunsigned disabled : 1;\n\tunsigned required : 1;\n\tunsigned invalid : 1;\n\tunsigned secret : 1;\n\tunsigned multiline : 1;\n\tunsigned multiselectable : 1;\n\tunsigned readonly : 1;\n\tlong pos, size;\n\tlong level;\n\tlong rows, cols;\n\tenum osc508_live live;\n\tconst char *labelled_by[4];\n\tconst char *described_by[4];\n\tconst char *controls[4];\n\tconst char *active_descendant;\n\tunsigned has;\n\tdouble num, min, max, step;\n\tlong row, col;\n\tlong anchor, caret;\n\tint bounds[4];\n};",
-    "summary": "One control (§7.3).",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L121"
   },
   {
@@ -216,7 +216,7 @@
     "group": "Types",
     "concept": "type.options",
     "signature": "struct osc508_options {\n\tconst char *name;\n\tvoid *user;\n\tvoid (*on_demand)(void *user);\n\tvoid (*on_action)(void *user, const struct osc508_action *);\n\tint text_actions;\n};",
-    "summary": "Only name is needed.",
+    "summary": "What a client needs to know about your program, and what to call when the terminal wants something.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L259"
   },
   {
@@ -236,7 +236,7 @@
     "group": "Types",
     "concept": "type.error",
     "signature": "enum osc508_error {\n\tOSC508_OK,\n\tOSC508_ERR_NO_ROOT,\n\tOSC508_ERR_TOO_DEEP,\n\tOSC508_ERR_TOO_MANY_NODES,\n\tOSC508_ERR_TOO_MANY_CHILDREN,\n\tOSC508_ERR_TOO_LARGE,\n\tOSC508_ERR_MEMORY,\n\tOSC508_ERR_WRITE\n};",
-    "summary": "",
+    "summary": "Why a tree couldn't be sent.",
     "source": "https://github.com/osc508/c/blob/v0.2.0/osc508.h#L297"
   },
   {

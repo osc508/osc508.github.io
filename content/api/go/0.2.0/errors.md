@@ -1,7 +1,8 @@
 # `Errors`
 
-Why a tree can't be sent. These are bugs in the program: the terminal would
-turn the tree down too.
+Why a tree couldn't be sent. It nearly always means a bug in how the tree is built, because the terminal would turn the same tree down. The terminal keeps the last tree that could be sent.
+
+[`Client.Publish`](client-publish.md) returns it.
 
 ## Values
 

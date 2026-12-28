@@ -20,7 +20,7 @@ show what a screen reader is reading, so give it to the focused element and to t
 readonly col: number
 ```
 
-_Not described yet._
+The column of its left edge, counted from 0.
 
 ### `row`
 
@@ -28,7 +28,7 @@ _Not described yet._
 readonly row: number
 ```
 
-_Not described yet._
+The row of its top edge, counted from 0.
 
 ### `cols`
 
@@ -36,7 +36,7 @@ _Not described yet._
 readonly cols: number
 ```
 
-_Not described yet._
+How many columns wide it is.
 
 ### `rows`
 
@@ -44,4 +44,4 @@ _Not described yet._
 readonly rows: number
 ```
 
-_Not described yet._
+How many rows tall it is.

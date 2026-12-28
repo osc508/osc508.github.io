@@ -11,7 +11,7 @@ interface Options {
 }
 ```
 
-_Not described yet._
+What a client needs to know about your program, how it writes to the terminal, and what to call when the terminal wants something. Only `name` and `write` are needed. Pass it to [`new Client`](client-new.md).
 
 ## Fields
 

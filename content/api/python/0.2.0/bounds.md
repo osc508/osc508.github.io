@@ -20,7 +20,7 @@ element and to those that take actions.
 col: int
 ```
 
-_Not described yet._
+The column of its left edge, counted from 0.
 
 ### `row`
 
@@ -28,7 +28,7 @@ _Not described yet._
 row: int
 ```
 
-_Not described yet._
+The row of its top edge, counted from 0.
 
 ### `cols`
 
@@ -36,7 +36,7 @@ _Not described yet._
 cols: int
 ```
 
-_Not described yet._
+How many columns wide it is.
 
 ### `rows`
 
@@ -44,4 +44,4 @@ _Not described yet._
 rows: int
 ```
 
-_Not described yet._
+How many rows tall it is.

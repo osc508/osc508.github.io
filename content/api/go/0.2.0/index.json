@@ -16,7 +16,7 @@
     "group": "Types",
     "concept": "type.error",
     "signature": "",
-    "summary": "Why a tree can't be sent.",
+    "summary": "Why a tree couldn't be sent.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/node.go#L18"
   },
   {
@@ -206,7 +206,7 @@
     "group": "Types",
     "concept": "type.element",
     "signature": "type Element struct {\n\tKey string\n\n\tRole  Role\n\tLabel string\n\n\tValue       string\n\tDescription string\n\tPlaceholder string\n\tLang        string\n\n\tActions       []ActionName\n\tCustomActions []CustomAction\n\n\tSelected State\n\tChecked  State\n\tExpanded State\n\tPressed  State\n\n\tBusy     bool\n\tDisabled bool\n\tRequired bool\n\tInvalid  bool\n\n\tProtected       bool\n\tMultiline       bool\n\tMultiselectable bool\n\tReadOnly        bool\n\n\tNum, Min, Max, Step *float64\n\n\tPos, Size  int\n\tLevel      int\n\tRows, Cols int\n\n\tRow, Col *int\n\n\tLive      Live\n\tSelection *Selection\n\tBounds    *Bounds\n\n\tLabelledBy       []string\n\tDescribedBy      []string\n\tControls         []string\n\tActiveDescendant string\n\n\tChildren []*Element\n}",
-    "summary": "Element is one control and what's inside it (§7.3).",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/element.go#L179"
   },
   {
@@ -226,7 +226,7 @@
     "group": "Types",
     "concept": "type.options",
     "signature": "type Options struct {\n\tName string\n\n\tOnDemand func()\n\n\tOnAction func(Action)\n\n\tTextActions bool\n\n\tSkipQuery bool\n\n\tSkipDrain bool\n}",
-    "summary": "Options for a [`Client`](client.md).",
+    "summary": "What a client needs to know about your program, and what to call when the terminal wants something.",
     "source": "https://github.com/osc508/go/blob/v0.2.0/client.go#L11"
   },
   {

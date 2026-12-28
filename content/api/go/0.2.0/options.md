@@ -16,7 +16,7 @@ type Options struct {
 }
 ```
 
-Options for a [`Client`](client.md). Only Name is needed.
+What a client needs to know about your program, and what to call when the terminal wants something. Only the name is needed. Pass it to [`New`](new.md).
 
 ## Fields
 

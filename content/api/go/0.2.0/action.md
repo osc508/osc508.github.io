@@ -24,7 +24,7 @@ Action is something a consumer asked the program to do.
 Key string
 ```
 
-Key is the key of the element to act on.
+The key of the element to act on. It's always one that was in the last tree you published.
 
 ### `Name`
 
@@ -32,7 +32,7 @@ Key is the key of the element to act on.
 Name ActionName
 ```
 
-_Not described yet._
+What to do to it. It's always something that the element listed. See [`ActionName`](actionname.md).
 
 ### `CustomID`
 
@@ -58,7 +58,7 @@ multiline.
 Num *float64
 ```
 
-_Not described yet._
+The number to change the element to, when someone sets the value of something with a number, such as a slider.
 
 ### `Selection`
 

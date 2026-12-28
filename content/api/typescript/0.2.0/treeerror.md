@@ -4,8 +4,9 @@
 class TreeError extends Error
 ```
 
-Why a tree can't be sent. These are bugs in the program: the terminal would turn the tree down too, and it still has
-the last one that could be sent.
+Why a tree couldn't be sent. It nearly always means a bug in how the tree is built, because the terminal would turn the same tree down. The terminal keeps the last tree that could be sent.
+
+[`Client.publish`](client-publish.md) returns it. If it stopped your program instead, that would happen only to people whose assistive technology reads the tree.
 
 ## Fields
 
@@ -15,7 +16,7 @@ the last one that could be sent.
 override readonly name = "TreeError"
 ```
 
-_Not described yet._
+Always `TreeError`.
 
 ### `code`
 
@@ -23,4 +24,9 @@ _Not described yet._
 readonly code: keyof typeof reasons
 ```
 
-_Not described yet._
+What's wrong with the tree:
+
+- `too-deep`: elements are nested more than 64 levels deep.
+- `too-many-children`: one element has more than 2000 children.
+- `too-many-nodes`: the tree has more elements than the terminal takes. Every terminal takes at least 2000.
+- `too-large`: the update is larger than the terminal takes. Every terminal takes at least 256 KiB.

@@ -206,7 +206,7 @@
     "group": "Types",
     "concept": "type.element",
     "signature": "pub struct Element {\n    pub key: String,\n    pub children: Vec<Element>,\n    pub role: Role,\n    pub label: Option<String>,\n    pub value: Option<String>,\n    pub description: Option<String>,\n    pub placeholder: Option<String>,\n    pub lang: Option<String>,\n    pub actions: Vec<ActionName>,\n    pub custom_actions: Vec<CustomAction>,\n    pub selected: Option<bool>,\n    pub checked: Option<Checked>,\n    pub pressed: Option<bool>,\n    pub expanded: Option<bool>,\n    pub busy: bool,\n    pub disabled: bool,\n    pub required: bool,\n    pub invalid: bool,\n    pub protected: bool,\n    pub multiline: bool,\n    pub multiselectable: bool,\n    pub readonly: bool,\n    pub num: Option<f64>,\n    pub min: Option<f64>,\n    pub max: Option<f64>,\n    pub step: Option<f64>,\n    pub pos: Option<usize>,\n    pub size: Option<usize>,\n    pub level: Option<usize>,\n    pub rows: Option<usize>,\n    pub cols: Option<usize>,\n    pub row: Option<usize>,\n    pub col: Option<usize>,\n    pub live: Option<Live>,\n    pub bounds: Option<Bounds>,\n    pub selection: Option<Selection>,\n    pub labelled_by: Vec<String>,\n    pub described_by: Vec<String>,\n    pub controls: Vec<String>,\n    pub active_descendant: Option<String>,\n}",
-    "summary": "One control, and what's inside it (§7.3).",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/element.rs#L173"
   },
   {
@@ -266,7 +266,7 @@
     "group": "Types",
     "concept": "type.error",
     "signature": "pub enum Error {\n    TooDeep,\n    TooManyNodes,\n    TooManyChildren,\n    TooLarge,\n    Write,\n}",
-    "summary": "Why a tree can't be sent.",
+    "summary": "Why a tree couldn't be sent.",
     "source": "https://github.com/osc508/rust/blob/v0.2.0/src/tree.rs#L164"
   },
   {

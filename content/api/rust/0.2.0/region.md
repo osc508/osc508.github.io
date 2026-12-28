@@ -17,7 +17,7 @@ The rows of the screen that an inline program draws in (§7.5).
 pub rows: u16
 ```
 
-How many rows.
+How many rows of the screen your program draws in.
 
 ### `cursor`
 
@@ -25,5 +25,4 @@ How many rows.
 pub cursor: Option<u16>
 ```
 
-Which of them the cursor is on once a frame is drawn, from 0. `None`
-means the last one, where most inline programs leave it.
+Which of those rows the cursor is on once a frame is drawn, counted from 0. Leave it out if that's the last one, which is where most inline programs leave it.

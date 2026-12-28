@@ -51,8 +51,33 @@ type Element struct {
 }
 ```
 
-Element is one control and what's inside it (§7.3). The zero value of a
-field leaves it out.
+One thing on screen, such as a button or an item in a list, and what's inside it. It says what the thing is, what it's called, and what state it's in, which is what a screen reader tells people about it.
+
+Every field is described below. Fill in the ones that apply and leave out the rest. Most elements need only a key, a role and a label.
+
+## Example
+
+A file in a list of 5,000, with only some of them on screen. Users can open it, or move to it, with their screen reader.
+
+```go
+file := &osc508.Element{
+	Key:      "file:main.go",
+	Role:     osc508.RoleOption,
+	Label:    "main.go, modified",
+	Selected: osc508.True,
+	Pos:      212,
+	Size:     5000,
+	Actions:  []osc508.ActionName{osc508.ActionFocus, osc508.ActionClick},
+	Bounds:   &osc508.Bounds{Col: 0, Row: 4, Cols: 80, Rows: 1},
+}
+```
+
+## Things to know
+
+- Describe what's on screen, and leave out decoration such as borders, padding and spinners.
+- Everything that people can use needs a name.
+- Escape sequences don't belong in text. Control characters become spaces, except for line breaks and tabs in a value that can have several lines.
+- Text over 1 KiB is cut short, and so is a value over 16 KiB.
 
 ## Fields
 
@@ -62,11 +87,11 @@ field leaves it out.
 Key string
 ```
 
-Key names the element, and has to be the same from one tree to the
-next for the terminal to see it as the same element. Use something that
-belongs to the thing shown, such as a file's path, rather than its row.
-Keys are unique in the whole tree. An element with no key is named after
-its parent and place in it, and so is one whose key is already taken.
+A name for the element that people never see or hear. Give it the same key in every tree, so the terminal knows it's the same element. If the key changes, a screen reader can lose its place.
+
+Use something that belongs to the thing itself, such as a file's path, rather than its row on screen. Each key can be in the tree only once. An element without a key, or with one that's already taken, is known by its place in the tree instead.
+
+Focus, actions and relationships between elements all use keys.
 
 ### `Role`
 
@@ -74,7 +99,9 @@ its parent and place in it, and so is one whose key is already taken.
 Role Role
 ```
 
-_Not described yet._
+What kind of thing it is, such as a button, a checkbox or an item in a list. Screen readers say it after the name, and use it to decide how people can move through it and work with it. See [`Role`](role.md).
+
+An element without one is a `generic`, which screen readers don't mention.
 
 ### `Label`
 
@@ -82,7 +109,9 @@ _Not described yet._
 Label string
 ```
 
-_Not described yet._
+The element's name, which is the first thing people hear about it. Use the words that are on screen, such as "Save" or "notes.txt, modified". Everything that people can use needs one, or a `LabelledBy` that points to one.
+
+Leave out what the other fields say. With "Save button", people hear "button" twice.
 
 ### `Value`
 
@@ -90,10 +119,9 @@ _Not described yet._
 Value string
 ```
 
-Value is the element's text. An empty one is sent only for a textbox, a
-searchbox, and an element with a Selection or with ActionSetValue and no
-Num. A combobox that the user types in needs one of those, or the terminal
-takes it for one that only opens a menu.
+What the element holds: the text that's in a text field, or the text of a document. For a number, such as a slider's, use `Num` instead.
+
+An empty value is left out, except for elements that people type in: a `textbox`, a `searchbox`, anything with a `Selection`, and anything that accepts `ActionSetValue` and has no `Num`. A `combobox` that people type in needs a `Selection` or `ActionSetValue`, or it's taken for a menu that they can't type in.
 
 ### `Description`
 
@@ -101,7 +129,7 @@ takes it for one that only opens a menu.
 Description string
 ```
 
-_Not described yet._
+More about the element than its name, such as a hint or a keyboard shortcut. A list's filter or mode goes here too, rather than in `Label`, because a label that changes can sound like a different element.
 
 ### `Placeholder`
 
@@ -109,7 +137,7 @@ _Not described yet._
 Placeholder string
 ```
 
-_Not described yet._
+The hint that a text field shows while it's empty, such as "Search files". It doesn't replace a label.
 
 ### `Lang`
 
@@ -117,7 +145,7 @@ _Not described yet._
 Lang string
 ```
 
-_Not described yet._
+The language of the element's text, as a tag such as `en` or `pt-BR`, so that it can be read out in the right voice. You only need it where the language is different from the parent element's.
 
 ### `Actions`
 
@@ -125,7 +153,11 @@ _Not described yet._
 Actions []ActionName
 ```
 
-Actions the element accepts. The terminal offers no others.
+What people can do to the element through their screen reader or another tool, such as click it or expand it. The terminal offers only what's listed here, so list only what your program handles. See [`ActionName`](actionname.md).
+
+Actions of your own go in `CustomActions`. `custom` is ignored here.
+
+`ActionSetValue` and `ActionSetSelection` work only if you turn on `TextActions` in the [`Options`](options.md).
 
 ### `CustomActions`
 
@@ -133,7 +165,7 @@ Actions the element accepts. The terminal offers no others.
 CustomActions []CustomAction
 ```
 
-_Not described yet._
+Actions that only your program has, such as "Stage file". Assistive technology can list them for people to choose from. At most 16 are sent for one element. See [`CustomAction`](customaction.md).
 
 ### `Selected`
 
@@ -141,7 +173,9 @@ _Not described yet._
 Selected State
 ```
 
-_Not described yet._
+Whether it's selected, in a list, a grid, a tree or a set of tabs.
+
+For something that can be selected but isn't, use `False`. `Unset` means that it can't be selected at all. [`StateOf`](stateof.md) makes either from a `bool`.
 
 ### `Checked`
 
@@ -149,7 +183,9 @@ _Not described yet._
 Checked State
 ```
 
-_Not described yet._
+Whether a checkbox, a switch, a radio button or a menu item is checked. It can also be mixed, for a checkbox that stands for several things when only some of them are checked.
+
+`Unset` means that it can't be checked at all. This is the only field that takes `Mixed`.
 
 ### `Expanded`
 
@@ -157,7 +193,9 @@ _Not described yet._
 Expanded State
 ```
 
-_Not described yet._
+Whether it's open, for something that opens and closes, such as a folder in a tree or the list under a search field.
+
+`Unset` means that it doesn't open or close.
 
 ### `Pressed`
 
@@ -165,7 +203,9 @@ _Not described yet._
 Pressed State
 ```
 
-_Not described yet._
+Whether a toggle button is on, such as one for bold text.
+
+`Unset` means that it's an ordinary button.
 
 ### `Busy`
 
@@ -173,7 +213,7 @@ _Not described yet._
 Busy bool
 ```
 
-_Not described yet._
+Whether what's in it is still loading or changing, such as search results that are still arriving.
 
 ### `Disabled`
 
@@ -181,7 +221,7 @@ _Not described yet._
 Disabled bool
 ```
 
-_Not described yet._
+Whether it's there but can't be used right now, such as a "Save" button when there's nothing to save.
 
 ### `Required`
 
@@ -189,7 +229,7 @@ _Not described yet._
 Required bool
 ```
 
-_Not described yet._
+Whether a form field has to be filled in.
 
 ### `Invalid`
 
@@ -197,7 +237,7 @@ _Not described yet._
 Invalid bool
 ```
 
-_Not described yet._
+Whether what's in a form field is wrong, such as a date that doesn't exist. Say what's wrong with it in `Description`, or point to the message with `DescribedBy`.
 
 ### `Protected`
 
@@ -205,7 +245,7 @@ _Not described yet._
 Protected bool
 ```
 
-Protected is for a secret. Its value is never sent (§12.3).
+Whether it holds a secret, such as a password. Its value and caret are never sent, even if you fill them in, and neither is how long the value is.
 
 ### `Multiline`
 
@@ -213,7 +253,7 @@ Protected is for a secret. Its value is never sent (§12.3).
 Multiline bool
 ```
 
-_Not described yet._
+Whether a text field can hold more than one line. If not, line breaks and tabs in its value become spaces. A `document`, a `code` and a `log` can always have several lines.
 
 ### `Multiselectable`
 
@@ -221,7 +261,7 @@ _Not described yet._
 Multiselectable bool
 ```
 
-_Not described yet._
+Whether people can select more than one thing in this list, grid or tree.
 
 ### `ReadOnly`
 
@@ -229,7 +269,7 @@ _Not described yet._
 ReadOnly bool
 ```
 
-_Not described yet._
+Whether people can read the value but not change it.
 
 ### `Num`
 
@@ -237,7 +277,9 @@ _Not described yet._
 Num *float64
 ```
 
-_Not described yet._
+The value of something that's a number, such as a slider, a progress bar or a spin button.
+
+It's a pointer, because 0 is a number like any other. `nil` leaves it out, for progress that can't be measured.
 
 ### `Min`
 
@@ -245,7 +287,7 @@ _Not described yet._
 Min *float64
 ```
 
-_Not described yet._
+The lowest that `Num` can be.
 
 ### `Max`
 
@@ -253,7 +295,7 @@ _Not described yet._
 Max *float64
 ```
 
-_Not described yet._
+The highest that `Num` can be.
 
 ### `Step`
 
@@ -261,7 +303,7 @@ _Not described yet._
 Step *float64
 ```
 
-_Not described yet._
+How much `Num` changes each time someone steps it up or down.
 
 ### `Pos`
 
@@ -269,8 +311,9 @@ _Not described yet._
 Pos int
 ```
 
-Pos is 1-based. Size may be more than the elements present, for long
-lists that only include what's on screen.
+Its place in its list, counted from 1. Together with `Size`, it lets a screen reader say "3 of 50".
+
+You need both when only part of a list is in the tree, because the terminal can't count what isn't there.
 
 ### `Size`
 
@@ -278,8 +321,9 @@ lists that only include what's on screen.
 Size int
 ```
 
-Pos is 1-based. Size may be more than the elements present, for long
-lists that only include what's on screen.
+How many things are in the list, including the ones that aren't in the tree. For a list of 50,000 with 20 on screen, put those 20 in the tree and give each of them a size of 50,000.
+
+This goes on the items, beside `Pos`, not on the list.
 
 ### `Level`
 
@@ -287,7 +331,7 @@ lists that only include what's on screen.
 Level int
 ```
 
-_Not described yet._
+How deep it is, counted from 1: a heading's level, or how far into a tree an item is.
 
 ### `Rows`
 
@@ -295,7 +339,7 @@ _Not described yet._
 Rows int
 ```
 
-_Not described yet._
+How many rows a table or a grid has, including the ones that aren't in the tree.
 
 ### `Cols`
 
@@ -303,7 +347,7 @@ _Not described yet._
 Cols int
 ```
 
-_Not described yet._
+How many columns a table or a grid has, including the ones that aren't in the tree.
 
 ### `Row`
 
@@ -311,7 +355,9 @@ _Not described yet._
 Row *int
 ```
 
-Row and Col are 0-based.
+The row that a cell is in, counted from 0. `Pos` and `Level` are counted from 1 instead.
+
+It's a pointer, because 0 is the first row. `nil` leaves it out.
 
 ### `Col`
 
@@ -319,7 +365,9 @@ Row and Col are 0-based.
 Col *int
 ```
 
-Row and Col are 0-based.
+The column that a cell is in, counted from 0.
+
+It's a pointer, because 0 is the first column. `nil` leaves it out.
 
 ### `Live`
 
@@ -327,7 +375,9 @@ Row and Col are 0-based.
 Live Live
 ```
 
-_Not described yet._
+Whether a change to the element is read out when people are somewhere else in the program. Use it for short text that changes now and then, such as "12 results", and not for anything large or fast. See [`Live`](live.md).
+
+A `status` is already polite and an `alert` is already assertive, so they don't need it.
 
 ### `Selection`
 
@@ -335,7 +385,7 @@ _Not described yet._
 Selection *Selection
 ```
 
-_Not described yet._
+Where the caret is in `Value`, or what's selected there. Screen readers use it to follow along as people type and move the caret. See [`Selection`](selection.md).
 
 ### `Bounds`
 
@@ -343,7 +393,11 @@ _Not described yet._
 Bounds *Bounds
 ```
 
-_Not described yet._
+Where the element is on screen. The terminal can use it to show what a screen reader is reading, and magnifiers can follow it.
+
+Give it to the element that has the focus, and to everything that people can act on or type in. If you know only which row something is on, give the whole row.
+
+See [`Bounds`](bounds.md).
 
 ### `LabelledBy`
 
@@ -351,7 +405,7 @@ _Not described yet._
 LabelledBy []string
 ```
 
-Keys of other elements in the tree.
+The keys of the elements that name this one, for when its name is already somewhere else on screen.
 
 ### `DescribedBy`
 
@@ -359,7 +413,7 @@ Keys of other elements in the tree.
 DescribedBy []string
 ```
 
-_Not described yet._
+The keys of the elements that say more about this one, such as the message that explains what's wrong with a field.
 
 ### `Controls`
 
@@ -367,7 +421,7 @@ _Not described yet._
 Controls []string
 ```
 
-_Not described yet._
+The keys of the elements that this one changes, such as the list that a search field filters.
 
 ### `ActiveDescendant`
 
@@ -375,7 +429,9 @@ _Not described yet._
 ActiveDescendant string
 ```
 
-_Not described yet._
+The key of the current item, while the focus stays on this element. Use it for a search field with a list of results: the focus stays on the field as people type, and this says which result Enter would choose.
+
+It counts only on the element that has the focus. Leave it out when there's no current item, for example because nothing matches.
 
 ### `Children`
 
@@ -383,4 +439,4 @@ _Not described yet._
 Children []*Element
 ```
 
-_Not described yet._
+What's inside the element, in the order that people should read it. One element can hold up to 2000, and elements can be up to 64 levels deep.

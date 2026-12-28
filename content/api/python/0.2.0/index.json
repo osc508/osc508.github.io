@@ -216,7 +216,7 @@
     "group": "Types",
     "concept": "type.element",
     "signature": "@dataclass\nclass Element:\n    role: Role\n    key: Optional[str] = None\n    label: Optional[str] = None\n    value: Optional[str] = None\n    description: Optional[str] = None\n    placeholder: Optional[str] = None\n    lang: Optional[str] = None\n    actions: Sequence[ActionName] = ()\n    custom_actions: Sequence[CustomAction] = ()\n    selected: Optional[bool] = None\n    checked: Union[bool, Literal[\"mixed\"], None] = None\n    expanded: Optional[bool] = None\n    pressed: Optional[bool] = None\n    busy: bool = False\n    disabled: bool = False\n    required: bool = False\n    invalid: bool = False\n    protected: bool = False\n    multiline: bool = False\n    multiselectable: bool = False\n    readonly: bool = False\n    num: Optional[float] = None\n    min: Optional[float] = None\n    max: Optional[float] = None\n    step: Optional[float] = None\n    pos: Optional[int] = None\n    size: Optional[int] = None\n    level: Optional[int] = None\n    rows: Optional[int] = None\n    cols: Optional[int] = None\n    row: Optional[int] = None\n    col: Optional[int] = None\n    live: Optional[Live] = None\n    selection: Optional[Selection] = None\n    bounds: Optional[Bounds] = None\n    labelled_by: Sequence[str] = ()\n    described_by: Sequence[str] = ()\n    controls: Sequence[str] = ()\n    active_descendant: Optional[str] = None\n    children: Sequence[Element] = ()",
-    "summary": "One control and what's inside it (§7.3).",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_element.py#L62"
   },
   {
@@ -256,7 +256,7 @@
     "group": "Types",
     "concept": "type.error",
     "signature": "class TreeError(Exception)",
-    "summary": "Why a tree can't be sent.",
+    "summary": "Why a tree couldn't be sent.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_node.py#L30"
   },
   {
@@ -266,7 +266,7 @@
     "group": "Types",
     "concept": "error.new",
     "signature": "TreeError(code: Reason)",
-    "summary": "",
+    "summary": "Makes an error of your own.",
     "source": "https://github.com/osc508/python/blob/v0.2.0/src/osc508/_node.py#L34"
   },
   {

@@ -20,7 +20,7 @@ relative to the region's top row.
 Rows int
 ```
 
-_Not described yet._
+How many rows of the screen your program draws in.
 
 ### `Cursor`
 
@@ -28,5 +28,4 @@ _Not described yet._
 Cursor *int
 ```
 
-Cursor is 0-based. Nil means the last row, Rows - 1, which is where most
-inline programs leave it.
+Which of those rows the cursor is on once a frame is drawn, counted from 0. Leave it out if that's the last one, which is where most inline programs leave it.

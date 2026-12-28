@@ -21,7 +21,7 @@ Something a screen reader or an agent asked the program to do.
 pub key: String
 ```
 
-The key of the element to act on.
+The key of the element to act on. It's always one that was in the last tree you published.
 
 ### `name`
 
@@ -29,7 +29,7 @@ The key of the element to act on.
 pub name: ActionName
 ```
 
-What to do to it. Only what the element listed arrives here.
+What to do to it. It's always something that the element listed. See [`ActionName`](actionname.md).
 
 ### `custom_id`
 
@@ -55,7 +55,7 @@ is multiline.
 pub num: Option<f64>
 ```
 
-The new value, for `ActionName::SetValue` on an element with a number.
+The number to change the element to, when someone sets the value of something with a number, such as a slider.
 
 ### `selection`
 

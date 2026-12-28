@@ -19,7 +19,15 @@ for (let m; (m = re.exec(text)); ) {
     if (kind === "enum") for (const p of body.matchAll(/(\/\*(?:(?!\*\/)[\s\S])*\*\/)?\s*(OSC508_\w+)([^,/\n]*),?(?:[ \t]*(\/\*[^\n]*\*\/))?/g))
       members.push({ name: p[2], sig: (p[2] + p[3]).trim(), doc: clean((p[4] ?? (name === "osc508_role" || name === "osc508_actions" ? "" : p[1] ?? "")).trim()) });
     else for (const p of body.matchAll(/(\/\*(?:(?!\*\/)[\s\S])*\*\/)?\s*([a-z][^;/]*);(?:[ \t]*(\/\*[^\n]*\*\/))?/g))
-      members.push({ name: /\(\*(\w+)\)/.exec(p[2])?.[1] ?? p[2].split(",").map((s) => /(\w+)(\[\d+\])?( : 1)?$/.exec(s.trim())[1]).join(", "), sig: p[2].trim() + ";", doc: clean((p[1] ?? p[3] ?? "").trim()) });
+    {
+      const doc = clean((p[1] ?? p[3] ?? "").trim());
+      const pointer = /\(\*(\w+)\)/.exec(p[2])?.[1];
+      if (pointer) { members.push({ name: pointer, sig: p[2].trim() + ";", doc }); continue; }
+      // One for each name in a declaration such as "long pos, size;".
+      const [first, ...rest] = p[2].trim().split(/,\s*/);
+      const type = first.replace(/\s*\**\w+(\[\d+\])?( : 1)?$/, "");
+      for (const [i, one] of [first, ...rest].entries()) members.push({ name: /(\w+)(\[\d+\])?( : 1)?$/.exec(one)[1], sig: (i ? `${type} ${one}` : one) + ";", doc });
+    }
     out.push({ name, kind, sig: bare(decl), members, ...at });
   } else {
     const name = decl.startsWith("#define") ? "OSC508_BOOL" : /(\w+)\s*\(/.exec(decl)[1];

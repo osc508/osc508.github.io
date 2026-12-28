@@ -129,3 +129,17 @@ void close_client(struct osc508_client *client)
 	disable_raw_mode();
 	/* #end */
 }
+
+void element(struct osc508_tree *tree, struct osc508_element *list)
+{
+	/* #type.element */
+	struct osc508_element *file = osc508_add(tree, list, OSC508_ROLE_OPTION, "file:main.c");
+
+	file->label = "main.c, modified";
+	file->selected = OSC508_TRUE;
+	file->pos = 212;
+	file->size = 5000;
+	file->actions = OSC508_ACTION_FOCUS | OSC508_ACTION_CLICK;
+	osc508_set_bounds(file, 0, 4, 80, 1);
+	/* #end */
+}

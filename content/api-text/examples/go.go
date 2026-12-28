@@ -146,3 +146,19 @@ func Close(client *osc508.Client, disableRawMode func()) {
 	disableRawMode()
 	// #end
 }
+
+func Element() *osc508.Element {
+	// #type.element
+	file := &osc508.Element{
+		Key:      "file:main.go",
+		Role:     osc508.RoleOption,
+		Label:    "main.go, modified",
+		Selected: osc508.True,
+		Pos:      212,
+		Size:     5000,
+		Actions:  []osc508.ActionName{osc508.ActionFocus, osc508.ActionClick},
+		Bounds:   &osc508.Bounds{Col: 0, Row: 4, Cols: 80, Rows: 1},
+	}
+	// #end
+	return file
+}

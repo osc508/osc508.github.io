@@ -18,7 +18,9 @@ code points into Value.
 Anchor int
 ```
 
-_Not described yet._
+Where the selection starts, which is the end that stays put while people change it. It can come after `Focus`.
+
+It's counted in Unicode code points from 0, not in bytes.
 
 ### `Focus`
 
@@ -26,4 +28,4 @@ _Not described yet._
 Focus int
 ```
 
-_Not described yet._
+Where the caret is, counted in the same way. It's the same as `Anchor` when nothing is selected.

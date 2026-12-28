@@ -1,4 +1,4 @@
-use osc508::{Action, ActionName, Client, Element, Priority, Role, Tree};
+use osc508::{Action, ActionName, Bounds, Client, Element, Priority, Role, Tree};
 use std::sync::mpsc::Sender;
 
 pub fn whole(
@@ -149,4 +149,20 @@ pub fn resume(client: &Client, open_editor: impl Fn(), enable_raw_mode: impl Fn(
     client.resume();
     draw();
     // #end
+}
+
+pub fn element() -> Element {
+    // #type.element
+    let file = Element {
+        role: Role::Option,
+        label: Some("main.rs, modified".into()),
+        selected: Some(true),
+        pos: Some(212),
+        size: Some(5000),
+        actions: vec![ActionName::Focus, ActionName::Click],
+        bounds: Some(Bounds { col: 0, row: 4, cols: 80, rows: 1 }),
+        ..Element::new("file:main.rs")
+    };
+    // #end
+    file
 }

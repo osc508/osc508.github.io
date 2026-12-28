@@ -126,7 +126,7 @@
     "group": "Types",
     "concept": "type.options",
     "signature": "interface Options {\n    name: string\n    write: (data: string) => void\n    onDemand?: () => void\n    onAction?: (action: Action) => void\n    textActions?: boolean\n    fence?: (query: string) => Promise<unknown>\n}",
-    "summary": "",
+    "summary": "What a client needs to know about your program, how it writes to the terminal, and what to call when the terminal wants something.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/client.ts#L26"
   },
   {
@@ -146,7 +146,7 @@
     "group": "Types",
     "concept": "type.actiondetail",
     "signature": "type ActionDetail =\n  | { name: Exclude<ActionName, \"custom\" | \"set_value\" | \"set_selection\"> }\n    | { name: \"custom\"; customId: number }\n    | { name: \"set_value\"; value?: string; num?: number }\n  | { name: \"set_selection\"; selection: Selection }",
-    "summary": "",
+    "summary": "What to do to an element, as part of an [`Action`](action.md).",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/element.ts#L214"
   },
   {
@@ -186,7 +186,7 @@
     "group": "Types",
     "concept": "type.element",
     "signature": "interface Element {\n    key?: string\n  role: Role\n  label?: string\n  value?: string\n  description?: string\n  placeholder?: string\n  lang?: string\n    actions?: readonly Exclude<ActionName, \"custom\">[]\n  customActions?: readonly CustomAction[]\n    selected?: boolean\n  checked?: boolean | \"mixed\"\n  expanded?: boolean\n  pressed?: boolean\n  busy?: boolean\n  disabled?: boolean\n  required?: boolean\n  invalid?: boolean\n    protected?: boolean\n  multiline?: boolean\n  multiselectable?: boolean\n  readonly?: boolean\n  num?: number\n  min?: number\n  max?: number\n  step?: number\n    pos?: number\n  size?: number\n  level?: number\n  rows?: number\n  cols?: number\n    row?: number\n  col?: number\n  live?: Live\n  selection?: Selection\n  bounds?: Bounds\n    labelledBy?: readonly string[]\n  describedBy?: readonly string[]\n  controls?: readonly string[]\n  activeDescendant?: string\n  children?: readonly Element[]\n}",
-    "summary": "One control and what's inside it (§7.3).",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/element.ts#L124"
   },
   {
@@ -296,7 +296,7 @@
     "group": "Types",
     "concept": "type.error",
     "signature": "class TreeError extends Error",
-    "summary": "Why a tree can't be sent.",
+    "summary": "Why a tree couldn't be sent.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/node.ts#L23"
   },
   {
@@ -306,7 +306,7 @@
     "group": "Types",
     "concept": "error.new",
     "signature": "new TreeError(code: keyof typeof reasons)",
-    "summary": "",
+    "summary": "Makes an error of your own.",
     "source": "https://github.com/osc508/typescript/blob/v0.2.0/src/node.ts#L27"
   }
 ]
