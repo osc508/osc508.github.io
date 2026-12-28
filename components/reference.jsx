@@ -1,5 +1,5 @@
 // A library's API reference: the overview of a version, and the page of each function and type in it.
-import { LANGS, counterparts, groups, history, page, pages, summary, url, versions } from "../lib/api.mjs";
+import { LANGS, counterparts, groups, history, overviewTitle, page, pages, summary, url, versions } from "../lib/api.mjs";
 import { CodeBlock } from "./example.jsx";
 import { Frame } from "./frame.jsx";
 import { Versions } from "./versions.jsx";
@@ -21,7 +21,7 @@ export function Reference({ lang, version, slug }) {
   return (
     <Frame here={url(lang, version, slug)} sections={[...sections, ...(others.length ? [{ id: "in-other-languages", html: "In other languages" }] : []), ...(self ? [{ id: "history", html: "History" }, { id: "source-code", html: "Source code" }] : [])]}>
       <main id="main" className="home example api">
-        <h1>{self ? <code>{self.name}</code> : `${LANGS[lang]} API Reference`}</h1>
+        <h1>{self ? <code>{self.name}</code> : overviewTitle(lang, version)}</h1>
         <Versions rows={rows} version={version} latest={newest} />
         {version !== newest && <p className="notice"><strong>This version is outdated.</strong> The latest is <a href={other(newest)}>{newest}</a>.</p>}
         {self ? parts.map(({ html, code, lang: language }, n) => (html ? <Html key={n} className="text" html={html} /> : <CodeBlock key={n} code={code} lang={language} />))
