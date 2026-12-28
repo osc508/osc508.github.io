@@ -99,6 +99,8 @@ OSC 508 has been tested with JAWS, Narrator and NVDA on Windows, Orca on Linux, 
   Accessibility infrastructure for UI toolkits. A lot of OSC 508's property set is based on this.
 - [opentui#423: Accessibility](https://github.com/anomalyco/opentui/issues/423)\
   A discussion of how a TUI framework could support screen readers.
+- [ratatui#2888: a11y support](https://github.com/ratatui/ratatui/discussions/2888)\
+  A discussion of how Ratatui could support screen readers. One maintainer says "the real workaround on this is to fully redesign the terminal protocol to build this in".
 - [terminal#14342: [Spec] VT Sequence for Screen Reader Control](https://github.com/microsoft/terminal/pull/14342)\
   A proposed Windows Terminal spec for escape sequences that pause a screen reader's announcements and give it text to speak.
 
