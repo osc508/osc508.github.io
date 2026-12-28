@@ -46,7 +46,7 @@ Screen readers also differ significantly from one another in their behaviour, an
 
 Ectoplasm is a Ghostty fork with OSC 508 patched in. It's available to download today.
 
-- [Install Ectoplasm](/ectoplasm/)
+- [Install Ectoplasm](/downloads/ectoplasm/)
 - [Install fzf](/downloads/fzf/)
 - [Install Posting](/downloads/posting/)
 
