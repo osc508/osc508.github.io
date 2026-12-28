@@ -1,5 +1,5 @@
 // Every page: the header, the menu of the whole site, the page itself, and its contents if it has sections.
-import { LANGS, groups as apiGroups, url, versions } from "../lib/api.mjs";
+import { LANGS, addresses, groups as apiGroups, url, versionAt } from "../lib/api.mjs";
 import { groups } from "../lib/site-map.mjs";
 import { Contents } from "./contents.jsx";
 import { Header } from "./header.jsx";
@@ -10,15 +10,15 @@ const Item = ({ name, href, here, children }) => <li><a href={href} aria-current
 // A library's API reference only shows on the library's own pages. It has the version that's being read, or else the latest,
 // and lists its functions and types once the reader is inside it.
 function Api({ lang, here }) {
-  const inside = versions(lang).find((version) => here.startsWith(url(lang, version)));
-  const version = inside ?? versions(lang)[0];
+  const inside = addresses(lang).find((at) => here.startsWith(url(lang, at)));
+  const at = inside ?? "latest";
   return (
     <ul>
-      <Item name={`API reference (${version})`} href={url(lang, version)} here={here}>
-        {inside && apiGroups(lang, version).map(({ name, pages }) => (
+      <Item name={`API reference (${versionAt(lang, at)})`} href={url(lang, at)} here={here}>
+        {inside && apiGroups(lang, at).map(({ name, pages }) => (
           <section key={name}>
             <h3>{name}</h3>
-            <ul>{pages.map((page) => <Item key={page.slug} name={page.short.replace(/^osc508_/, "")} href={url(lang, version, page.slug)} here={here} />)}</ul>
+            <ul>{pages.map((page) => <Item key={page.slug} name={page.short.replace(/^osc508_/, "")} href={url(lang, at, page.slug)} here={here} />)}</ul>
           </section>
         ))}
       </Item>

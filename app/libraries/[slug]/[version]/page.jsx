@@ -1,18 +1,16 @@
 import { Reference } from "../../../../components/reference.jsx";
-import { LANGS, overviewTitle, url, versions } from "../../../../lib/api.mjs";
+import { LANGS, addresses, metadata, overviewTitle, versionAt } from "../../../../lib/api.mjs";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => Object.keys(LANGS).flatMap((slug) => versions(slug).map((version) => ({ slug, version })));
+export const generateStaticParams = () => Object.keys(LANGS).flatMap((slug) => addresses(slug).map((version) => ({ slug, version })));
 
 export async function generateMetadata({ params }) {
-  const { slug: lang, version } = await params;
-  const title = overviewTitle(lang, version);
-  const description = `Every function and type in version ${version} of the OSC 508 library for ${LANGS[lang]}.`;
-  // Keeps outdated versions out of search results.
-  return { title, description, robots: version === versions(lang)[0] ? undefined : "noindex", openGraph: { title, description, type: "website", url: url(lang, version) } };
+  const { slug: lang, version: at } = await params;
+  const description = `Every function and type in version ${versionAt(lang, at)} of the OSC 508 library for ${LANGS[lang]}.`;
+  return metadata(lang, at, undefined, { title: overviewTitle(lang, at), description, type: "website" });
 }
 
 export default async function Page({ params }) {
   const { slug, version } = await params;
-  return <Reference lang={slug} version={version} />;
+  return <Reference lang={slug} at={version} />;
 }

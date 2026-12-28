@@ -16,7 +16,7 @@ npm run build    # writes out/, and checks every link
 - `content/downloads.mdx` and `content/downloads` have the list of downloads and a page for each program. Ectoplasm's page was at `/ectoplasm/` before, and that address redirects.
 - `content/libraries.mdx` and `content/libraries` have the list of libraries and a page for each, with its install steps. The C page names a version in its download commands, so raise it after a release of the C library.
 - `lib/site-map.mjs` makes the menu that's beside every page, from the files in `content`. A new page is added by itself, and an example goes under the patterns that link to it in a list.
-- `content/api` has the API reference: a page for each public function and type, in every released version of each library. `npm run add-api` writes it, so don't edit it. The menu only lists a library's pages while you're reading them.
+- `content/api` has the API reference: a page for each public function and type, in every released version of each library. `npm run add-api` writes it, so don't edit it. The menu only lists a library's pages while you're reading them. The newest version is at `/libraries/go/latest/` as well as its number, and links go to `latest`, so the address that people link to and search engines know stays the same with each release. The numbered pages of the newest version name the `latest` ones as canonical, and older versions are marked `noindex`.
 - `content/api-text` says what a function does, once for all languages. A `:::go` block is only for Go, and `{wanted}` links to what each language calls it. The code in `content/api-text/examples` goes in the texts. A function without a text here gets the comment from its library's code. `lib/counterparts.mjs` says where to look in a language that has nothing by the same name.
 - `public/assets/site.css` styles the whole site. The library docs at `/rust/`, `/go/` and `/typescript/` use it and the icons beside it too, so keep them at the same address. When you change it, raise the `?v=` number in `app/layout.jsx`, so nobody gets new pages with old styles.
 
@@ -38,4 +38,4 @@ Tag it in its own repository, and with that repository checked out beside this o
 npm run add-api go 0.2.1
 ```
 
-That adds its API reference and makes it the latest. With `-- --strict` it fails if anything public isn't described. Rust needs a Rust toolchain, Go needs Go and Python needs Python 3.
+That adds its API reference and makes it the latest, so `/latest/` shows it and the version before it gets `noindex`. With `-- --strict` it fails if anything public isn't described. Rust needs a Rust toolchain, Go needs Go and Python needs Python 3.

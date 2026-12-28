@@ -23,7 +23,7 @@ export function Versions({ rows, version, latest }) {
       <summary>{`Version ${version}${version === latest ? " (latest)" : ""}`}</summary>
       <ul>{rows.map(({ minor, links }) => (
         <li key={minor}><span id={`v${minor}`}>{minor}</span><ul aria-labelledby={`v${minor}`}>
-          {links.map(({ v, href }) => <li key={v}><a href={href} aria-current={v === version ? "page" : undefined}>{v}</a>{v === latest && " (latest)"}</li>)}
+          {links.map(({ v, href, current }) => <li key={v}><a href={href} aria-current={current || undefined}>{v}</a>{v === latest && " (latest)"}</li>)}
         </ul></li>
       ))}</ul>
     </details></nav>
