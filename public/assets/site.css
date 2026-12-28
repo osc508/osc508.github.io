@@ -219,3 +219,47 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .example .versions li + li { margin-top: 0; }
 .versions a { display: block; padding-block: .15rem; }
 .versions [aria-current] { color: var(--heading); font-weight: 600; text-decoration: none; border-bottom: 3px solid var(--link); }
+
+/* The interactive demo of the spec. It has no contents list, so it takes that space too. */
+.frame > .wide { grid-column: 2 / 4; container-type: inline-size; }
+@media (max-width: 75rem) { .frame > .wide { grid-column: 1 / 3; } }
+@media (max-width: 56rem) { .frame > .wide { grid-column: auto; } }
+.wide > :not(.demo) { max-width: 46rem; }
+.wide li + li { margin-top: .4rem; }
+.wide kbd { font: .9em var(--mono); background: var(--panel); padding: .08em .4em; border-radius: 4px; }
+.demo { display: grid; gap: 1rem; margin-block: 2rem; }
+.demo section { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.demo .strip { min-height: 2.6rem; flex-wrap: wrap; row-gap: .3rem; white-space: nowrap; }
+.demo h2 { font-size: 1rem; letter-spacing: 0; margin: 0; }
+.demo .kind { flex: 1; text-align: right; }
+.demo .screen { container-type: inline-size; padding: 1rem; }
+.demo .screen:focus-within { outline: 3px solid var(--link); outline-offset: -3px; border-radius: 0 0 7px 7px; }
+/* The cells shrink to fit the screen, because a terminal's rows can't wrap. */
+.demo .cells { position: relative; width: calc(var(--cols) * 1ch); margin-inline: auto; font: min(1rem, 100cqw / var(--cols) / .61)/1.2 var(--cells); }
+.demo .cells pre { font: inherit; padding: 0; white-space: pre; background: none; border-radius: 0; }
+.demo .cells pre div { position: relative; height: 1lh; }
+/* Stays in place after an emoji, which isn't always as wide as its cells. */
+.demo .edge { position: absolute; right: 0; background: var(--ground); }
+.demo .current { background: var(--link); color: var(--ground); }
+.demo .caret { background: var(--text); color: var(--ground); }
+.demo .dim { color: var(--dim); }
+@media (forced-colors: active) { .demo .current, .demo .caret { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+/* The controls are on top of the cells and can't be seen. They're all placed from the top left of the screen. */
+.demo .nodes { position: absolute; inset: 0; opacity: 0; }
+.demo .nodes * { position: absolute; font: inherit; }
+.demo .nodes [role=group], .demo .nodes [role=status] { inset: 0; pointer-events: none; }
+.demo .nodes [role=option], .demo .nodes input { pointer-events: auto; cursor: pointer; }
+.demo .nodes input { margin: 0; border: 0; padding: 0 1ch; cursor: text; }
+.demo .code { flex: 1; overflow-y: auto; font-size: .85rem; }
+.demo .code:focus-visible { outline-offset: -3px; }
+.demo .raw { height: 11rem; flex: none; word-break: break-all; }
+.demo .raw b { color: var(--dim); font-weight: inherit; white-space: nowrap; }
+.demo .decoded { height: 32rem; }
+.demo .string { color: light-dark(#3c5d03, #95ab07); }
+.demo .number { color: light-dark(#00588d, #39a8f8); }
+.demo .word { color: light-dark(#0a7f78, #ca9a01); }
+@container (min-width: 50rem) {
+  .demo { grid-template: auto minmax(0, 1fr) / 1fr 1fr; }
+  .demo .decoded { grid-area: 1 / 2 / 3 / 3; height: 38rem; }
+  .demo .raw { flex: 1 1 0; height: 0; }
+}
