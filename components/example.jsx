@@ -17,7 +17,8 @@ const plain = lightstar.colors["editor.foreground"];
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
 // The code as HTML, with colours from the themes that the rest of the site's colours come from.
-async function highlight(code, lang) {
+async function highlight(code, name) {
+  const lang = name === "tree" ? tree : name;
   const highlighter = await getSingletonHighlighter({ langs: [lang], themes: Object.values(themes) });
   const lines = highlighter.codeToTokensWithThemes(code, { lang: lang.name ?? lang, themes });
   return lines.map((line) => line.map(({ content, variants: { light, dark } }) => {
@@ -34,7 +35,7 @@ export async function Block({ children }) {
   if (!lang) return <pre>{children}</pre>;
   const strip = <div className="strip"><span>{names[lang] ?? lang}</span><Copy /></div>;
   if (lang === "sh") return <div className="block">{strip}<pre>{children}</pre></div>;
-  return <div className="block">{strip}<pre className="code"><code dangerouslySetInnerHTML={{ __html: await highlight(code.trimEnd(), lang === "tree" ? tree : lang) }} /></pre></div>;
+  return <div className="block">{strip}<pre className="code"><code dangerouslySetInnerHTML={{ __html: await highlight(code.trimEnd(), lang) }} /></pre></div>;
 }
 
 // Highlighted code that isn't from MDX, such as the API reference's.
