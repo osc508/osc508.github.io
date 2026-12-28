@@ -1,8 +1,18 @@
+import { Card, Cards } from "../components/cards.jsx";
+
 export const title = "Patterns";
 export const description = "How to deliver accessible buttons, comboboxes and dialogs in terminal programs using OSC 508.";
 
 # Patterns
 
-- [Button](/patterns/button/)
-- [Combobox](/patterns/combobox/)
-- [Dialog](/patterns/dialog/)
+<Cards>
+  <Card name="Button" href="/patterns/button/" drawing="button">
+    A button is a widget that lets the user trigger an action, such as submitting a form, closing a dialog or playing a song.
+  </Card>
+  <Card name="Combobox" href="/patterns/combobox/" drawing="combobox">
+    A combobox is a text input field with a popup of values to choose from, such as a fuzzy finder, a shell history search or a command palette.
+  </Card>
+  <Card name="Dialog" href="/patterns/dialog/" drawing="dialog">
+    A dialog is a window on top of the rest of a program, such as a question to answer before something is deleted.
+  </Card>
+</Cards>

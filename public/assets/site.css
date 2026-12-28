@@ -121,3 +121,26 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
 @media (forced-colors: active) { .tabs [role=tab][aria-selected=true] { border-bottom-color: Highlight; } }
 .tabs video { display: block; width: 100%; height: auto; background: var(--panel); }
 .tabs [role=tabpanel] > p { margin-top: .6rem; color: var(--dim); }
+
+/* The list of patterns. The whole card is a link, by way of the one in its heading. */
+.home > .cards { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.cards li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .4rem 1.5rem; padding: 1.5rem; border: 1px solid var(--line); }
+.cards li + li { margin-top: 1.25rem; }
+.cards li:hover { border-color: var(--link); }
+.cards svg { grid-row: span 2; background: var(--panel); }
+.cards h2 { margin: 0; }
+.cards h2 a::after { content: ""; position: absolute; inset: 0; }
+.cards h2 a:focus-visible { outline: none; }
+.cards h2 a:focus-visible::after { outline: 3px solid var(--link); outline-offset: 2px; }
+.cards .stroke { fill: none; stroke: var(--text); stroke-width: 4; }
+.cards .dim { stroke: var(--dim); }
+.cards .faint { stroke: var(--line); stroke-width: 2; }
+.cards .pick { stroke: var(--link); }
+.cards .on-link { stroke: var(--ground); }
+.cards .ground { fill: var(--ground); }
+.cards .link { fill: var(--link); }
+.cards .dimmed { fill: var(--dim); }
+@media (max-width: 30rem) {
+  .cards svg { grid-row: auto; }
+  .cards div { grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: .8rem; padding-top: 1rem; }
+}
