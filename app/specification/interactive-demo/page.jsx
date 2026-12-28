@@ -2,7 +2,7 @@ import { Frame } from "../../../components/frame.jsx";
 import { InteractiveDemo } from "../../../components/interactive-demo.jsx";
 import { latest } from "../../../lib/versions.mjs";
 
-const title = "OSC 508 spec: interactive demo";
+const title = "Interactive demo of the OSC 508 specification";
 const description = "Use a terminal program in your browser, and see the OSC 508 messages it sends as you go.";
 export const metadata = { title, description, openGraph: { title, description, type: "website", url: "/specification/interactive-demo/" } };
 
