@@ -1,0 +1,63 @@
+// A library's API reference: the overview of a version, and the page of each function and type in it.
+import { LANGS, counterparts, groups, history, page, pages, summary, url, versions } from "../lib/api.mjs";
+import { CodeBlock } from "./example.jsx";
+import { Frame } from "./frame.jsx";
+
+const Html = ({ as: Tag = "div", html, ...props }) => <Tag {...props} dangerouslySetInnerHTML={{ __html: html }} />;
+
+export function Reference({ lang, version, slug }) {
+  const self = pages(lang, version).find((page) => page.slug === slug);
+  const newest = versions(lang)[0];
+  const { sections, parts } = self ? page(lang, version, slug) : { sections: groups(lang, version).map(({ name }) => ({ id: name.toLowerCase(), html: name })) };
+  const others = languages(lang, self);
+  // The same page in another version, or that version's overview if it doesn't have it.
+  const other = (v) => url(lang, v, self && pages(lang, v).find(({ name }) => name === self.name)?.slug);
+  return (
+    <Frame here={url(lang, version, slug)} sections={[...sections, ...(others.length ? [{ id: "in-other-languages", html: "In other languages" }] : []), ...(self ? [{ id: "history", html: "History" }] : [])]}>
+      <main id="main" className="home example api">
+        <h1>{self ? <code>{self.name}</code> : `${LANGS[lang]} API Reference`}</h1>
+        <nav className="versions" aria-label="Version"><span aria-hidden="true">Version</span><ul>
+          {versions(lang).map((v) => <li key={v}><a href={other(v)} aria-current={v === version ? "page" : undefined}>{v}</a></li>)}
+        </ul></nav>
+        {version !== newest && <p className="notice"><strong>This version is outdated.</strong> The latest is <a href={other(newest)}>{newest}</a>.</p>}
+        {self ? parts.map(({ html, code, lang: language }, n) => (html ? <Html key={n} className="text" html={html} /> : <CodeBlock key={n} code={code} lang={language} />))
+          : <Overview lang={lang} version={version} />}
+        {others.length > 0 && <><h2 id="in-other-languages">In other languages</h2><ul>{others}</ul></>}
+        {self && (
+          <>
+            <h2 id="history">History</h2>
+            <dl>{history(lang, version, self.name).map(({ version: v, was }) => (
+              <div key={v}><dt>{v}</dt><dd>{was === undefined ? "Added." : <><p>Changed from:</p><CodeBlock code={was} lang={lang} /></>}</dd></div>
+            ))}</dl>
+            <p><a href={self.source}>Source code of <code>{self.name}</code></a></p>
+          </>
+        )}
+      </main>
+    </Frame>
+  );
+}
+
+const Overview = ({ lang, version }) => groups(lang, version).map(({ name, pages }) => (
+  <section key={name}>
+    <h2 id={name.toLowerCase()}>{name}</h2>
+    <dl>{pages.map((page) => (
+      <div key={page.slug}>
+        <dt><a href={url(lang, version, page.slug)}><code>{page.name}</code></a></dt>
+        {page.summary ? <Html as="dd" html={summary(lang, version, page.summary)} /> : <dd className="gap">Not described yet.</dd>}
+      </div>
+    ))}</dl>
+  </section>
+));
+
+// The same thing in the other libraries, in their latest versions.
+const languages = (lang, self) => Object.entries(LANGS).filter(([l]) => l !== lang).flatMap(([l, words]) => {
+  const latest = versions(l)[0];
+  if (!self) return [<li key={l}><a href={url(l, latest)}>{words}</a></li>];
+  const found = counterparts(l, lang, self);
+  if (!found.length) return [];
+  return [
+    <li key={l}>{words}: {found.map(({ page, note }, n) => (
+      <span key={n}>{n > 0 && " and "}{page && <a href={url(l, latest, page.slug)}><code>{page.name}</code></a>}{page && note && ", "}{note && <Html as="span" html={note} />}</span>
+    ))}</li>,
+  ];
+});

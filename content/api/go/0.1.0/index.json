@@ -1,0 +1,332 @@
+[
+  {
+    "slug": "format",
+    "name": "Format",
+    "short": "Format",
+    "group": "Functions",
+    "concept": "format",
+    "signature": "func Format(tree Tree) string",
+    "summary": "Format writes a tree out for a test to compare, one element to a line, without a terminal (§11.5).",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/format.go#L16"
+  },
+  {
+    "slug": "errors",
+    "name": "Errors",
+    "short": "Errors",
+    "group": "Types",
+    "concept": "type.error",
+    "signature": "",
+    "summary": "Why a tree can't be sent.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/node.go#L17"
+  },
+  {
+    "slug": "action",
+    "name": "Action",
+    "short": "Action",
+    "group": "Types",
+    "concept": "type.action",
+    "signature": "type Action struct {\n\tKey  string\n\tName ActionName\n\n\tCustomID int\n\n\tValue string\n\tNum   *float64\n\n\tSelection Selection\n}",
+    "summary": "Action is something a consumer asked the program to do.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L288"
+  },
+  {
+    "slug": "actionname",
+    "name": "ActionName",
+    "short": "ActionName",
+    "group": "Types",
+    "concept": "type.actionname",
+    "signature": "type ActionName string",
+    "summary": "ActionName is one of the standard actions (§9.1).",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L262"
+  },
+  {
+    "slug": "bounds",
+    "name": "Bounds",
+    "short": "Bounds",
+    "group": "Types",
+    "concept": "type.bounds",
+    "signature": "type Bounds struct {\n\tCol, Row, Cols, Rows int\n}",
+    "summary": "Bounds is a rectangle of cells, relative to the program's region: the whole screen for a fullscreen program.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L156"
+  },
+  {
+    "slug": "bounds-marshaljson",
+    "name": "Bounds.MarshalJSON",
+    "short": "Bounds.MarshalJSON",
+    "group": "Types",
+    "concept": "bounds.marshaljson",
+    "signature": "func (b Bounds) MarshalJSON() ([]byte, error)",
+    "summary": "",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L160"
+  },
+  {
+    "slug": "bounds-unmarshaljson",
+    "name": "Bounds.UnmarshalJSON",
+    "short": "Bounds.UnmarshalJSON",
+    "group": "Types",
+    "concept": "bounds.unmarshaljson",
+    "signature": "func (b *Bounds) UnmarshalJSON(data []byte) error",
+    "summary": "",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L164"
+  },
+  {
+    "slug": "client",
+    "name": "Client",
+    "short": "Client",
+    "group": "Client",
+    "concept": "type.client",
+    "signature": "type Client struct {\n\t// contains filtered or unexported fields\n}",
+    "summary": "Client is a program's side of a session.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L54"
+  },
+  {
+    "slug": "new",
+    "name": "New",
+    "short": "New",
+    "group": "Client",
+    "concept": "new",
+    "signature": "func New(out io.Writer, options Options) *Client",
+    "summary": "New makes a client that writes to the terminal through out.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L83"
+  },
+  {
+    "slug": "client-announce",
+    "name": "Client.Announce",
+    "short": "Announce",
+    "group": "Client",
+    "concept": "announce",
+    "signature": "func (c *Client) Announce(text string, priority Priority) error",
+    "summary": "Announce asks for something to be said that isn't on screen as an element, such as \"Copied to clipboard\" (§4).",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L254"
+  },
+  {
+    "slug": "client-close",
+    "name": "Client.Close",
+    "short": "Close",
+    "group": "Client",
+    "concept": "close",
+    "signature": "func (c *Client) Close()",
+    "summary": "Close ends the session.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L313"
+  },
+  {
+    "slug": "client-feed",
+    "name": "Client.Feed",
+    "short": "Feed",
+    "group": "Client",
+    "concept": "feed",
+    "signature": "func (c *Client) Feed(input []byte) bool",
+    "summary": "Feed takes the program's input, which can be split anywhere, and looks for the terminal's messages in it.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L110"
+  },
+  {
+    "slug": "client-publish",
+    "name": "Client.Publish",
+    "short": "Publish",
+    "group": "Client",
+    "concept": "publish",
+    "signature": "func (c *Client) Publish(tree Tree) error",
+    "summary": "Publish sends what has changed since the last tree.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L207"
+  },
+  {
+    "slug": "client-resume",
+    "name": "Client.Resume",
+    "short": "Resume",
+    "group": "Client",
+    "concept": "resume",
+    "signature": "func (c *Client) Resume()",
+    "summary": "Resume starts a session again after Suspend.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L298"
+  },
+  {
+    "slug": "client-start",
+    "name": "Client.Start",
+    "short": "Start",
+    "group": "Client",
+    "concept": "start",
+    "signature": "func (c *Client) Start()",
+    "summary": "Start asks the terminal whether it supports the protocol, unless SkipQuery is set.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L89"
+  },
+  {
+    "slug": "client-supported",
+    "name": "Client.Supported",
+    "short": "Supported",
+    "group": "Client",
+    "concept": "supported",
+    "signature": "func (c *Client) Supported() (supported, answered bool)",
+    "summary": "Supported reports whether the terminal supports the protocol, and whether it has answered yet.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L191"
+  },
+  {
+    "slug": "client-suspend",
+    "name": "Client.Suspend",
+    "short": "Suspend",
+    "group": "Client",
+    "concept": "suspend",
+    "signature": "func (c *Client) Suspend()",
+    "summary": "Suspend ends the session before the program hands the terminal to another, such as an editor, or stops itself (§6.4).",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L285"
+  },
+  {
+    "slug": "client-wanted",
+    "name": "Client.Wanted",
+    "short": "Wanted",
+    "group": "Client",
+    "concept": "wanted",
+    "signature": "func (c *Client) Wanted() bool",
+    "summary": "Wanted reports whether anything is reading trees.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L199"
+  },
+  {
+    "slug": "customaction",
+    "name": "CustomAction",
+    "short": "CustomAction",
+    "group": "Types",
+    "concept": "type.customaction",
+    "signature": "type CustomAction struct {\n\tID    int    `json:\"id\"`\n\tLabel string `json:\"label\"`\n}",
+    "summary": "CustomAction is an action of the program's own (§9.2).",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L141"
+  },
+  {
+    "slug": "element",
+    "name": "Element",
+    "short": "Element",
+    "group": "Types",
+    "concept": "type.element",
+    "signature": "type Element struct {\n\tKey string\n\n\tRole        Role\n\tLabel       string\n\tValue       string\n\tDescription string\n\tPlaceholder string\n\tLang        string\n\n\tActions       []ActionName\n\tCustomActions []CustomAction\n\n\tSelected State\n\tChecked  State\n\tExpanded State\n\tPressed  State\n\n\tBusy            bool\n\tDisabled        bool\n\tRequired        bool\n\tInvalid         bool\n\tProtected       bool\n\tMultiline       bool\n\tMultiselectable bool\n\tReadOnly        bool\n\n\tNum, Min, Max, Step *float64\n\n\tPos, Size  int\n\tLevel      int\n\tRows, Cols int\n\tRow, Col   *int\n\n\tLive      Live\n\tSelection *Selection\n\tBounds    *Bounds\n\n\tLabelledBy       []string\n\tDescribedBy      []string\n\tControls         []string\n\tActiveDescendant string\n\n\tChildren []*Element\n}",
+    "summary": "Element is one control and what's inside it (§7.3).",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L175"
+  },
+  {
+    "slug": "live",
+    "name": "Live",
+    "short": "Live",
+    "group": "Types",
+    "concept": "type.live",
+    "signature": "type Live string",
+    "summary": "Live says how changes to an element are announced (§7.4).",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L121"
+  },
+  {
+    "slug": "options",
+    "name": "Options",
+    "short": "Options",
+    "group": "Types",
+    "concept": "type.options",
+    "signature": "type Options struct {\n\tName string\n\n\tOnDemand func()\n\n\tOnAction func(Action)\n\n\tTextActions bool\n\n\tSkipQuery bool\n\n\tSkipDrain bool\n}",
+    "summary": "Options for a [`Client`](client.md).",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/client.go#L11"
+  },
+  {
+    "slug": "presentation",
+    "name": "Presentation",
+    "short": "Presentation",
+    "group": "Types",
+    "concept": "type.presentation",
+    "signature": "type Presentation string",
+    "summary": "Presentation says what the tree does to the terminal's text (§11.3).",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L241"
+  },
+  {
+    "slug": "priority",
+    "name": "Priority",
+    "short": "Priority",
+    "group": "Types",
+    "concept": "type.priority",
+    "signature": "type Priority string",
+    "summary": "Priority says how soon an announcement is spoken.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L130"
+  },
+  {
+    "slug": "region",
+    "name": "Region",
+    "short": "Region",
+    "group": "Types",
+    "concept": "type.region",
+    "signature": "type Region struct {\n\tRows int `json:\"rows\"`\n\n\tCursor *int `json:\"cursor,omitempty\"`\n}",
+    "summary": "Region is the part of the screen an inline program draws in.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L233"
+  },
+  {
+    "slug": "role",
+    "name": "Role",
+    "short": "Role",
+    "group": "Types",
+    "concept": "type.role",
+    "signature": "type Role string",
+    "summary": "Role says what an element is.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L6"
+  },
+  {
+    "slug": "selection",
+    "name": "Selection",
+    "short": "Selection",
+    "group": "Types",
+    "concept": "type.selection",
+    "signature": "type Selection struct {\n\tAnchor int `json:\"anchor\"`\n\tFocus  int `json:\"focus\"`\n}",
+    "summary": "Selection is a caret, when both ends are equal, or a selection, counted in code points into Value.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L148"
+  },
+  {
+    "slug": "state",
+    "name": "State",
+    "short": "State",
+    "group": "Types",
+    "concept": "type.state",
+    "signature": "type State uint8",
+    "summary": "State is a true or false that can also be left out, which is what the zero value does. \"Not selected\" and \"can't be selected\" are different things.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L73"
+  },
+  {
+    "slug": "stateof",
+    "name": "StateOf",
+    "short": "StateOf",
+    "group": "Functions",
+    "concept": "bool",
+    "signature": "func StateOf(b bool) State",
+    "summary": "StateOf converts a bool.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L84"
+  },
+  {
+    "slug": "state-marshaljson",
+    "name": "State.MarshalJSON",
+    "short": "State.MarshalJSON",
+    "group": "Types",
+    "concept": "state.marshaljson",
+    "signature": "func (s State) MarshalJSON() ([]byte, error)",
+    "summary": "",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L96"
+  },
+  {
+    "slug": "state-string",
+    "name": "State.String",
+    "short": "State.String",
+    "group": "Types",
+    "concept": "state.string",
+    "signature": "func (s State) String() string",
+    "summary": "String is \"true\", \"false\", \"mixed\", or \"unset\".",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L92"
+  },
+  {
+    "slug": "state-unmarshaljson",
+    "name": "State.UnmarshalJSON",
+    "short": "State.UnmarshalJSON",
+    "group": "Types",
+    "concept": "state.unmarshaljson",
+    "signature": "func (s *State) UnmarshalJSON(data []byte) error",
+    "summary": "",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L107"
+  },
+  {
+    "slug": "tree",
+    "name": "Tree",
+    "short": "Tree",
+    "group": "Types",
+    "concept": "type.tree",
+    "signature": "type Tree struct {\n\tRoot *Element\n\n\tFocus        string\n\tPresentation Presentation\n\n\tRegion *Region\n}",
+    "summary": "Tree is a program's whole interface, as it is on screen now.",
+    "source": "https://github.com/osc508/go/blob/v0.1.0/element.go#L251"
+  }
+]

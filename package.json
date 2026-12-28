@@ -9,15 +9,20 @@
     "update-spec": "node scripts/update-spec.mjs",
     "prepare-files": "node scripts/prepare-files.mjs",
     "dev": "npm run prepare-files && next dev",
-    "build": "npm run prepare-files && next build && node scripts/check-links.mjs"
+    "build": "npm run prepare-files && next build && node scripts/check-links.mjs",
+    "add-api": "node scripts/add-api.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.5.3",
+    "marked": "^18.4.4",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shiki": "^4.8.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
   }
 }

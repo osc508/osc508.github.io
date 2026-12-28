@@ -10,7 +10,7 @@ import { Tabs } from "./tabs.jsx";
 
 const languages = [["Python", "py"], ["Rust", "rs"], ["Go", "go"], ["TypeScript", "ts"], ["C", "c"]];
 
-const names = { sh: "Shell", tree: "Accessibility tree", toml: "TOML", c: "C", json: "JSON", go: "Go", rust: "Rust" };
+const names = { sh: "Shell", tree: "Accessibility tree", toml: "TOML", c: "C", json: "JSON", go: "Go", rust: "Rust", typescript: "TypeScript", python: "Python" };
 
 const themes = { light: lightstar, dark: darkstar };
 const plain = lightstar.colors["editor.foreground"];
@@ -21,7 +21,7 @@ async function highlight(code, lang) {
   const highlighter = await getSingletonHighlighter({ langs: [lang], themes: Object.values(themes) });
   const lines = highlighter.codeToTokensWithThemes(code, { lang: lang.name ?? lang, themes });
   return lines.map((line) => line.map(({ content, variants: { light, dark } }) => {
-    if (!content.trim() || light.color.toLowerCase() === plain) return escape(content);
+    if (!content.trim() || !light.color || light.color.toLowerCase() === plain) return escape(content);
     return `<span style="color:light-dark(${light.color},${dark.color})">${escape(content)}</span>`;
   }).join("")).join("\n");
 }
@@ -36,6 +36,11 @@ export async function Block({ children }) {
   if (lang === "sh") return <div className="block">{strip}<pre>{children}</pre></div>;
   return <div className="block">{strip}<pre className="code"><code dangerouslySetInnerHTML={{ __html: await highlight(code.trimEnd(), lang === "tree" ? tree : lang) }} /></pre></div>;
 }
+
+// Highlighted code that isn't from MDX, such as the API reference's.
+export const CodeBlock = async ({ code, lang }) => (
+  <div className="block"><div className="strip"><span>{names[lang] ?? lang}</span><Copy /></div><pre className="code"><code dangerouslySetInnerHTML={{ __html: await highlight(code, lang) }} /></pre></div>
+);
 
 // The example's program in one language, highlighted when the site is built.
 export async function Program({ example, extension }) {
