@@ -6,6 +6,9 @@ import { Versions } from "./versions.jsx";
 
 const Html = ({ as: Tag = "div", html, ...props }) => <Tag {...props} dangerouslySetInnerHTML={{ __html: html }} />;
 
+// Where a link to GitHub goes, such as "src/client.ts, line 120 on GitHub".
+const place = (link) => link.replace(/^.*?\/blob\/[^/]+\/(.+)#L(\d+)$/, "$1, line $2 on GitHub");
+
 export function Reference({ lang, version, slug }) {
   const self = pages(lang, version).find((page) => page.slug === slug);
   const newest = versions(lang)[0];
@@ -16,7 +19,7 @@ export function Reference({ lang, version, slug }) {
   const minor = (v) => v.split(".").slice(0, 2).join(".");
   const rows = [...new Set(versions(lang).map(minor))].map((m) => ({ minor: m, links: versions(lang).filter((v) => minor(v) === m).map((v) => ({ v, href: other(v) })) }));
   return (
-    <Frame here={url(lang, version, slug)} sections={[...sections, ...(others.length ? [{ id: "in-other-languages", html: "In other languages" }] : []), ...(self ? [{ id: "history", html: "History" }] : [])]}>
+    <Frame here={url(lang, version, slug)} sections={[...sections, ...(others.length ? [{ id: "in-other-languages", html: "In other languages" }] : []), ...(self ? [{ id: "history", html: "History" }, { id: "source-code", html: "Source code" }] : [])]}>
       <main id="main" className="home example api">
         <h1>{self ? <code>{self.name}</code> : `${LANGS[lang]} API Reference`}</h1>
         <Versions rows={rows} version={version} latest={newest} />
@@ -30,7 +33,8 @@ export function Reference({ lang, version, slug }) {
             <dl>{history(lang, version, self.name).map(({ version: v, was }) => (
               <div key={v}><dt>{v}</dt><dd>{was === undefined ? "Added." : <><p>Changed from:</p><CodeBlock code={was} lang={lang} /></>}</dd></div>
             ))}</dl>
-            <p><a href={self.source}>Source code of <code>{self.name}</code></a></p>
+            <h2 id="source-code">Source code</h2>
+            <p><a href={self.source}>{place(self.source)}</a></p>
           </>
         )}
       </main>
