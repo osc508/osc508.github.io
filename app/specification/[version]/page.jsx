@@ -26,14 +26,8 @@ export default async function Page({ params }) {
   const spec = renderSpec(read(version), { isNew: version === latest });
   const html = version === latest ? spec.html : spec.html.replace("</h1>", `</h1>\n${outdated}`);
   return (
-    <>
-      <Frame here={`/specification/${version}/`} sections={spec.toc}>
-        <main id="main" className="doc" dangerouslySetInnerHTML={{ __html: html }} />
-      </Frame>
-      <footer><div className="wrap">
-        <p><a href={`/specification/${version}/osc508.md`}>This document as Markdown</a></p>
-        <p><a href="/specification/history/">Version history</a></p>
-      </div></footer>
-    </>
+    <Frame here={`/specification/${version}/`} sections={spec.toc}>
+      <main id="main" className="doc" dangerouslySetInnerHTML={{ __html: html }} />
+    </Frame>
   );
 }
