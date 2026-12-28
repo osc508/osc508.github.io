@@ -75,4 +75,4 @@ export function Demos({ example }) {
 export const Art = ({ alt, children }) => <div role="img" aria-label={alt}>{children}</div>;
 
 // A link to a section of the latest spec.
-export const Spec = ({ id, children }) => <a href={`/spec/${latest}/#${id}`}>{children}</a>;
+export const Spec = ({ id, children }) => <a href={`/specification/${latest}/#${id}`}>{children}</a>;

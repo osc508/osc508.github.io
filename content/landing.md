@@ -50,7 +50,7 @@ Ectoplasm is a Ghostty fork with OSC 508 patched in. It's available to download 
 
 ## Specification
 
-Latest version: [v{latest}](/spec/{latest}/). The [spec's version history](/spec/history/) is also available.
+Latest version: [v{latest}](/specification/{latest}/). The [spec's version history](/specification/history/) is also available.
 
 ## Proof of concept
 

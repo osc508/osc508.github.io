@@ -16,11 +16,11 @@ export async function generateMetadata({ params }) {
     description: "The draft specification of OSC 508, a protocol for terminal programs to send a semantic tree of their interface to the terminal.",
     // Keeps outdated versions out of search results.
     robots: version === latest ? undefined : "noindex",
-    openGraph: { title, type: "article", url: `/spec/${version}/` },
+    openGraph: { title, type: "article", url: `/specification/${version}/` },
   };
 }
 
-const outdated = `<p class="notice"><strong>This version is outdated.</strong> The latest is <a href="/spec/${latest}/">${latest}</a>.</p>`;
+const outdated = `<p class="notice"><strong>This version is outdated.</strong> The latest is <a href="/specification/${latest}/">${latest}</a>.</p>`;
 
 export default async function Page({ params }) {
   const { version } = await params;
@@ -28,14 +28,14 @@ export default async function Page({ params }) {
   const html = version === latest ? spec.html : spec.html.replace("</h1>", `</h1>\n${outdated}`);
   return (
     <>
-      <Header page={version === latest ? "/spec/" : undefined} />
+      <Header page={version === latest ? "/specification/" : undefined} />
       <div className="wrap spec">
         <Contents sections={spec.toc} />
         <main id="main" className="doc" dangerouslySetInnerHTML={{ __html: html }} />
       </div>
       <footer><div className="wrap">
-        <p><a href={`/spec/${version}/osc508.md`}>This document as Markdown</a></p>
-        <p><a href="/spec/history/">Version history</a></p>
+        <p><a href={`/specification/${version}/osc508.md`}>This document as Markdown</a></p>
+        <p><a href="/specification/history/">Version history</a></p>
       </div></footer>
     </>
   );
