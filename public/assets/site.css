@@ -108,7 +108,8 @@ footer .wrap { padding-block: 1.5rem 2.5rem; }
 @media print { .toc, .bar ul { display: none; } .spec { display: block; } }
 
 /* Patterns and examples */
-.example .shot { display: block; width: 100%; max-width: 34rem; height: auto; margin-block: 1.6rem; }
+/* The terminal's background is the same as the page's, so the window needs an edge. */
+.example .shot { display: block; width: 100%; max-width: 34rem; height: auto; margin-block: 2rem; border-radius: 3% / 2.9%; box-shadow: 0 0 0 1px var(--dim), 0 0 2.5rem #7a5cff80; }
 .example h3 { font-size: 1.08rem; margin-top: 1.8rem; }
 .example li + li { margin-top: .4rem; }
 .example :not(pre) > code { font-size: .9em; background: var(--panel); padding: .08em .3em; }
