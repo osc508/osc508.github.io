@@ -177,11 +177,11 @@ func main() {
 		OnAction: func(a osc508.Action) { events <- func() { choose(a.Key) } },
 	})
 
-	terminal, err := term.MakeRaw(0)
+	terminal, err := term.MakeRaw(int(os.Stdin.Fd()))
 	if err != nil {
 		panic(err)
 	}
-	defer term.Restore(0, terminal)
+	defer term.Restore(int(os.Stdin.Fd()), terminal)
 	fmt.Print("\x1b[?1049h") // the alternate screen
 	defer fmt.Print("\x1b[?1049l")
 	client.Start()

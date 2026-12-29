@@ -121,11 +121,11 @@ func main() {
 		OnDemand: func() { events <- func() {} }, // draws again
 	})
 
-	terminal, err := term.MakeRaw(0)
+	terminal, err := term.MakeRaw(int(os.Stdin.Fd()))
 	if err != nil {
 		panic(err)
 	}
-	defer term.Restore(0, terminal)
+	defer term.Restore(int(os.Stdin.Fd()), terminal)
 	fmt.Print("\x1b[?1049h") // the alternate screen
 	defer fmt.Print("\x1b[?1049l")
 	client.Start()

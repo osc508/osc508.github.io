@@ -112,11 +112,11 @@ func main() {
 		OnAction: func(action osc508.Action) { events <- func() { onAction(action) } },
 	})
 
-	terminal, err := term.MakeRaw(0)
+	terminal, err := term.MakeRaw(int(os.Stdin.Fd()))
 	if err != nil {
 		panic(err)
 	}
-	defer term.Restore(0, terminal)
+	defer term.Restore(int(os.Stdin.Fd()), terminal)
 	fmt.Print("\x1b[?1049h\x1b[?25l") // the alternate screen, without a cursor
 	defer fmt.Print("\x1b[?25h\x1b[?1049l")
 	client.Start()
