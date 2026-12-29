@@ -2,35 +2,11 @@
 
 OSC 508 is a draft escape sequence protocol that lets a terminal program describe its interface using semantics similar to ARIA alongside each frame it draws. OSC 508 support gives assistive technology such as screen readers access to a semantic tree representation of the UI instead of a grid of characters.
 
-For example, a program with OSC 508 support that draws the following TUI:
+For example, this program for making a commit sends its tree to the terminal each time its screen changes. Click it to try it out, or use the arrow keys, Space and C.
 
-<pre class="art" role="img" aria-label="A search box containing “cargo”, above two results. The second, “cargo test”, is marked with an arrow.">
-┌─ Search commands ───────────┐
-│                             │
-│  Search: [ cargo█        ]  │
-│                             │
-│  ┌─ Results (2) ─────────┐  │
-│  │                       │  │
-│  │    cargo build        │  │
-│  │  ❯ cargo test      ◀  │  │
-│  │                       │  │
-│  └───────────────────────┘  │
-│                             │
-└─────────────────────────────┘
-</pre>
+{demo}
 
-would also send this, encoded as JSON:
-
-```
-combobox "Search",
-  value "cargo",
-  active option "cargo test"
-listbox "Results"
-  option "cargo build"
-  option "cargo test", selected
-```
-
-A terminal emulator with OSC 508 support in turn makes that accessibility tree available to assistive technologies and forwards actions, such as clicks, back to the program.
+A terminal emulator with OSC 508 support in turn makes that accessibility tree available to assistive technologies and forwards actions, such as clicks, back to the program. The [interactive demo](/specification/interactive-demo/) shows the messages themselves, and the [sequence diagram](/specification/sequence-diagram/) follows a whole session.
 
 ## Demo
 
