@@ -2,10 +2,11 @@ import { Frame } from "../../../components/frame.jsx";
 import { InteractiveDemo } from "../../../components/interactive-demo.jsx";
 import { latest } from "../../../lib/versions.mjs";
 import { alternates } from "../../../lib/alternates.mjs";
+import { openGraph } from "../../../lib/open-graph.mjs";
 
 const title = "Interactive demo of the OSC 508 specification";
 const description = "Use a terminal program in your browser, and see the OSC 508 messages it sends as you go.";
-export const metadata = { title, description, alternates: alternates("/specification/interactive-demo/"), openGraph: { title, description, type: "website", url: "/specification/interactive-demo/" } };
+export const metadata = { title, description, alternates: alternates("/specification/interactive-demo/"), openGraph: openGraph({ title, description, type: "website", url: "/specification/interactive-demo/" }) };
 
 export default function Page() {
   return (

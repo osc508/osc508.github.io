@@ -1,4 +1,5 @@
 import { alternates } from "../lib/alternates.mjs";
+import { openGraph } from "../lib/open-graph.mjs";
 
 // A link rather than an import, because the library docs at /rust/, /go/ and /typescript/ use this file too.
 // Browsers keep it for a while, so raise the number when it changes.
@@ -14,6 +15,8 @@ export const metadata = {
     apple: "/assets/touch-icon.png",
   },
   alternates: alternates(),
+  openGraph: openGraph({ type: "website" }),
+  twitter: { card: "summary_large_image" },
 };
 
 export default function Layout({ children }) {

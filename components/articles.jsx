@@ -1,6 +1,7 @@
 // The pages of a folder in content that has an MDX file for each, such as content/examples.
 import { readdirSync, readFileSync } from "node:fs";
 import { alternates } from "../lib/alternates.mjs";
+import { openGraph } from "../lib/open-graph.mjs";
 import { slug as anchor } from "../lib/render-spec.mjs";
 import { Frame } from "./frame.jsx";
 
@@ -21,7 +22,7 @@ export function articles(folder, load, { contents = false } = {}) {
     async metadata({ params }) {
       const { slug } = await params;
       const { title, description } = await load(slug);
-      return { title: `${title}: OSC 508`, description, alternates: alternates(`/${folder}/${slug}/`), openGraph: { title, description, type: "article", url: `/${folder}/${slug}/` } };
+      return { title: `${title}: OSC 508`, description, alternates: alternates(`/${folder}/${slug}/`), openGraph: openGraph({ title, description, type: "article", url: `/${folder}/${slug}/` }) };
     },
     async Page({ params }) {
       const { slug } = await params;

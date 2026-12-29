@@ -2,6 +2,7 @@ import { Frame } from "../../../components/frame.jsx";
 import { renderSpec } from "../../../lib/render-spec.mjs";
 import { latest, read, versions } from "../../../lib/versions.mjs";
 import { alternates } from "../../../lib/alternates.mjs";
+import { openGraph } from "../../../lib/open-graph.mjs";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => versions.map((version) => ({ version }));
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }) {
     description: "The draft specification of OSC 508, a protocol for terminal programs to send a semantic tree of their interface to the terminal.",
     // Keeps outdated versions out of search results.
     ...(version === latest ? { alternates: alternates(`/specification/${version}/`) } : { robots: "noindex" }),
-    openGraph: { title, type: "article", url: `/specification/${version}/` },
+    openGraph: openGraph({ title, type: "article", url: `/specification/${version}/` }),
   };
 }
 

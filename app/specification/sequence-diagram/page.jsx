@@ -4,10 +4,11 @@ import { pretty } from "../../../lib/demo-terminal.mjs";
 import { record } from "../../../lib/message-sequence.mjs";
 import { latest } from "../../../lib/versions.mjs";
 import { alternates } from "../../../lib/alternates.mjs";
+import { openGraph } from "../../../lib/open-graph.mjs";
 
 const title = "OSC 508 example session sequence diagram";
 const description = "Every escape code that a program and a terminal send each other, from when the program starts until it exits.";
-export const metadata = { title, description, alternates: alternates("/specification/sequence-diagram/"), openGraph: { title, description, type: "website", url: "/specification/sequence-diagram/" } };
+export const metadata = { title, description, alternates: alternates("/specification/sequence-diagram/"), openGraph: openGraph({ title, description, type: "website", url: "/specification/sequence-diagram/" }) };
 
 const names = { program: "Program", terminal: "Terminal", user: "User" };
 
