@@ -1,0 +1,53 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Progress Bar Pattern";
+export const description = "How to deliver an accessible progress bar in a terminal program using OSC 508";
+
+# Progress Bar Pattern
+
+A progress bar shows how far along something is, such as a download, an install or a build.
+
+<Art alt="A test run. The words “Running tests” are above a bar that's a quarter full, with “12 of 48” after it.">
+
+```
+Running tests
+#####---------------  12 of 48
+```
+
+</Art>
+
+This page is a terminal-specific version of [ARIA's `progressbar` role](https://www.w3.org/TR/wai-aria-1.2/#progressbar) for the web. The fields for its number are `num`, `min` and `max`, which are `aria-valuenow`, `aria-valuemin` and `aria-valuemax` there.
+
+```tree
+progressbar "Tests", 12, from 0 to 48
+```
+
+## Examples
+
+- [Download Progress Bar](/examples/download-progress-bar/)
+
+## Labels
+
+The label says what the progress is for, such as "Tests". The number goes in `num`, not in the label, and the characters that the bar is drawn with stay out of the tree.
+
+## Announcing Progress
+
+Don't send the percentage as an <Spec id="4-messages-from-the-program">announcement</Spec> or put it in a [live region](/patterns/live-region/). The user would hear it all the time, and in some screen readers twice.
+
+Leave it to the screen reader, where users can choose how they want to hear progress. In tests with the default settings, this is what each one did when a progress bar moved:
+
+- NVDA beeped at every percent, a little higher each time.
+- Orca read the label and the percentage about every 10 seconds.
+- JAWS, VoiceOver and Narrator said nothing. They read the percentage when the user went to the bar.
+
+## Starting And Finishing
+
+Use a `status` to say what's happening, and change it only when the work starts, moves on to another step, finishes or fails. All five screen readers read it every time. It's all that most users hear without going to the bar, and a beep doesn't say what has finished.
+
+Send the last number before you take the bar away. Orca reads it as soon as it arrives. Without it, the last thing that Orca said about a download was "82 percent".
+
+## When The Length Isn't Known
+
+If the program can't tell how far along it is, leave `num`, `min` and `max` out, as on the web. Don't send 0, because that says that nothing has been done yet.
+
+No screen reader said anything by itself about a bar without a number, so the `status` matters even more here. When the user goes to the bar, NVDA and VoiceOver read only its label and role. Narrator read "0%" and JAWS read "0" in Windows Terminal, although the program sent no number.

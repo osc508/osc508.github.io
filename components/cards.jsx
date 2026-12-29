@@ -67,6 +67,15 @@ const drawings = {
       <path className="stroke dim" d="M62 22H54V80H90V22H82M66 22H78M62 38H82M62 52H76" />
     </>
   ),
+  // A bar that's a bit over half full, over a line of text
+  progress: (
+    <>
+      <path className="stroke dim" d="M14 28H52M72 28H86" />
+      <rect className="link" x="14" y="42" width="42" height="16" />
+      <path className="stroke" d="M56 42H86V58H56" />
+      <path className="stroke dim" d="M14 73H64" />
+    </>
+  ),
   // A row of headers over three columns, with the current row filled in
   table: (
     <>

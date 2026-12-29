@@ -1,0 +1,39 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Download Progress Bar";
+export const description = "An updater that shows how far along a download is in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Download Progress Bar Example
+
+This updater follows the [progress bar pattern](/patterns/progress-bar/).
+This example illustrates a download that shows how far along it is, followed by an install that can't say how long it takes.
+
+## Demo Video
+
+<Demos example="download-progress-bar" />
+
+## One Bar For Each Step
+
+The download and the install each have their own progress bar, because only the download has a number. Above them is a `status` that says which of the two is running. When the download reaches 100%, the program shows that for one frame before it starts the install.
+
+## Example Code
+
+<Code example="download-progress-bar" />
+
+## Example OSC 508 Accessibility Tree
+
+In the updater example above, halfway through the download, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+button "Update", focused
+status "Downloading"
+progressbar "Download", 50, from 0 to 100
+```
+
+During the install, the tree looks like this.
+
+```tree
+button "Update", focused
+status "Installing"
+progressbar "Install"
+```
