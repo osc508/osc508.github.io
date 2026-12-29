@@ -30,22 +30,18 @@ const library = (href) => Object.keys(LANGS).find((lang) => href === `/libraries
 
 // A pattern's examples only show on its own page and theirs, so the menu stays short.
 function Menu({ here }) {
-  return (
-    <Fold className="side" label="Pages" summary="All pages">
-      {groups.map(({ name, pages }) => (
-        <Group key={name} name={name}>
-          {pages.map((page) => (
-            <Item key={page.href} {...page} here={here}>
-              {page.pages?.length > 0 && [page, ...page.pages].some(({ href }) => href === here) && (
-                <ul>{page.pages.map((example) => <Item key={example.href} {...example} here={here} />)}</ul>
-              )}
-              {library(page.href) && here.startsWith(page.href) && <Api lang={library(page.href)} here={here} />}
-            </Item>
-          ))}
-        </Group>
+  return groups.map(({ name, pages }) => (
+    <Group key={name} name={name}>
+      {pages.map((page) => (
+        <Item key={page.href} {...page} here={here}>
+          {page.pages?.length > 0 && [page, ...page.pages].some(({ href }) => href === here) && (
+            <ul>{page.pages.map((example) => <Item key={example.href} {...example} here={here} />)}</ul>
+          )}
+          {library(page.href) && here.startsWith(page.href) && <Api lang={library(page.href)} here={here} />}
+        </Item>
       ))}
-    </Fold>
-  );
+    </Group>
+  ));
 }
 
 export function Frame({ here, sections = [], children }) {
@@ -54,9 +50,10 @@ export function Frame({ here, sections = [], children }) {
       <a className="skip" href="#main">Skip to content</a>
       <Header here={here} />
       <div className="wrap frame">
-        <Menu here={here} />
-        {sections.length > 0 && <Contents sections={sections} />}
-        {children}
+        <Fold className="side" label="Pages" summary="All pages" menu={<Menu here={here} />}>
+          {sections.length > 0 && <Contents sections={sections} />}
+          {children}
+        </Fold>
       </div>
     </>
   );
