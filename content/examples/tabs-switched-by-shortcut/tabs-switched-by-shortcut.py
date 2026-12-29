@@ -1,7 +1,4 @@
-import os
 import sys
-import termios
-import tty
 
 from osc508 import Bounds, Client, Element, Tree
 
@@ -82,13 +79,35 @@ def write(data):
 
 
 def read():
-    return os.read(0, 4096).decode(errors="replace")
+    return sys.stdin.buffer.raw.read(4096).decode(errors="replace")
+
+
+# Passes on each key as soon as it's pressed. Returns a function that undoes it.
+def raw_mode():
+    if sys.platform != "win32":
+        import termios
+        import tty
+
+        before = termios.tcgetattr(0)
+        tty.setraw(0)
+        return lambda: termios.tcsetattr(0, termios.TCSADRAIN, before)
+
+    # Windows also has to be told to use escape codes, in the input and the output.
+    import ctypes
+
+    kernel32 = ctypes.windll.kernel32
+    before = []
+    for stream, mode in ((-10, 0x200), (-11, 0x5)):
+        handle, old = kernel32.GetStdHandle(stream), ctypes.c_ulong()
+        kernel32.GetConsoleMode(handle, ctypes.byref(old))
+        kernel32.SetConsoleMode(handle, mode)
+        before.append((handle, old))
+    return lambda: [kernel32.SetConsoleMode(*console) for console in before]
 
 
 client = Client("branches", write, on_action=on_action)
 
-terminal = termios.tcgetattr(0)
-tty.setraw(0)
+restore = raw_mode()
 write("\x1b[?1049h\x1b[?25l")  # the alternate screen, without a cursor
 client.start()
 try:
@@ -112,4 +131,4 @@ finally:
     while not client.drained:
         client.feed(read())
     write("\x1b[?25h\x1b[?1049l")
-    termios.tcsetattr(0, termios.TCSADRAIN, terminal)
+    restore()
