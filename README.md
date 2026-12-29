@@ -10,7 +10,7 @@ npm run dev      # http://localhost:3000
 npm run build    # writes out/, and checks every link
 ```
 
-- `content/landing.md` is the landing page. `{latest}` in it becomes the latest version of the spec.
+- `content/landing.md` is the landing page. `{latest}` in it becomes the latest version of the spec, and `{latest post}` a card for the newest post on the blog.
 - `content/spec` has a copy of every version of the specification, which is written in [osc508/spec](https://github.com/osc508/spec). Don't edit them here. `/specification/` redirects to the latest, and `/specification/history/` lists them all. The pages were under `/spec/` before, and those addresses redirect.
 - `components/interactive-demo.jsx` is the demo at `/specification/interactive-demo/`. Its program is `lib/demo-program.mjs`, which uses the `osc508` package from npm, and its terminal is `lib/demo-terminal.mjs`. To move it to a newer version of the spec, update that package.
 - `app/specification/sequence-diagram` draws the messages of a whole session. `lib/message-sequence.mjs` records them from the demo's program and terminal during the build, and has the text for each. The build fails if the program sends something else than the text expects.

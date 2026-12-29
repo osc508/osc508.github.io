@@ -84,26 +84,9 @@ The OSC 508 organization has discussions enabled. Take a look at the [open discu
 
 OSC 508 has been tested with JAWS, Narrator and NVDA on Windows, Orca on Linux, and VoiceOver on macOS. Together, these are the main desktop screen readers of the vast majority of respondents to [WebAIM's 2026 screen reader survey](https://webaim.org/projects/screenreadersurvey11/).
 
-## Related
+## Latest blog post
 
-- [The text mode lie: why modern TUIs are a nightmare for accessibility](https://xogium.me/the-text-mode-lie-why-modern-tuis-are-a-nightmare-for-accessibility)\
-  A very impassioned rant that appeared on Lobste.rs in mid 2026.
-- [Mitchell Hashimoto's comment on the Lobste.rs post](https://lobste.rs/s/ifbdw1/text_mode_lie_why_modern_tuis_are#c_awixrd)\
-  "We need the equivalent of ARIA-style annotations but for terminal cells, runs, and regions. No such initiative exists."
-- [fzf#2452: accessibility improvements](https://github.com/junegunn/fzf/issues/2452)\
-  Blind Orca user demonstrating demand for an accessible TUI.
-- [Accessibility of Command Line Interfaces](https://research.google/pubs/accessibility-of-command-line-interfaces/)\
-  Google study from 2021 finding that being text-based doesn't make CLIs accessible, because screen readers need structure to navigate.
-- [molerat](https://github.com/orhun/molerat)\
-  Delivers screen reader accessible TUIs for one language and operating system, but doesn't work for TUIs over SSH as it depends on direct communication between processes on the same machine.
-- [AccessKit](https://github.com/AccessKit/accesskit)\
-  Accessibility infrastructure for UI toolkits. A lot of OSC 508's property set is based on this.
-- [opentui#423: Accessibility](https://github.com/anomalyco/opentui/issues/423)\
-  A discussion of how a TUI framework could support screen readers.
-- [ratatui#2888: a11y support](https://github.com/ratatui/ratatui/discussions/2888)\
-  A discussion of how Ratatui could support screen readers. One maintainer says "the real workaround on this is to fully redesign the terminal protocol to build this in".
-- [terminal#14342: [Spec] VT Sequence for Screen Reader Control](https://github.com/microsoft/terminal/pull/14342)\
-  A proposed Windows Terminal spec for escape sequences that pause a screen reader's announcements and give it text to speak.
+{latest post}
 
 ## About this page
 

@@ -1,9 +1,7 @@
 // What the blog's list and its posts are made of.
-import { posts } from "../lib/posts.mjs";
+import { longDate, posts } from "../lib/posts.mjs";
 
-const format = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
-
-export const Posted = ({ date }) => <p className="posted"><time dateTime={date}>{format.format(new Date(date))}</time></p>;
+export const Posted = ({ date }) => <p className="posted"><time dateTime={date}>{longDate(date)}</time></p>;
 
 export const Posts = () => (
   <ul className="posts">

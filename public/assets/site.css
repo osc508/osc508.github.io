@@ -183,6 +183,16 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .example .posts li + li { margin-top: 2.25rem; }
 .posts h2 { font-size: 1.4rem; margin: 0; }
 .posts p { margin-top: .3rem; }
+/* The newest post, on the landing page. The whole card is a link, like a pattern's. */
+.latest { position: relative; padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-left: 5px solid var(--link); border-radius: 8px; background: var(--panel); }
+.latest:hover { border-color: var(--link); }
+.latest h3 { margin: 0; font-size: 1.5rem; }
+.latest a { text-decoration: none; }
+.latest:hover a { text-decoration: underline; }
+.latest a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.latest a:focus-visible { outline: none; }
+.latest a:focus-visible::after { outline: 3px solid var(--link); outline-offset: 2px; }
+.latest p { margin-top: .3rem; }
 .home blockquote { margin-inline: 0; padding-left: 1.1rem; border-left: 3px solid var(--line); }
 
 /* The list of patterns. The whole card is a link, by way of the one in its heading. */
