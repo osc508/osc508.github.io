@@ -21,9 +21,9 @@ export function LandingDemo() {
   const sent = new Set(json.full ? [] : json.nodes?.map(({ id }) => id));
   return (
     <div className="demo landing">
-      <DemoProgram demo={demo} title="What the program draws" heading="p" />
+      <DemoProgram demo={demo} title="TUI" heading="p" />
       <section className="block" aria-labelledby="tree">
-        <div className="strip"><p id="tree">Its accessibility tree</p>{sent.size > 0 && <span className="sent-key">Just sent</span>}</div>
+        <div className="strip"><p id="tree">Accessibility tree</p>{sent.size > 0 && <span className="sent-key">Just sent</span>}</div>
         <pre className="tree">
           {lines(terminal).map(({ id, depth, role, label, states }) => (
             <div key={id} style={{ "--depth": depth }} className={[id === terminal.focus && "focus", sent.has(id) && "sent"].filter(Boolean).join(" ") || undefined}>
