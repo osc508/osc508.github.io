@@ -1,0 +1,59 @@
+import { Posted } from "../../components/posts.jsx";
+
+export const title = "Hello, world!";
+export const description = "OSC 508 starts today, and it turns out that a lot of people have been wishing for something like it.";
+export const date = "2026-12-19";
+
+# Hello, world!
+
+<Posted date={date} />
+
+Back in May 2026, a post called [The text mode lie](https://xogium.me/the-text-mode-lie-why-modern-tuis-are-a-nightmare-for-accessibility) took modern TUIs to task for how badly they work with screen readers. Mitchell Hashimoto, who created Ghostty, [replied on Lobsters](https://lobste.rs/c/awixrd) that the whole stack is at fault, because a TUI has no way to tell the terminal what its interface means:
+
+> We need the equivalent of ARIA-style annotations but for terminal cells, runs, and regions.
+
+[I replied too](https://lobste.rs/c/8a88g0):
+
+> I think very often about this exact unfilled need. It's something I wish I had more of the necessary skills to work on personally.
+
+Then, ten days ago, [molerat](https://github.com/orhun/molerat) came out. It gives a TUI an accessibility tree that screen readers and agents can use. When I sat down with it properly, it convinced me the TUI accessibility problem is solvable.
+
+After getting molerat working with VoiceOver, I understood that what I wanted to build was an escape sequence protocol. Solutions like molerat work locally when you're running the TUI on the same computer as your assistive technology. Remote sessions such as SSH are a major stumbling block for them. Plus I want a solution we can retrofit onto all existing TUIs and terminals no matter what language they're built in, so a Rust library isn't a good fit.
+
+So OSC 508 starts today. It's a draft escape sequence protocol that lets a terminal program send its accessibility tree to the terminal, wherever the program is running.
+
+Mitchell and Orhun and I are far from the only ones who've thought about this. People have been describing the hole where OSC 508 should be for years.
+
+## People who build TUIs
+
+In 2022, the author of Textual [explained on Hacker News](https://news.ycombinator.com/item?id=34093910) that Textual already has the kind of structure that a screen reader needs. What's missing is a way for the terminal to pass it on.
+
+In 2023, a Bubble Tea user [asked about screen reader support](https://github.com/charmbracelet/bubbletea/issues/780). They were planning to ship a web version of their app alongside the TUI, just for the accessibility. The most promising alternative they'd heard of was a second buffer of structured text.
+
+In 2025, GitHub wrote about [making its CLI more accessible](https://github.blog/engineering/user-experience/building-a-more-accessible-github-cli/), and pointed out that the terminal has no equivalent of the web's accessibility standards.
+
+Also in 2025, the author of Hex1b [asked which escape codes would help screen readers](https://github.com/mitchdenny/hex1b/issues/4). The answer was that there weren't any. They went on to imagine [a semantic version of the screen, sent in an escape sequence](https://github.com/mitchdenny/hex1b/issues/4#issuecomment-4059236677), which AI agents could use as well.
+
+In May 2026, somebody working on TUI accessibility [said on Hacker News](https://news.ycombinator.com/item?id=48004505) that OSC sequences feel like the right way to say more about what's being drawn.
+
+In August 2026, one of Ratatui's maintainers [concluded](https://github.com/ratatui/ratatui/discussions/2888#discussioncomment-19350324) that the real answer is to redesign the terminal protocol with accessibility built in.
+
+## People who build terminals
+
+In April 2026, kitty's author [doubted that the terminal is the right place to solve this](https://github.com/kovidgoyal/kitty/discussions/9202#discussioncomment-16618647), because it can't know which parts of the screen to read out. That's true, and it's a good description of the problem. The terminal can't know unless the program tells it.
+
+Then in November 2026, someone [asked kitty for almost exactly this](https://github.com/kovidgoyal/kitty/issues/10874): a protocol for programs to publish a tree of roles, labels and focus, which terminals would connect to each operating system's accessibility API. Kitty's author said they weren't the right person to design it, but [promised to help review it](https://github.com/kovidgoyal/kitty/issues/10874#issuecomment-6897815878) if somebody else did.
+
+## People who use screen readers
+
+In 2021, an Orca user [asked fzf for help with its results](https://github.com/junegunn/fzf/issues/2452), which aren't read out as you move through them. They only asked for a cursor in a better place, because that's about as much as a program can offer today.
+
+In April 2026, a visually impaired person [said they'd like to use kitty](https://github.com/kovidgoyal/kitty/discussions/9202#discussioncomment-16615054), but it isn't accessible.
+
+In May 2026, a screen reader user [wrote on Hacker News](https://news.ycombinator.com/item?id=48006561) that the real fix would be a protocol along the lines of ARIA. They also said it will never happen, because it needs TUIs, libraries, terminals, operating systems and screen readers to all get on board.
+
+## So here goes
+
+The first draft of [the specification](/specification/) is up today. Maybe the person who said it will never happen is right, since it does need everybody on that list. But that's a lot of people who already want the same thing, and I'm ridiculously excited about it.
+
+If you've wished for this somewhere too, [come and say hello](https://github.com/orgs/osc508/discussions).

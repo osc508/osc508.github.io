@@ -59,7 +59,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .top :focus-visible { outline-offset: -3px; }
 @media (max-width: 40rem) { .top ul { flex-wrap: wrap; margin-inline: -.6rem; column-gap: 0; } .top .brand { padding-bottom: .2rem; } .top li a { padding: .5rem .6rem .7rem; } .top li [aria-current] { padding-bottom: calc(.7rem - 2px); } }
 /* Keeps the links on one line on the narrowest phones. */
-@media (max-width: 22rem) { .top ul { margin-inline: -.35rem; } .top li a { padding-inline: .35rem; } }
+@media (max-width: 22rem) { .top ul { margin-inline: -.25rem; column-gap: 0; font-size: .95rem; } .top li a { padding-inline: .25rem; } }
 
 /* Every page has the same frame: the menu, the page, and its contents. Nothing moves from one page to the next. */
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 1; background: var(--ground); padding: .5rem 1rem; }
@@ -171,6 +171,15 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 @media (forced-colors: active) { .tabs [role=tab][aria-selected=true] { border-bottom-color: Highlight; } }
 .tabs video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--panel); }
 .tabs [role=tabpanel] > p { margin-top: .6rem; color: var(--dim); }
+
+/* The blog */
+.posted { color: var(--dim); font-size: .95rem; }
+.frame main h1 + .posted { margin-top: .6rem; }
+.posts { list-style: none; margin: 2.25rem 0 0; padding: 0; }
+.example .posts li + li { margin-top: 2.25rem; }
+.posts h2 { font-size: 1.4rem; margin: 0; }
+.posts p { margin-top: .3rem; }
+.home blockquote { margin-inline: 0; padding-left: 1.1rem; border-left: 3px solid var(--line); }
 
 /* The list of patterns. The whole card is a link, by way of the one in its heading. */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
