@@ -1,0 +1,104 @@
+export const title = "lazygit";
+export const description = "How to install a version of lazygit that supports OSC 508, and try it with a screen reader.";
+
+# lazygit
+
+lazygit is an interface for Git. This is a version of [lazygit](https://github.com/jesseduffield/lazygit) with OSC 508 patched in. Use it in a terminal that supports OSC 508, such as [Ectoplasm](/downloads/ectoplasm/).
+
+The command is still `lazygit`, so editor plugins use it too. It also means that it takes the place of the normal lazygit if you have it.
+
+- [Install on macOS](#macos)
+- [Install on Linux](#linux)
+- [Install on Windows](#windows)
+- [Try it with a screen reader](#try-it-with-a-screen-reader)
+
+## macOS
+
+You need macOS 13 or later, on Apple silicon or Intel.
+
+If you already have lazygit from Homebrew, take it out of the way first:
+
+```sh
+brew unlink lazygit
+```
+
+Then install ours:
+
+```sh
+brew install --cask osc508/tap/lazygit
+```
+
+To go back to the normal version:
+
+```sh
+brew uninstall --cask osc508/tap/lazygit
+brew link lazygit
+```
+
+Without Homebrew, [download lazygit for macOS](https://github.com/osc508/lazygit/releases/latest/download/lazygit-macos.zip) and open the zip file in Finder.
+
+## Linux
+
+### Ubuntu and Debian
+
+On an Intel or AMD computer:
+
+```sh
+curl -LO https://github.com/osc508/lazygit/releases/latest/download/lazygit-linux-amd64.deb
+sudo apt install ./lazygit-linux-amd64.deb
+```
+
+On an Arm computer:
+
+```sh
+curl -LO https://github.com/osc508/lazygit/releases/latest/download/lazygit-linux-arm64.deb
+sudo apt install ./lazygit-linux-arm64.deb
+```
+
+This removes the normal lazygit if you have it. To go back:
+
+```sh
+sudo apt install lazygit
+```
+
+### Other distributions
+
+If you use Homebrew on Linux, the commands are the same as on macOS.
+
+Otherwise, download the archive for your computer. It has a single program in it, which you can put anywhere on your `PATH`.
+
+- [lazygit for Linux on Intel and AMD](https://github.com/osc508/lazygit/releases/latest/download/lazygit-linux-amd64.tar.gz)
+- [lazygit for Linux on Arm](https://github.com/osc508/lazygit/releases/latest/download/lazygit-linux-arm64.tar.gz)
+
+## Windows
+
+The Windows version isn't signed yet. Windows may warn you about it, and blocks it completely if Smart App Control is on.
+
+With [Scoop](https://scoop.sh):
+
+```sh
+scoop bucket add osc508 https://github.com/osc508/homebrew-tap
+scoop install osc508/lazygit
+```
+
+If Scoop says that lazygit is already installed, run `scoop uninstall lazygit` first.
+
+Without Scoop, download the zip file for your computer and extract it.
+
+- [lazygit for Windows on Intel and AMD](https://github.com/osc508/lazygit/releases/latest/download/lazygit-windows-amd64.zip)
+- [lazygit for Windows on Arm](https://github.com/osc508/lazygit/releases/latest/download/lazygit-windows-arm64.zip)
+
+## Try it with a screen reader
+
+1. Turn on your screen reader and open Ectoplasm.
+2. Go to the folder of a Git repository, type `lazygit` and press Return. The first time, it opens with a welcome message, which Return closes.
+3. Use the left and right arrow keys to move between panels, such as files, branches and commits, and the up and down arrow keys to move through the list in each one.
+4. Press Q to leave.
+
+To check that you have our version, run `lazygit --version`. The answer has `osc508` in it.
+
+## Updates and problems
+
+lazygit doesn't update itself. New versions are on the [releases page](https://github.com/osc508/lazygit/releases).
+
+Please [report problems](https://github.com/orgs/osc508/discussions) to us and not to the lazygit project. This version isn't affiliated with or supported by it. The source is in [osc508/lazygit](https://github.com/osc508/lazygit).
