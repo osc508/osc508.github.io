@@ -93,6 +93,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .toc summary { list-style: none; font-size: 1.1rem; font-weight: 600; color: var(--heading); padding-block: .4rem; }
 .toc summary::-webkit-details-marker { display: none; }
 .toc a { padding: .35rem .5rem .35rem .7rem; border-left: 2px solid var(--line); }
+.toc ul ul a { padding-left: 1.6rem; }
 .toc a[aria-current] { border-left-color: var(--link); }
 
 /* Both lists are in the page twice, so that small screens get a folded one from the start. These hide the other one. */

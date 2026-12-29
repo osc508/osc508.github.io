@@ -3,9 +3,15 @@ import { readdirSync, readFileSync } from "node:fs";
 import { slug as anchor } from "../lib/render-spec.mjs";
 import { Frame } from "./frame.jsx";
 
-// The page's sections, from its ## headings. They're plain text, and code blocks can have lines that look like them.
-const sections = (file) => readFileSync(file, "utf8").replace(/^```[^]*?^```/gm, "")
-  .match(/^## .+$/gm)?.map((line) => line.slice(3).trim()).map((html) => ({ id: anchor(html), html })) ?? [];
+// The page's sections, from its ## headings, each with its own ### ones. They're plain text, and code blocks can have lines that look like them.
+function sections(file) {
+  const all = [];
+  for (const [, level, html] of readFileSync(file, "utf8").replace(/^```[^]*?^```/gm, "").matchAll(/^(###?) (.+)$/gm)) {
+    const section = { id: anchor(html.trim()), html: html.trim(), sections: [] };
+    (level === "##" ? all : all.at(-1).sections).push(section);
+  }
+  return all;
+}
 
 // With contents, the pages get a list of their sections beside them, like the spec.
 export function articles(folder, load, { contents = false } = {}) {

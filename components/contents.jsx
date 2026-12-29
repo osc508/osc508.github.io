@@ -1,6 +1,15 @@
 "use client";
 import { useEffect, useRef } from "react";
 
+// A section's own smaller sections are in a list inside its item.
+const List = ({ sections }) => (
+  <ul>
+    {sections.map(({ id, html, sections: inner = [] }) => (
+      <li key={id}><a href={`#${id}`} dangerouslySetInnerHTML={{ __html: html }} />{inner.length > 0 && <List sections={inner} />}</li>
+    ))}
+  </ul>
+);
+
 // The contents list beside the spec, patterns and examples. It marks the section that's being read.
 // Like the menu, it's in the page twice, open for wide screens and folded for small ones, and the stylesheet shows one of them.
 export function Contents({ sections }) {
@@ -9,7 +18,8 @@ export function Contents({ sections }) {
   useEffect(() => {
     const toc = nav.current;
     const links = [toc, folded.current].map((list) => new Map([...list.querySelectorAll("a")].map((a) => [a.hash.slice(1), a])));
-    const headings = [...document.querySelectorAll("main h2")];
+    // The spec's list leaves out its smaller headings, so they don't count here either.
+    const headings = [...document.querySelectorAll("main :is(h2, h3)")].filter((h) => links[0].has(h.id));
     let current;
     const mark = () => {
       const passed = headings.filter((h) => h.getBoundingClientRect().top < innerHeight / 3);
@@ -28,7 +38,7 @@ export function Contents({ sections }) {
     mark();
     return () => removeEventListener("scroll", mark);
   }, []);
-  const list = <ul>{sections.map(({ id, html }) => <li key={id}><a href={`#${id}`} dangerouslySetInnerHTML={{ __html: html }} /></li>)}</ul>;
+  const list = <List sections={sections} />;
   return (
     <>
       <nav className="toc" aria-label="Contents" ref={nav}><details open><summary>Contents</summary>{list}</details></nav>
