@@ -1,0 +1,75 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Table Pattern";
+export const description = "How to deliver an accessible table in a terminal program using OSC 508";
+
+# Table Pattern
+
+A table is a set of rows whose values line up in columns, with a header that says what each column is.
+
+Process lists, Kubernetes resources and database rows are all tables. A list that has columns but no headers, such as a list of commits, is often better as a [listbox](/patterns/listbox/).
+
+<Art alt="A panel titled Processes with a row of headers, Name, PID, CPU and Memory, and three processes below it: node, postgres and nginx. An arrow marks node, which uses 38.2% of the CPU and 512 MB of memory.">
+
+```
+┌─ Processes ──────────────────────┐
+│   Name       PID    CPU   Memory │
+│ > node      4812  38.2%   512 MB │
+│   postgres   917  12.5%   264 MB │
+│   nginx     1204   2.7%    19 MB │
+└──────────────────────────────────┘
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [table](https://www.w3.org/WAI/ARIA/apg/patterns/table/) and [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) patterns for the web. The roles and the arrow keys are the same.
+
+## Examples
+
+- [Process List By Row](/examples/process-list-by-row/)
+- [Customer Table By Cell](/examples/customer-table-by-cell/)
+
+## Table Or Grid
+
+There are two roles for a table, and which one to use depends on whether the user moves through it.
+
+- **`grid`** is for a table with a current row or cell that the arrow keys move. Most tables in terminal programs are grids, and there are two kinds:
+  - **By row:** the processes in htop, or the pods in k9s. The user moves to a row and does something with it, such as stopping the process or opening the pod's logs.
+  - **By cell:** a sheet in VisiData. The current column matters too, because commands such as sorting work on it.
+- **`table`** is for a table that's only there to be read, such as one in a coding agent's reply in OpenCode. The user scrolls past it with the rest of the reply. The focus never goes into it, and nothing in it is `selected`. Its values are `cell` elements instead of `gridcell`.
+
+htop, k9s and VisiData are here to show how such tables work. We haven't checked whether they support OSC 508.
+
+## Moving By Row
+
+In a process list, the up and down arrow keys move from one row to the next. The focus should be on the `row` itself, and the row needs a label of its own. In tests, Orca and Narrator said nothing on a row without one, and NVDA mostly said "blank". None of them read the row's cells instead.
+
+The label should be the value that tells the rows apart, and the rest can go in the description, each after its column's name. The [process list's tree](/examples/process-list-by-row/#example-osc-508-accessibility-tree) shows both.
+
+In tests with the [process list example](/examples/process-list-by-row/), moving down to "postgres" gave these results:
+
+- NVDA read "postgres, data item, selected, PID 917, CPU 12.5%, memory 264 MB, 2 of 8".
+- Orca read "postgres, PID 917, CPU 12.5%, memory 264 MB", without the position.
+- Narrator read "postgres, selected, 2 of 8", without the description.
+
+Values that change while the user is on the row, such as how much of the CPU a process uses, belong in the description too. A terminal reads out a focused element's label again <Spec id="112-focus">when it changes</Spec>, so a label with the CPU in it would keep interrupting.
+
+If a table has many columns, the description only needs the ones that matter while moving through the list. The others are still in the row's cells.
+
+## Moving By Cell
+
+In a database table or a spreadsheet, all four arrow keys move, and the focus should be on the current cell. Each cell's label is only its value. The column's name belongs in a `columnheader` in the first row, and the value that names the row in a `rowheader` at its start. The [customer table's tree](/examples/customer-table-by-cell/#example-osc-508-accessibility-tree) shows where they go.
+
+Screen readers don't say these headers yet. In tests with the [customer table example](/examples/customer-table-by-cell/), moving right to the city gave "Oslo" in NVDA, Orca and Narrator, without "City". Moving down gave the next customer's city, without saying whose it was. The program sends the headers, but the terminals we've made don't tell screen readers which cells they belong to.
+
+Until that's fixed, a table that the user moves through by row gives screen reader users more to go on.
+
+## Long Tables
+
+Send only the rows that are on the screen, along with the row of headers. `rows` and `cols` on the grid say how big the whole table is, and `row` and `col` say where each row and cell is in it.
+
+`row` and `col` count from 0, and the headers count as a row. So in a table of 214 processes, `rows` is 215, the headers are row 0 and the first process is row 1. `pos` and `size` count from 1 and are about the processes only, so that process is 1 of 214.
+
+## What Hasn't Been Tested
+
+The tests didn't include VoiceOver or JAWS, so how those two read a table isn't known yet.

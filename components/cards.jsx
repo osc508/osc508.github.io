@@ -67,6 +67,17 @@ const drawings = {
       <path className="stroke dim" d="M62 22H54V80H90V22H82M66 22H78M62 38H82M62 52H76" />
     </>
   ),
+  // A row of headers over three columns, with the current row filled in
+  table: (
+    <>
+      <path className="stroke" d="M18 20H38M50 20H62M74 20H84" />
+      <path className="stroke faint" d="M12 32H88" />
+      <path className="stroke dim" d="M18 43H34M50 43H60M74 43H82" />
+      <rect className="link" x="12" y="51" width="76" height="16" />
+      <path className="stroke on-link" d="M18 59H38M50 59H62M74 59H82" />
+      <path className="stroke dim" d="M18 76H30M50 76H58M74 76H84" />
+    </>
+  ),
   // Three tabs, with the first one selected, over its panel
   tabs: (
     <>

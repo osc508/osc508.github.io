@@ -1,0 +1,46 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Process List By Row";
+export const description = "A table of processes that the user moves through by row in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Process List By Row Example
+
+This list of processes follows the [table pattern](/patterns/table/).
+This example illustrates a table with one current row, which the up and down arrow keys move.
+
+## Demo Video
+
+<Demos example="process-list-by-row" />
+
+## Scrolling
+
+There are eight processes, and the screen has room for five. Only those five are in the tree, together with the headers, which stay on the screen. Each process has its position in the whole list, so the last one is "8 of 8".
+
+## Example Code
+
+<Code example="process-list-by-row" />
+
+## Example OSC 508 Accessibility Tree
+
+In the process list example above, when the user has moved down to the second process, the OSC 508 accessibility tree sent from the program to the terminal looks like this. The last three rows are left out here.
+
+```tree
+grid "Processes", 9 rows, 4 columns
+  row, row 0
+    columnheader "Name"
+    columnheader "PID"
+    columnheader "CPU"
+    columnheader "Memory"
+  row "node", 1 of 8, row 1
+    description "PID 4812, CPU 38.2%, memory 512 MB"
+    rowheader "node"
+    gridcell "4812"
+    gridcell "38.2%"
+    gridcell "512 MB"
+  row "postgres", 2 of 8, row 2, selected, focused
+    description "PID 917, CPU 12.5%, memory 264 MB"
+    rowheader "postgres"
+    gridcell "917"
+    gridcell "12.5%"
+    gridcell "264 MB"
+```

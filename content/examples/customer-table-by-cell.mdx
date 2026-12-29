@@ -1,0 +1,40 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Customer Table By Cell";
+export const description = "A database table that the user moves through by cell in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Customer Table By Cell Example
+
+This database table follows the [table pattern](/patterns/table/).
+This example illustrates a table with one current cell, which all four arrow keys move. Home and End go to the first and last cell in the row.
+
+## Demo Video
+
+<Demos example="customer-table-by-cell" />
+
+## Example Code
+
+<Code example="customer-table-by-cell" />
+
+## Example OSC 508 Accessibility Tree
+
+In the customer example above, when the user has moved to the second customer's city, the OSC 508 accessibility tree sent from the program to the terminal looks like this. The last three rows are left out here.
+
+```tree
+grid "Customers", 6 rows, 4 columns
+  row, row 0
+    columnheader "Name", column 0
+    columnheader "Email", column 1
+    columnheader "City", column 2
+    columnheader "Orders", column 3
+  row, row 1
+    rowheader "Ada Berg", column 0
+    gridcell "ada@example.com", column 1
+    gridcell "Oslo", column 2
+    gridcell "12", column 3
+  row, row 2
+    rowheader "Kim Lee", column 0
+    gridcell "kim@example.com", column 1
+    gridcell "Seoul", column 2, selected, focused
+    gridcell "3", column 3
+```
