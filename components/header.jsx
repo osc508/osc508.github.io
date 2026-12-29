@@ -10,7 +10,6 @@ export function Header({ here = "" }) {
       <a className="brand" href="/" aria-current={here === "/" ? "page" : undefined}><img src="/assets/logo.svg" alt="" width="33" height="27" />OSC 508</a>
       <nav aria-label="Site"><ul>
         {links.map(([name, href, section]) => <li key={name}><a href={href} aria-current={current(href, section)}>{name}</a></li>)}
-        <li><a href="https://github.com/osc508">GitHub</a></li>
       </ul></nav>
     </div></header>
   );
