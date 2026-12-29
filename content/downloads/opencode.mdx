@@ -1,0 +1,135 @@
+export const title = "OpenCode";
+export const description = "How to install a version of OpenCode that supports OSC 508, and try it with a screen reader.";
+
+# OpenCode
+
+OpenCode is an AI agent that reads and changes code, and runs commands for you. This is a version of [OpenCode](https://github.com/anomalyco/opencode) with OSC 508 patched in. Use it in a terminal that supports OSC 508, such as [Ectoplasm](/downloads/ectoplasm/). You need Ectoplasm 2026.12.29.1 or later.
+
+It's made so that a screen reader can keep up with it:
+
+- It says the reply when it's finished, instead of reading out each piece as it arrives. If the reply is long, it only says that it's there, and you can read it in the conversation.
+- If you're typing when a reply finishes, it waits until you stop.
+- When it asks for permission to do something, the question includes the command that it wants to run or the change that it wants to make.
+
+The command is still `opencode`, so it takes the place of the normal OpenCode if you have it.
+
+- [Install on macOS](#macos)
+- [Install on Linux](#linux)
+- [Install on Windows](#windows)
+- [Try it with a screen reader](#try-it-with-a-screen-reader)
+- [What's different from the normal OpenCode](#whats-different-from-the-normal-opencode)
+
+## macOS
+
+You need macOS 13 or later, on Apple silicon or Intel.
+
+If you already have OpenCode from Homebrew, take it out of the way first:
+
+```sh
+brew unlink opencode
+```
+
+Then install ours:
+
+```sh
+brew install --cask osc508/tap/opencode
+```
+
+To go back to the normal version:
+
+```sh
+brew uninstall --cask osc508/tap/opencode
+brew link opencode
+```
+
+If you installed the `opencode-v2` package from OpenCode's own tap, use that name in the `unlink` and `link` commands.
+
+Without Homebrew, download the zip file for your Mac and open it in Finder.
+
+- [OpenCode for Macs with Apple silicon](https://github.com/osc508/opencode/releases/latest/download/opencode-macos-arm64.zip)
+- [OpenCode for Macs with Intel](https://github.com/osc508/opencode/releases/latest/download/opencode-macos-amd64.zip)
+
+## Linux
+
+### Ubuntu and Debian
+
+On an Intel or AMD computer:
+
+```sh
+curl -LO https://github.com/osc508/opencode/releases/latest/download/opencode-linux-amd64.deb
+sudo apt install ./opencode-linux-amd64.deb
+```
+
+On an Arm computer:
+
+```sh
+curl -LO https://github.com/osc508/opencode/releases/latest/download/opencode-linux-arm64.deb
+sudo apt install ./opencode-linux-arm64.deb
+```
+
+To remove it:
+
+```sh
+sudo apt remove opencode-osc508
+```
+
+### Other distributions
+
+If you use Homebrew on Linux, the commands are the same as on macOS.
+
+Otherwise, download the archive for your computer. It has a single program in it, which you can put anywhere on your `PATH`.
+
+- [OpenCode for Linux on Intel and AMD](https://github.com/osc508/opencode/releases/latest/download/opencode-linux-amd64.tar.gz)
+- [OpenCode for Linux on Arm](https://github.com/osc508/opencode/releases/latest/download/opencode-linux-arm64.tar.gz)
+
+It needs a distribution that uses glibc, so it doesn't work on Alpine Linux.
+
+## Windows
+
+The Windows version isn't signed yet. Windows may warn you about it, and blocks it completely if Smart App Control is on.
+
+With [Scoop](https://scoop.sh):
+
+```sh
+scoop bucket add osc508 https://github.com/osc508/homebrew-tap
+scoop install osc508/opencode
+```
+
+If Scoop says that OpenCode is already installed, run `scoop uninstall opencode` first.
+
+Without Scoop, download the zip file for your computer and extract it.
+
+- [OpenCode for Windows on Intel and AMD](https://github.com/osc508/opencode/releases/latest/download/opencode-windows-amd64.zip)
+- [OpenCode for Windows on Arm](https://github.com/osc508/opencode/releases/latest/download/opencode-windows-arm64.zip)
+
+## If the normal version still starts
+
+If you installed OpenCode with its install script or with npm, your terminal may find that one first. Run `opencode --version` in a new terminal to check. Our version's answer has `osc508` in it.
+
+If it doesn't, remove the other one. For the install script, delete `opencode` from the `.opencode/bin` folder in your home folder. For npm, run `npm uninstall -g @opencode/cli`, or `npm uninstall -g opencode-ai` for older versions.
+
+## Try it with a screen reader
+
+1. Turn on your screen reader and open Ectoplasm.
+2. Go to the folder of a project, type `opencode` and press Return. Your screen reader should announce a message field.
+3. Type a question, such as "What does this project do?", and press Return. When the reply is finished, your screen reader should read it, or say that it's ready to read.
+4. Ask for something that needs a command, such as "Run the tests". OpenCode runs most commands without asking, but if it asks for permission, use the left and right arrow keys to choose an answer. The first one allows it, and Return chooses it straight away.
+5. Type `/exit` and press Return to leave.
+
+OpenCode sends your messages, and the parts of your project that it reads, to the company that runs the model. The first time, it uses a free one from OpenCode. To use a different one, type `/connect` to sign in, and then `/models` to choose it.
+
+## Known problem
+
+In a reply that's too long for the window, VoiceOver doesn't read the paragraphs in the right order in Ectoplasm. The parts that you've scrolled past come after some of the ones that are on the screen. We're working on it.
+
+## What's different from the normal OpenCode
+
+- It keeps its own conversations and sign-ins, so you don't see your existing ones and have to sign in again. Both versions use the same settings files.
+- The interface for web browsers isn't included.
+- Support for screen readers is on by default.
+
+## Updates and problems
+
+This version doesn't update itself. New versions are on the [releases page](https://github.com/osc508/opencode/releases).
+
+Please [report problems](https://github.com/orgs/osc508/discussions) to us and not to the OpenCode project. This version isn't affiliated with or supported by it. The source is in [osc508/opencode](https://github.com/osc508/opencode).

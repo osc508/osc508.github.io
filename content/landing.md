@@ -25,6 +25,7 @@ Ectoplasm is a Ghostty fork with OSC 508 patched in. It's available to download 
 - [Install Ectoplasm](/downloads/ectoplasm/)
 - [Install fzf](/downloads/fzf/)
 - [Install lazygit](/downloads/lazygit/)
+- [Install OpenCode](/downloads/opencode/)
 - [Install Posting](/downloads/posting/)
 
 ## Proof of concept
