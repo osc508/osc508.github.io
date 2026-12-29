@@ -19,31 +19,27 @@ impl App {
     /// Describes the screen to screen readers. Runs after every frame.
     fn describe(&self) -> Tree {
         let button = Element {
-            role: Role::Button,
             label: Some("Deploy".into()),
             actions: vec![ActionName::Click],
             bounds: Some(Bounds { col: 0, row: 0, cols: 10, rows: 1 }),
-            ..Element::new("deploy")
+            ..Element::new(Role::Button, "deploy")
         };
         let lines = self.log.iter().enumerate().map(|(i, line)| Element {
-            role: Role::Text,
             label: Some((*line).into()),
             bounds: Some(Bounds { col: 0, row: i as u16 + 2, cols: line.len() as u16, rows: 1 }),
-            ..Element::new(format!("line {i}"))
+            ..Element::new(Role::Text, format!("line {i}"))
         });
         // It isn't live. Each new line is announced by itself instead.
         let log = Element {
-            role: Role::Log,
             label: Some("Progress".into()),
             children: lines.collect(),
-            ..Element::new("log")
+            ..Element::new(Role::Log, "log")
         };
         Tree {
             root: Element {
-                role: Role::Group,
                 label: Some("Website".into()),
                 children: vec![button, log],
-                ..Element::new("root")
+                ..Element::new(Role::Group, "root")
             },
             focus: "deploy".into(),
             ..Tree::default()

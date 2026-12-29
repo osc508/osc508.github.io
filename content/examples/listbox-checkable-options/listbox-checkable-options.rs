@@ -17,7 +17,6 @@ impl App {
             .iter()
             .enumerate()
             .map(|(i, file)| Element {
-                role: Role::Option,
                 label: Some((*file).into()), // without the brackets around the x
                 // The option that the user is on.
                 selected: Some(i == self.current),
@@ -32,15 +31,14 @@ impl App {
                     cols: file.len() as u16 + 6,
                     rows: 1,
                 }),
-                ..Element::new(*file)
+                ..Element::new(Role::Option, *file)
             })
             .collect();
         Tree {
             root: Element {
-                role: Role::Listbox,
                 label: Some("Files to commit".into()),
                 children: options,
-                ..Element::new("files")
+                ..Element::new(Role::Listbox, "files")
             },
             focus: FILES[self.current].into(),
             ..Tree::default()

@@ -18,19 +18,17 @@ impl App {
             .iter()
             .enumerate()
             .map(|(i, container)| Element {
-                role: Role::Group,
                 label: Some((*container).into()), // the panel's title, without its border
                 bounds: Some(Bounds { col: 0, row: i as u16 * 3, cols: 27, rows: 3 }),
                 children: vec![self.button(i * 2), self.button(i * 2 + 1)],
-                ..Element::new(*container)
+                ..Element::new(Role::Group, *container)
             })
             .collect();
         Tree {
             root: Element {
-                role: Role::Group,
                 label: Some("Containers".into()),
                 children: groups,
-                ..Element::new("root")
+                ..Element::new(Role::Group, "root")
             },
             focus: KEYS[self.focus].into(),
             ..Tree::default()
@@ -40,7 +38,6 @@ impl App {
     fn button(&self, i: usize) -> Element {
         let text = self.text(i);
         Element {
-            role: Role::Button,
             // Not every screen reader says which group the button is in.
             label: Some(format!("{text} {}", CONTAINERS[i / 2].to_lowercase())),
             actions: vec![ActionName::Click],
@@ -50,7 +47,7 @@ impl App {
                 cols: text.len() as u16 + 4,
                 rows: 1,
             }),
-            ..Element::new(KEYS[i])
+            ..Element::new(Role::Button, KEYS[i])
         }
     }
 

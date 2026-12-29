@@ -1,5 +1,5 @@
 use crossterm::terminal::{disable_raw_mode, enable_raw_mode};
-use osc508::{ActionName, Bounds, Client, Element, Role, Tree};
+use osc508::{ActionKind, ActionName, Bounds, Client, Element, Role, Tree};
 use std::io::{self, Read, Write};
 
 struct App {
@@ -14,7 +14,6 @@ impl App {
         let children = if self.opened {
             // Only the dialog, and not what's behind it.
             vec![Element {
-                role: Role::AlertDialog,
                 label: Some("Clear history?".into()),
                 described_by: vec!["message".into()],
                 actions: vec![ActionName::Dismiss],
@@ -24,7 +23,7 @@ impl App {
                     button("cancel", "Cancel", 4, 7),
                     button("clear", "Clear", 15, 7),
                 ],
-                ..Element::new("dialog")
+                ..Element::new(Role::AlertDialog, "dialog")
             }]
         } else {
             vec![
@@ -34,10 +33,9 @@ impl App {
         };
         Tree {
             root: Element {
-                role: Role::Group,
                 label: Some("History".into()),
                 children,
-                ..Element::new("root")
+                ..Element::new(Role::Group, "root")
             },
             focus: self.focus.into(),
             ..Tree::default()
@@ -84,20 +82,18 @@ impl App {
 
 fn text(key: &str, label: &str, col: u16, row: u16) -> Element {
     Element {
-        role: Role::Text,
         label: Some(label.into()),
         bounds: Some(Bounds { col, row, cols: label.len() as u16, rows: 1 }),
-        ..Element::new(key)
+        ..Element::new(Role::Text, key)
     }
 }
 
 fn button(key: &str, label: &str, col: u16, row: u16) -> Element {
     Element {
-        role: Role::Button,
         label: Some(label.into()),
         actions: vec![ActionName::Click],
         bounds: Some(Bounds { col, row, cols: label.len() as u16 + 4, rows: 1 }),
-        ..Element::new(key)
+        ..Element::new(Role::Button, key)
     }
 }
 
@@ -113,8 +109,8 @@ fn main() -> io::Result<()> {
         let length = io::stdin().read(&mut buffer)?;
         let is_message = client.feed(&buffer[..length]);
         for action in client.drain_actions() {
-            match action.name {
-                ActionName::Dismiss => app.press("cancel"),
+            match action.kind {
+                ActionKind::Dismiss => app.press("cancel"),
                 _ => app.press(&action.key),
             }
         }

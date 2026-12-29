@@ -31,7 +31,6 @@ impl App {
                 let (commit, author, message) = COMMITS[i];
                 let row = (i - self.top + 1) as u16;
                 Element {
-                    role: Role::Option,
                     label: Some(message.into()),
                     description: Some(format!("{author}, {commit}")),
                     selected: Some(i == self.current),
@@ -39,27 +38,24 @@ impl App {
                     size: Some(COMMITS.len()),
                     actions: vec![ActionName::Click],
                     bounds: Some(Bounds { col: 0, row, cols: 44, rows: 1 }),
-                    ..Element::new(commit)
+                    ..Element::new(Role::Option, commit)
                 }
             })
             .collect();
         let listbox = Element {
-            role: Role::Listbox,
             label: Some("Commits".into()),
             children: options,
-            ..Element::new("commits")
+            ..Element::new(Role::Listbox, "commits")
         };
         let status = Element {
-            role: Role::Status,
             value: Some(self.status.clone()),
-            ..Element::new("status")
+            ..Element::new(Role::Status, "status")
         };
         Tree {
             root: Element {
-                role: Role::Group,
                 label: Some("Commit picker".into()),
                 children: vec![listbox, status],
-                ..Element::new("root")
+                ..Element::new(Role::Group, "root")
             },
             focus: COMMITS[self.current].0.into(),
             ..Tree::default()

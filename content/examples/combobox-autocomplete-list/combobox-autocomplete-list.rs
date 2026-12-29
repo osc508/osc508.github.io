@@ -25,7 +25,6 @@ impl Picker {
         let active = shown.get(self.current).copied();
 
         let combobox = Element {
-            role: Role::Combobox,
             label: Some("File".into()),
             value: Some(self.text.clone()),
             selection: Some(Selection { anchor: self.caret, focus: self.caret }),
@@ -33,39 +32,35 @@ impl Picker {
             controls: active.map(|_| "options".into()).into_iter().collect(),
             active_descendant: active.map(Into::into),
             bounds: Some(Bounds { col: 6, row: 0, cols: 20, rows: 1 }),
-            ..Element::new("file")
+            ..Element::new(Role::Combobox, "file")
         };
         let status = Element {
-            role: Role::Status,
             value: Some(self.status()),
-            ..Element::new("status")
+            ..Element::new(Role::Status, "status")
         };
         let mut children = vec![combobox, status];
         if !shown.is_empty() {
             let option = |(i, file): (usize, &&str)| Element {
-                role: Role::Option,
                 label: Some(file.to_string()),
                 selected: Some(i == self.current),
                 pos: Some(i + 1),
                 size: Some(shown.len()),
                 actions: vec![ActionName::Click],
                 bounds: Some(Bounds { col: 0, row: i as u16 + 2, cols: 27, rows: 1 }),
-                ..Element::new(*file)
+                ..Element::new(Role::Option, *file)
             };
             children.push(Element {
-                role: Role::Listbox,
                 label: Some("File".into()),
                 children: shown.iter().enumerate().map(option).collect(),
-                ..Element::new("options")
+                ..Element::new(Role::Listbox, "options")
             });
         }
 
         Tree {
             root: Element {
-                role: Role::Group,
                 label: Some("File finder".into()),
                 children,
-                ..Element::new("root")
+                ..Element::new(Role::Group, "root")
             },
             focus: active.filter(|_| self.in_list).unwrap_or("file").into(),
             ..Tree::default()

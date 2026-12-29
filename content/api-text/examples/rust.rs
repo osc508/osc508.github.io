@@ -1,4 +1,4 @@
-use osc508::{Action, ActionName, Bounds, Client, Element, Priority, Role, Tree};
+use osc508::{Action, ActionKind, ActionName, Bounds, Client, Element, Priority, Role, Tree};
 use std::sync::mpsc::Sender;
 
 pub fn whole(
@@ -95,9 +95,9 @@ pub fn announce(client: &Client, copy: impl Fn()) -> Result<(), osc508::Error> {
 pub fn drain_actions(client: &Client, open: impl Fn(&str), select: impl Fn(&str)) {
     // #drain-actions
     for action in client.drain_actions() {
-        match action.name {
-            ActionName::Click => open(&action.key),
-            ActionName::Focus => select(&action.key),
+        match action.kind {
+            ActionKind::Click => open(&action.key),
+            ActionKind::Focus => select(&action.key),
             _ => {}
         }
     }
@@ -110,15 +110,13 @@ pub fn publish(client: &Client, draw: impl Fn(), log: impl Fn(osc508::Error)) {
 
     if client.wanted() {
         let list = Element {
-            role: Role::Listbox,
             label: Some("Files".into()),
             children: vec![Element {
-                role: Role::Option,
                 label: Some("main.rs, modified".into()),
                 selected: Some(true),
-                ..Element::new("file:main.rs")
+                ..Element::new(Role::Option, "file:main.rs")
             }],
-            ..Element::new("files")
+            ..Element::new(Role::Listbox, "files")
         };
         let tree = Tree {
             root: list,
@@ -154,14 +152,13 @@ pub fn resume(client: &Client, open_editor: impl Fn(), enable_raw_mode: impl Fn(
 pub fn element() -> Element {
     // #type.element
     let file = Element {
-        role: Role::Option,
         label: Some("main.rs, modified".into()),
         selected: Some(true),
         pos: Some(212),
         size: Some(5000),
         actions: vec![ActionName::Focus, ActionName::Click],
         bounds: Some(Bounds { col: 0, row: 4, cols: 80, rows: 1 }),
-        ..Element::new("file:main.rs")
+        ..Element::new(Role::Option, "file:main.rs")
     };
     // #end
     file

@@ -1,5 +1,5 @@
 use crossterm::terminal::{disable_raw_mode, enable_raw_mode};
-use osc508::{ActionName, Bounds, Client, Element, Role, Selection, Tree};
+use osc508::{ActionKind, ActionName, Bounds, Client, Element, Role, Selection, Tree};
 use std::io::{self, Read, Write};
 
 const FIELDS: [(&str, &str); 5] = [
@@ -36,44 +36,39 @@ impl App {
         let children = if self.opened {
             let mut children: Vec<Element> = (0..FIELDS.len()).map(|i| self.field(i)).collect();
             children.push(Element {
-                role: Role::Text,
                 label: Some(HINT.join(" ")),
                 bounds: Some(Bounds { col: 13, row: 10, cols: 43, rows: 2 }),
-                ..Element::new("hint")
+                ..Element::new(Role::Text, "hint")
             });
             children.push(Element {
-                role: Role::Status,
                 value: Some(self.status.into()),
-                ..Element::new("status")
+                ..Element::new(Role::Status, "status")
             });
             children.extend(BUTTONS.map(|(key, label, col)| button(key, label, col, 13)));
             // Only the dialog, and not what's behind it.
             vec![Element {
-                role: Role::Dialog,
                 label: Some("Add Connection".into()),
                 actions: vec![ActionName::Dismiss],
                 bounds: Some(Bounds { col: 2, row: 4, cols: 56, rows: 11 }),
                 children,
-                ..Element::new("dialog")
+                ..Element::new(Role::Dialog, "dialog")
             }]
         } else {
             let cols = self.connection.len() as u16;
             vec![
                 Element {
-                    role: Role::Text,
                     label: Some(self.connection.clone()),
                     bounds: Some(Bounds { col: 0, row: 0, cols, rows: 1 }),
-                    ..Element::new("connection")
+                    ..Element::new(Role::Text, "connection")
                 },
                 button("open", "Add Connection", 0, 2),
             ]
         };
         Tree {
             root: Element {
-                role: Role::Group,
                 label: Some("Database client".into()),
                 children,
-                ..Element::new("root")
+                ..Element::new(Role::Group, "root")
             },
             focus: self.focus.into(),
             ..Tree::default()
@@ -84,14 +79,13 @@ impl App {
         let (key, label) = FIELDS[i];
         let caret = Selection { anchor: self.caret, focus: self.caret };
         Element {
-            role: Role::Textbox,
             label: Some(label.into()),
             described_by: (key == "certificate").then(|| "hint".into()).into_iter().collect(),
             value: Some(self.values[i].clone()),
             selection: (key == self.focus).then_some(caret),
             actions: vec![ActionName::Focus],
             bounds: Some(Bounds { col: 26, row: 5 + i as u16, cols: WIDTH as u16, rows: 1 }),
-            ..Element::new(key)
+            ..Element::new(Role::Textbox, key)
         }
     }
 
@@ -209,11 +203,10 @@ fn tab_order() -> Vec<&'static str> {
 
 fn button(key: &str, label: &str, col: u16, row: u16) -> Element {
     Element {
-        role: Role::Button,
         label: Some(label.into()),
         actions: vec![ActionName::Click],
         bounds: Some(Bounds { col, row, cols: label.len() as u16 + 4, rows: 1 }),
-        ..Element::new(key)
+        ..Element::new(Role::Button, key)
     }
 }
 
@@ -240,9 +233,9 @@ fn main() -> io::Result<()> {
         let length = io::stdin().read(&mut buffer)?;
         let is_message = client.feed(&buffer[..length]);
         for action in client.drain_actions() {
-            match action.name {
-                ActionName::Dismiss => app.click("cancel"),
-                ActionName::Focus => app.move_to(&action.key),
+            match action.kind {
+                ActionKind::Dismiss => app.click("cancel"),
+                ActionKind::Focus => app.move_to(&action.key),
                 _ => app.click(&action.key),
             }
         }

@@ -1,5 +1,5 @@
 use crossterm::terminal::{disable_raw_mode, enable_raw_mode};
-use osc508::{ActionName, Bounds, Client, Element, Role, Selection, Tree};
+use osc508::{ActionKind, ActionName, Bounds, Client, Element, Role, Selection, Tree};
 use std::io::{self, Read, Write};
 
 const FILE: &str = "theme = dark
@@ -110,11 +110,10 @@ impl App {
         }];
         if self.opened {
             let mut dialog = Element {
-                role: Role::Dialog,
                 label: Some("Find and Replace".into()),
                 actions: vec![ActionName::Dismiss],
                 bounds: Some(Bounds { col: 0, row: 6, cols: 56, rows: 6 }),
-                ..Element::new("dialog")
+                ..Element::new(Role::Dialog, "dialog")
             };
             for (field, row) in self.fields.iter().zip(7..) {
                 let bounds = Bounds { col: 16, row, cols: FIELD_WIDTH as u16, rows: 1 };
@@ -125,27 +124,24 @@ impl App {
                 });
             }
             dialog.children.push(Element {
-                role: Role::Status,
                 value: Some(self.status.clone()),
-                ..Element::new("status")
+                ..Element::new(Role::Status, "status")
             });
             for (key, label, col) in BUTTONS {
                 dialog.children.push(Element {
-                    role: Role::Button,
                     label: Some(label.into()),
                     actions: vec![ActionName::Click],
                     bounds: Some(Bounds { col, row: 10, cols: label.len() as u16 + 4, rows: 1 }),
-                    ..Element::new(key)
+                    ..Element::new(Role::Button, key)
                 });
             }
             children.push(dialog);
         }
         Tree {
             root: Element {
-                role: Role::Group,
                 label: Some("Editor".into()),
                 children,
-                ..Element::new("root")
+                ..Element::new(Role::Group, "root")
             },
             focus: self.focus.into(),
             ..Tree::default()
@@ -269,12 +265,11 @@ impl App {
 
 fn textbox(field: &Field, bounds: Bounds) -> Element {
     Element {
-        role: Role::Textbox,
         label: Some(field.label.into()),
         value: Some(field.value.clone()),
         actions: vec![ActionName::Focus],
         bounds: Some(bounds),
-        ..Element::new(field.key)
+        ..Element::new(Role::Textbox, field.key)
     }
 }
 
@@ -300,9 +295,9 @@ fn main() -> io::Result<()> {
         let length = io::stdin().read(&mut buffer)?;
         let is_message = client.feed(&buffer[..length]);
         for action in client.drain_actions() {
-            match action.name {
-                ActionName::Dismiss => app.click("close"),
-                ActionName::Focus => app.move_to(&action.key),
+            match action.kind {
+                ActionKind::Dismiss => app.click("close"),
+                ActionKind::Focus => app.move_to(&action.key),
                 _ => app.click(&action.key),
             }
         }

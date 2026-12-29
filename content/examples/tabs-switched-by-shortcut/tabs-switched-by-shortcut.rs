@@ -22,17 +22,15 @@ impl App {
         let items = ITEMS[self.tab];
         let current = self.current[self.tab];
         let tabs = TABS.iter().enumerate().map(|(i, name)| Element {
-            role: Role::Tab,
             label: Some((*name).into()),
             selected: Some(i == self.tab),
             pos: Some(i + 1),
             size: Some(TABS.len()),
             actions: vec![ActionName::Click],
             bounds: Some(Bounds { col: COLS[i], row: 0, cols: name.len() as u16 + 2, rows: 1 }),
-            ..Element::new(format!("tab {i}"))
+            ..Element::new(Role::Tab, format!("tab {i}"))
         });
         let options = items.iter().enumerate().map(|(i, item)| Element {
-            role: Role::Option,
             label: Some((*item).into()),
             selected: Some(i == current),
             pos: Some(i + 1),
@@ -44,27 +42,24 @@ impl App {
                 cols: item.len() as u16 + 2,
                 rows: 1,
             }),
-            ..Element::new(*item)
+            ..Element::new(Role::Option, *item)
         });
         let tablist = Element {
-            role: Role::TabList,
             label: Some("Branches".into()),
             children: tabs.collect(),
-            ..Element::new("tabs")
+            ..Element::new(Role::TabList, "tabs")
         };
         // The list has the tab's name, because the focus never goes to the tab.
         let listbox = Element {
-            role: Role::Listbox,
             label: Some(TABS[self.tab].into()),
             children: options.collect(),
-            ..Element::new(TABS[self.tab])
+            ..Element::new(Role::Listbox, TABS[self.tab])
         };
         Tree {
             root: Element {
-                role: Role::Group,
                 label: Some("Repository".into()),
                 children: vec![tablist, listbox],
-                ..Element::new("root")
+                ..Element::new(Role::Group, "root")
             },
             focus: items[current].into(),
             ..Tree::default()

@@ -25,47 +25,41 @@ impl App {
         let mut conversation = Vec::new();
         if !self.question.is_empty() {
             conversation.push(Element {
-                role: Role::Text,
                 label: Some(self.question.clone()),
                 bounds: Some(Bounds { col: 2, row: 0, cols: self.question.len() as u16, rows: 1 }),
-                ..Element::new("question")
+                ..Element::new(Role::Text, "question")
             });
         }
         if self.length > 0 {
             conversation.push(Element {
-                role: Role::Text,
                 label: Some(REPLY[..self.length].replace('\n', " ")),
                 bounds: Some(Bounds { col: 0, row: 2, cols: 56, rows: 3 }),
-                ..Element::new("reply")
+                ..Element::new(Role::Text, "reply")
             });
         }
         // It isn't live, because the reply changes all the time.
         let log = Element {
-            role: Role::Log,
             label: Some("Conversation".into()),
             children: conversation,
-            ..Element::new("log")
+            ..Element::new(Role::Log, "log")
         };
         let status = Element {
-            role: Role::Status,
             value: Some(self.status.into()),
-            ..Element::new("status")
+            ..Element::new(Role::Status, "status")
         };
         let caret = self.text.len();
         let message = Element {
-            role: Role::Textbox,
             label: Some("Message".into()),
             value: Some(self.text.clone()),
             selection: Some(Selection { anchor: caret, focus: caret }),
             bounds: Some(Bounds { col: 2, row: 8, cols: 54, rows: 1 }),
-            ..Element::new("message")
+            ..Element::new(Role::Textbox, "message")
         };
         Tree {
             root: Element {
-                role: Role::Group,
                 label: Some("Assistant".into()),
                 children: vec![log, status, message],
-                ..Element::new("root")
+                ..Element::new(Role::Group, "root")
             },
             focus: "message".into(),
             ..Tree::default()

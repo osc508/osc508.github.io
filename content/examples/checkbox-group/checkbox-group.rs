@@ -17,7 +17,6 @@ impl App {
             .iter()
             .enumerate()
             .map(|(i, option)| Element {
-                role: Role::Checkbox,
                 label: Some((*option).into()), // without the brackets around the x
                 checked: Some(if self.checked[i] { Checked::True } else { Checked::False }),
                 actions: vec![ActionName::Click],
@@ -27,15 +26,14 @@ impl App {
                     cols: option.len() as u16 + 4,
                     rows: 1,
                 }),
-                ..Element::new(*option)
+                ..Element::new(Role::Checkbox, *option)
             })
             .collect();
         Tree {
             root: Element {
-                role: Role::Group,
                 label: Some("Request options".into()),
                 children: checkboxes,
-                ..Element::new("request")
+                ..Element::new(Role::Group, "request")
             },
             focus: OPTIONS[self.focus].into(),
             ..Tree::default()

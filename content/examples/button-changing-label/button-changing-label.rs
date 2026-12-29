@@ -5,18 +5,16 @@ use std::io::{self, Read, Write};
 /// Describes the screen to screen readers. Runs after every frame.
 fn describe(running: bool) -> Tree {
     let button = Element {
-        role: Role::Button,
         label: Some(label(running).into()),
         actions: vec![ActionName::Click],
         bounds: Some(Bounds { col: 0, row: 0, cols: label(running).len() as u16 + 4, rows: 1 }),
-        ..Element::new("server") // stays the same when the label changes
+        ..Element::new(Role::Button, "server") // stays the same when the label changes
     };
     Tree {
         root: Element {
-            role: Role::Group,
             label: Some("Dev server".into()),
             children: vec![button],
-            ..Element::new("root")
+            ..Element::new(Role::Group, "root")
         },
         focus: "server".into(),
         ..Tree::default()
