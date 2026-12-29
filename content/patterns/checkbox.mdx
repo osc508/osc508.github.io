@@ -50,4 +50,9 @@ listbox "Files to commit"
 
 In a listbox, `selected` and `checked` are separate. `selected` is the option that the user is on, and `checked` is whether its box is ticked.
 
-The second way tested well with all four screen readers. After the label, NVDA and JAWS read "not checked, 2 of 9", and VoiceOver read "unchecked, checkbox, 2 of 9".
+Both ways tested well with all five screen readers. Each one read the label and whether the box was checked, and then the new state when Space was pressed. In the [listbox example](/examples/listbox-checkable-options/), this is what they read after "README.md":
+
+- NVDA and JAWS read "not checked, 1 of 5".
+- VoiceOver read "unchecked checkbox, 1 of 5".
+- Orca read "not checked", without the position.
+- Narrator read "1 of 5, selected, off". It said "on" and "off" in the list, and "checked" and "unchecked" for separate checkboxes.

@@ -39,8 +39,9 @@ group "Response"
 A group's name is meant to be read when the focus moves into the group, so that the user knows which part of the screen they've come to. How dependable that is varies between screen readers. In tests:
 
 - NVDA and Orca read the name.
+- Narrator read it too. When a group or a list was inside another group, it only read the name of the inner one.
 - JAWS read it in some programs, but not when the focus landed on an option in a list.
-- VoiceOver mostly left it out.
+- VoiceOver mostly left it out. It read the names in the [named groups example](/examples/named-groups/), but not in most of the others.
 
 So a group's name helps, but nothing should depend on it. A field called "Host" in a group called "Proxy" is only "Host" to some users. "Proxy host" works for everyone.
 

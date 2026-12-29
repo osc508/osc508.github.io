@@ -40,13 +40,13 @@ textbox "Message", focused
 
 On the web, a `log` is polite unless it says otherwise. In OSC 508 it isn't live at all until the program sets its `live` property. In tests, NVDA, VoiceOver and Orca said nothing when a message was added to a plain `log`, and read it out once the log was set to `polite`.
 
-They read the whole log again from its first line, though, every time something was added. To avoid that, leave `live` out and send each new line as an <Spec id="4-messages-from-the-program">announcement</Spec>.
+They read the whole log again from its first line, though, every time something was added. To avoid that, leave `live` out and send each new line as an <Spec id="4-messages-from-the-program">announcement</Spec>. In the [live log example](/examples/live-log/), which does that, all five screen readers read every line once.
 
 ## Streaming Text
 
 Text that arrives a few words at a time, such as a coding agent's reply, shouldn't be in a live region. In tests, NVDA, VoiceOver and Orca went back to the start of the region each time a few more words arrived. NVDA and Orca read all of it again every time, and VoiceOver only ever got through the beginning.
 
-The approach that delivered the best results was to leave the text out of live regions while it streams in, and to change a `status` once at the end, to something short like "Reply finished". The user can then go and read the reply in their own time. Setting `busy` while the text arrives and clearing it afterwards isn't enough, because none of the three said anything when it was cleared.
+The approach that delivered the best results was to leave the text out of live regions while it streams in, and to change a `status` once at the end, to something short like "Reply finished". The user can then go and read the reply in their own time. In the [streaming text example](/examples/streaming-text/), all five screen readers read "Working" at the start and "Reply finished" at the end. Setting `busy` while the text arrives and clearing it afterwards isn't enough, because NVDA, VoiceOver and Orca all said nothing when it was cleared.
 
 A short reply can be read out in full instead, by sending it as an <Spec id="4-messages-from-the-program">announcement</Spec> when it's finished. An announcement holds 1,024 bytes, and in tests the rest of a longer reply was cut off.
 
@@ -55,3 +55,7 @@ A short reply can be read out in full instead, by sending it as an <Spec id="4-m
 NVDA and Orca queue polite messages and read them in order. VoiceOver doesn't. When four messages were sent within a few seconds, the last was the only one it read in full. Pressing a key also cut off whatever was being read, in all three. So it's better to send one message that says everything than several in a row, and anything important should be in the tree as well, where it can still be found.
 
 An `alert` doesn't get around this. In tests, VoiceOver lost assertive messages in the same way, and they talked over the letters that the user was typing. Polite ones waited for the letter to be read.
+
+## What Hasn't Been Tested
+
+The tests with a `polite` log, text streaming into a live region, `busy` and several messages at once didn't include JAWS or Narrator, so how those two handle them isn't known yet.

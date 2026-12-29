@@ -40,7 +40,13 @@ listbox "Local branches"
   option "feature", 2 of 2
 ```
 
-In that case the user never hears the tab itself. What tells them where they are is the name of whatever the focus lands in, so the list needs a name of its own that matches the tab.
+In that case the focus never lands on the tab itself, and most screen readers don't read it. What tells the user where they are is the name of whatever the focus lands in, so the list needs a name of its own that matches the tab.
+
+In tests with the [tabs example](/examples/tabs-switched-by-shortcut/), switching to the "Remotes" tab gave these results:
+
+- NVDA, VoiceOver and Orca read the list's name, "Remotes", and the current item, "origin".
+- Narrator read the tab as well: "Remotes tab item, Remotes list, origin".
+- JAWS only read the item, "origin, 1 of 2", so it didn't tell the user which tab they'd come to.
 
 ## Labels
 
