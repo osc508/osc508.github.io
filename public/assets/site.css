@@ -239,7 +239,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .frame > .wide { grid-column: 2 / 4; container-type: inline-size; }
 @media (max-width: 75rem) { .frame > .wide { grid-column: 1 / 3; } }
 @media (max-width: 56rem) { .frame > .wide { grid-column: auto; } }
-.wide > :not(.demo) { max-width: 46rem; }
+.wide > :not(.demo, .stage) { max-width: 46rem; }
 .wide li + li { margin-top: .4rem; }
 .wide kbd { font: .9em var(--mono); background: var(--panel); padding: .08em .4em; border-radius: 4px; }
 .demo { display: grid; gap: 1rem; margin-block: 2rem; }
@@ -278,3 +278,46 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
   .demo .decoded { grid-area: 1 / 2 / 3 / 3; height: 38rem; }
   .demo .raw { flex: 1 1 0; height: 0; }
 }
+
+/* The messages in a session. The program, the terminal and the user each have a line, and messages are arrows between them. */
+.stage h2 { margin-top: 3rem; }
+.stage > * + * { margin-top: .8rem; }
+.stage > p, .key { max-width: 46rem; }
+.scene { display: grid; gap: 1.5rem; }
+.lanes ol { list-style: none; margin: 0; padding: 0; }
+.home .lanes li { margin: 0; padding: .6rem 0; }
+.lanes .way { font-weight: 600; }
+.lanes li > code { display: block; font-size: .85rem; color: var(--link); overflow-wrap: anywhere; }
+.lanes .ordinary > code { color: var(--dim); }
+.lanes details { font-size: .9rem; }
+.lanes summary { width: fit-content; padding-block: .2rem; color: var(--dim); cursor: pointer; }
+.lanes details pre { max-height: 20rem; overflow-y: auto; font-size: .8rem; }
+.lanes .heads, .lanes .arrow { display: none; }
+.lanes li { border-top: 1px solid var(--line); }
+.demo-screen { container-type: inline-size; align-self: start; width: 100%; max-width: 26rem; border: 1px solid var(--line); border-radius: 8px; padding: .8rem; }
+.demo-screen pre { width: calc(var(--cols) * 1ch); margin-inline: auto; padding: 0; background: none; border-radius: 0; white-space: pre; font: min(.9rem, 100cqw / var(--cols) / .61)/1.2 var(--cells); }
+.demo-screen .current { background: var(--link); color: var(--ground); }
+.demo-screen .dim { color: var(--dim); }
+.key span { display: inline-block; width: 2.2rem; border-top: 2px solid var(--link); vertical-align: .3em; }
+.key .dashed { border-top: 2px dashed var(--dim); }
+@media (forced-colors: active) { .demo-screen .current { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+@container (max-width: 36rem) { .key { display: none; } }
+@container (min-width: 36rem) {
+  /* The terminal's line is at --mid of the width. Every line is in the middle of its name. */
+  .lanes { --mid: 60%; position: relative; max-width: 43rem; }
+  .lanes .heads { display: block; position: relative; height: 2rem; }
+  .lanes .heads b { position: absolute; width: 6rem; text-align: center; background: var(--panel); border-radius: 6px; font-size: .9rem; line-height: 1.8rem; }
+  .lanes .heads b:nth-child(2) { left: calc((100% - 6rem) * .6); }
+  .lanes .heads b:nth-child(3) { right: 0; }
+  .lanes ol { position: relative; margin-inline: 3rem; padding-block: .3rem .6rem; border-inline: 2px solid var(--line); }
+  .lanes ol::before { content: ""; position: absolute; inset-block: 0; left: var(--mid); border-left: 2px solid var(--line); margin-left: -1px; }
+  .home .lanes ol li { position: relative; width: var(--mid); padding: .45rem 1rem; border: 0; line-height: 1.4; font-size: .95rem; }
+  .home .lanes ol :is(.terminal-user, .user-terminal) { width: auto; margin-left: var(--mid); }
+  .lanes .way { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lanes .arrow { display: block; position: relative; margin: .4rem -1rem 0; border-top: 2px solid var(--link); height: 6px; }
+  .lanes .ordinary .arrow { border-top: 2px dashed var(--dim); }
+  .lanes .arrow::after { content: ""; position: absolute; top: -7px; right: 1px; border: 6px solid transparent; border-right-width: 0; border-left: 10px solid var(--link); }
+  .lanes .ordinary .arrow::after { border-left-color: var(--dim); }
+  .lanes :is(.terminal-program, .user-terminal) .arrow { transform: scaleX(-1); }
+}
+@container (min-width: 60rem) { .pictured .scene { grid-template-columns: minmax(0, 43rem) minmax(0, 1fr); } .pictured .demo-screen { margin-top: 2.6rem; } }
