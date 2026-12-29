@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00.000 --> 00:02.000
+File finder group, File, edit
+
+00:02.000 --> 00:04.550
+[l] l. new line. login.css, 3 matches
+
+00:04.550 --> 00:07.580
+[Down] File list, login.test.ts, 2 of 3, selected
+
+00:07.580 --> 00:09.940
+[Down] login.ts, 3 of 3, selected
+
+00:09.940 --> 00:12.170
+[Enter] File, edit, login.ts
+
+00:12.170 --> 00:13.350
+[Escape] new line
+
+00:13.350 --> 00:14.480
+[x] x. No matches
+
+00:14.480 --> 00:14.890
+[Backspace]
+
+00:14.890 --> 00:16.890
+[r] r. README.md, 1 match
+
+00:16.890 --> 00:18.200
+[Enter] README.md
