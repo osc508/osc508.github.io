@@ -1,0 +1,48 @@
+export const title = "Agent skill";
+export const description = "A skill that lets AI agents use terminal programs through their accessibility tree instead of a picture of the screen.";
+
+# OSC 508 agent skill
+
+Agents use terminal programs by reading the screen and working out what's on it. With OSC 508, they get the program's actual fields, lists and buttons. This skill teaches an agent to use them.
+
+In the [benchmark](#benchmark), agents with the skill read about two thirds fewer tokens on a typical task, and cost about 60% less.
+
+## Install
+
+```sh
+npx skills add osc508/skills
+```
+
+This works with Claude Code, OpenCode, Codex, Cursor and [many other agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). The skill needs Python 3, and macOS or Linux.
+
+It only helps with programs that support OSC 508, so one of those has to be installed too:
+
+- [fzf](/downloads/fzf/)
+- [lazygit](/downloads/lazygit/)
+- [Posting](/downloads/posting/)
+
+You don't need a terminal that supports OSC 508. The skill comes with a small tool that takes the terminal's place.
+
+## Benchmark
+
+Agents were given 12 tasks in fzf, lazygit and Posting, such as dropping one of three stashes or adding a header to a saved request. Half of the agents had the skill installed. The other half got the task and nothing else, and nothing told them about OSC 508.
+
+<div className="scroll" role="region" aria-label="Benchmark results" tabIndex={0}>
+  <table>
+    <thead>
+      <tr><th scope="col">Model</th><th scope="col">Skill</th><th scope="col">Tasks passed</th><th scope="col">Input tokens</th><th scope="col">Output tokens</th><th scope="col">Cost</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Haiku</th><td>No</td><td>12 of 12</td><td>153,000</td><td>4,200</td><td>$0.0067</td></tr>
+      <tr><th scope="row">Haiku</th><td>Yes</td><td>11 of 12</td><td>57,000</td><td>1,300</td><td>$0.0026</td></tr>
+      <tr><th scope="row">Sonnet</th><td>No</td><td>12 of 12</td><td>125,000</td><td>2,700</td><td>$0.077</td></tr>
+      <tr><th scope="row">Sonnet</th><td>Yes</td><td>11 of 12</td><td>37,000</td><td>540</td><td>$0.033</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Tokens and cost are medians for one task. Input counts everything the model read on every turn, and most of it was cached. Each task was done once in each row, which makes 48 runs.
+
+- **It depends on the program.** The skill saved the most input in Posting, about 90% on a typical task. In fzf it was about 70%, and in lazygit about 33%.
+- **Short tasks gain little.** In two of the lazygit tasks, Sonnet used more input with the skill than without it.
+- **The skill didn't make agents succeed more often.** One task failed on each model, both times with the skill. That's too few to say that it makes them fail more often either.
