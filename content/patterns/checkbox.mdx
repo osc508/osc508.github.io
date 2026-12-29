@@ -1,0 +1,53 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Checkbox Pattern";
+export const description = "How to deliver an accessible checkbox in a terminal program using OSC 508";
+
+# Checkbox Pattern
+
+A checkbox is a widget that the user can turn on and off, such as a setting or a file to commit.
+
+<Art alt="A list titled Files to commit with three files: README.md, package.json and src/app.ts. Each has a pair of square brackets in front of it. There's an x between package.json's, and an arrow marks package.json.">
+
+```
+Files to commit
+    [ ] README.md
+  > [x] package.json
+    [ ] src/app.ts
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) for the web. The role is the same, and so is the key: Space checks and unchecks the box.
+
+## Examples
+
+- [Checkbox Group](/examples/checkbox-group/)
+- [Listbox With Checkable Options](/examples/listbox-checkable-options/)
+
+## Labels
+
+Use the `checked` property to denote the checked status of a checkbox. Leave the `[x]` out of the element's accessible name. 
+
+## Lists Of Checkboxes
+
+There are two ways to describe a list of things to check. If each checkbox is a control of its own, as in a form, use a `group` of `checkbox` elements.
+
+```tree
+group "Request options"
+  checkbox "Follow redirects", checked, focused
+  checkbox "Use a proxy", not checked
+```
+
+If it's one list that the user moves through with the arrow keys, use a [listbox](/patterns/listbox/) whose options have a `checked` property.
+
+```tree
+listbox "Files to commit"
+  option "README.md", 1 of 3, not checked
+  option "package.json", 2 of 3, checked, selected, focused
+  option "src/app.ts", 3 of 3, not checked
+```
+
+In a listbox, `selected` and `checked` are separate. `selected` is the option that the user is on, and `checked` is whether its box is ticked.
+
+The second way tested well with all four screen readers. After the label, NVDA and JAWS read "not checked, 2 of 9", and VoiceOver read "unchecked, checkbox, 2 of 9".

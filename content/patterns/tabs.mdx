@@ -1,0 +1,49 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Tabs Pattern";
+export const description = "How to deliver accessible tabs in a terminal program using OSC 508";
+
+# Tabs Pattern
+
+Tabs are a set of panels that share one place on the screen, with a row of labels for choosing which panel to show.
+
+<Art alt="A panel with three tabs in its top border, Local branches, Remotes and Tags. Local branches is selected, and the panel lists two branches, main and feature. An arrow marks main.">
+
+```
+┌[Local branches] Remotes  Tags ┐
+│ > main                        │
+│   feature                     │
+└───────────────────────────────┘
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) for the web. The roles are the same.
+
+## Examples
+
+- [Tabs Switched By Shortcut](/examples/tabs-switched-by-shortcut/)
+
+## Focus Management
+
+On the web, the row of tabs is a stop for the Tab key, and the arrow keys move between the tabs. Some terminal programs work that way too. When the user is on the row of tabs, the focus should be on the selected tab.
+
+Other terminal programs have a key that switches tabs from anywhere in the panel. In lazygit, for example, `[` and `]` change the tab while the user stays in the list below. The focus should then go straight to the current item in the new panel, without a stop on the tab.
+
+```tree
+tablist "Branches"
+  tab "Local branches", 1 of 3, selected
+  tab "Remotes", 2 of 3
+  tab "Tags", 3 of 3
+listbox "Local branches"
+  option "main", 1 of 2, selected, focused
+  option "feature", 2 of 2
+```
+
+In that case the user never hears the tab itself. What tells them where they are is the name of whatever the focus lands in, so the list needs a name of its own that matches the tab.
+
+## Labels
+
+A tab's label should make sense without the tabs around it. Posting, an HTTP client, has one set of tabs for the request and another for the response, and both have a tab called "Body". On the screen, their positions tell them apart. VoiceOver and Orca only said "Body", without the name of the group the tab was in.
+
+The approach that worked was to give the second tab a longer label in the tree than on the screen: "Response Body".

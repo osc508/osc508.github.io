@@ -11,8 +11,8 @@ import (
 )
 
 const (
-	noteWidth  = 56
-	noteRows   = 5
+	fileWidth  = 56
+	fileRows   = 5
 	fieldWidth = 30
 )
 
@@ -30,16 +30,16 @@ var (
 		{"close", "Close", 39},
 	}
 	// While the dialog is open.
-	tabOrder = []string{"find", "replacement", "next", "replace", "close", "note"}
+	tabOrder = []string{"find", "replacement", "next", "replace", "close", "file"}
 
 	client *osc508.Client
 	opened bool
-	focus  = "note"
+	focus  = "file"
 	values = map[string]string{
-		"note": `Boil the potatoes in the stock.
-Fry the leeks in butter.
-Add the leeks to the stock.
-Serve with bread.`,
+		"file": `theme = dark
+editor = vim
+diff = vim
+pager = less`,
 	}
 	selections = map[string]osc508.Selection{} // Focus is the caret
 	status     string
@@ -47,13 +47,13 @@ Serve with bread.`,
 
 // Describes the screen to screen readers. Runs after every frame.
 func describe() osc508.Tree {
-	selection := selections["note"]
-	// The note is always here, also while the dialog is open.
+	selection := selections["file"]
+	// The file is always here, also while the dialog is open.
 	children := []*osc508.Element{{
-		Key: "note", Role: osc508.RoleTextbox, Label: "Note",
-		Multiline: true, Value: values["note"], Selection: &selection,
+		Key: "file", Role: osc508.RoleTextbox, Label: "config.ini",
+		Multiline: true, Value: values["file"], Selection: &selection,
 		Actions: []osc508.ActionName{osc508.ActionFocus},
-		Bounds:  &osc508.Bounds{Cols: noteWidth, Rows: noteRows},
+		Bounds:  &osc508.Bounds{Cols: fileWidth, Rows: fileRows},
 	}}
 	if opened {
 		dialog := &osc508.Element{
@@ -74,7 +74,7 @@ func describe() osc508.Tree {
 	}
 	return osc508.Tree{
 		Root: &osc508.Element{
-			Key: "root", Role: osc508.RoleGroup, Label: "Notes", Children: children,
+			Key: "root", Role: osc508.RoleGroup, Label: "Editor", Children: children,
 		},
 		Focus: focus,
 	}
@@ -102,10 +102,10 @@ func button(key, label string, col int) *osc508.Element {
 }
 
 func draw() {
-	note := values["note"]
-	start, end := selected("note")
-	note = note[:start] + "\x1b[7m" + note[start:end] + "\x1b[0m" + note[end:]
-	fmt.Print("\x1b[?25l\x1b[H\x1b[J" + strings.ReplaceAll(note, "\n", "\r\n"))
+	file := values["file"]
+	start, end := selected("file")
+	file = file[:start] + "\x1b[7m" + file[start:end] + "\x1b[0m" + file[end:]
+	fmt.Print("\x1b[?25l\x1b[H\x1b[J" + strings.ReplaceAll(file, "\n", "\r\n"))
 	if opened {
 		drawAt(0, 6, "┌─ Find and Replace "+strings.Repeat("─", 35)+"┐")
 		for row := 7; row < 11; row++ {
@@ -128,7 +128,7 @@ func draw() {
 		drawAt(0, 6, "Ctrl+F: Find and Replace")
 	}
 	caret := selections[focus].Focus
-	if focus == "note" {
+	if focus == "file" {
 		row, col := position(caret)
 		drawAt(col, row, "\x1b[?25h") // shows the cursor
 	} else if inField() {
@@ -147,9 +147,9 @@ func inField() bool {
 	return focus == "find" || focus == "replacement"
 }
 
-// The row and column of a place in the note.
+// The row and column of a place in the file.
 func position(offset int) (row, col int) {
-	before := values["note"][:offset]
+	before := values["file"][:offset]
 	return strings.Count(before, "\n"), offset - strings.LastIndex(before, "\n") - 1
 }
 
@@ -168,35 +168,35 @@ func click(key string) {
 	case "next":
 		status = findNext()
 	case "replace":
-		start, end := selected("note")
-		if start < end && values["note"][start:end] == values["find"] {
-			replaceSelection("note", values["replacement"])
+		start, end := selected("file")
+		if start < end && values["file"][start:end] == values["find"] {
+			replaceSelection("file", values["replacement"])
 			status = "Replaced. " + findNext()
 		} else {
 			status = findNext()
 		}
 	case "close":
 		opened = false
-		moveTo("note")
+		moveTo("file")
 	}
 }
 
-// Selects the next match in the note, and returns what to say about it.
+// Selects the next match in the file, and returns what to say about it.
 func findNext() string {
-	note, text := values["note"], values["find"]
-	_, from := selected("note")
-	start := strings.Index(note[from:], text)
+	file, text := values["file"], values["find"]
+	_, from := selected("file")
+	start := strings.Index(file[from:], text)
 	if start >= 0 {
 		start += from
 	} else {
-		start = strings.Index(note, text) // from the top again
+		start = strings.Index(file, text) // from the top again
 	}
 	if text == "" || start < 0 {
 		return "No matches"
 	}
-	selections["note"] = osc508.Selection{Anchor: start, Focus: start + len(text)}
+	selections["file"] = osc508.Selection{Anchor: start, Focus: start + len(text)}
 	row, _ := position(start)
-	return fmt.Sprintf("Line %d: %s", row+1, strings.Split(note, "\n")[row])
+	return fmt.Sprintf("Line %d: %s", row+1, strings.Split(file, "\n")[row])
 }
 
 func replaceSelection(key, text string) {
@@ -221,7 +221,7 @@ func press(key string) {
 			step = len(tabOrder) - 1
 		}
 		moveTo(tabOrder[(slices.Index(tabOrder, focus)+step)%len(tabOrder)])
-	case focus == "note":
+	case focus == "file":
 		edit(key)
 	case key == "\x1b": // Escape
 		click("close")
@@ -236,7 +236,7 @@ func press(key string) {
 	}
 }
 
-// Handles a key in the note or in a field.
+// Handles a key in the file or in a field.
 func edit(key string) {
 	text := values[focus]
 	caret := selections[focus].Focus
@@ -246,7 +246,7 @@ func edit(key string) {
 		moveCaret(focus, max(caret-1, 0))
 	case key == "\x1b[C": // Right
 		moveCaret(focus, min(caret+1, len(text)))
-	case (key == "\x1b[A" || key == "\x1b[B") && focus == "note": // Up and Down
+	case (key == "\x1b[A" || key == "\x1b[B") && focus == "file": // Up and Down
 		row, col := position(caret)
 		if key == "\x1b[B" {
 			row++
@@ -266,13 +266,13 @@ func edit(key string) {
 		}
 		replaceSelection(focus, "")
 	case key == "\r": // Enter
-		if len(lines) < noteRows {
+		if len(lines) < fileRows {
 			replaceSelection(focus, "\n")
 		}
 	case len(key) == 1 && key >= " " && key <= "~":
 		width := fieldWidth
-		if focus == "note" {
-			width = noteWidth
+		if focus == "file" {
+			width = fileWidth
 		}
 		if len(lines[strings.Count(text[:caret], "\n")]) < width-1 {
 			replaceSelection(focus, key)
@@ -297,7 +297,7 @@ func main() {
 	running := true
 
 	client = osc508.New(os.Stdout, osc508.Options{
-		Name:     "notes",
+		Name:     "editor",
 		OnDemand: func() { events <- func() {} }, // draws again
 		OnAction: func(action osc508.Action) { events <- func() { onAction(action) } },
 	})

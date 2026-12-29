@@ -1,6 +1,6 @@
 import { Client, type Tree } from "osc508"
 
-let playing = false
+let running = false
 
 // Describes the screen to screen readers. Runs after every frame.
 function describe(): Tree {
@@ -8,10 +8,10 @@ function describe(): Tree {
     root: {
       key: "root",
       role: "group",
-      label: "Player",
+      label: "Dev server",
       children: [
         {
-          key: "play", // stays the same when the label changes
+          key: "server", // stays the same when the label changes
           role: "button",
           label: label(),
           actions: ["click"],
@@ -19,12 +19,12 @@ function describe(): Tree {
         },
       ],
     },
-    focus: "play",
+    focus: "server",
   }
 }
 
 function label(): string {
-  return playing ? "Pause" : "Play"
+  return running ? "Stop server" : "Start server"
 }
 
 function draw() {
@@ -33,11 +33,11 @@ function draw() {
 }
 
 function press() {
-  playing = !playing
+  running = !running
 }
 
 const client = new Client({
-  name: "player",
+  name: "server",
   write: (data) => process.stdout.write(data),
   onAction: () => press(),
 })

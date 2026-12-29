@@ -9,8 +9,9 @@ import (
 	"golang.org/x/term"
 )
 
-var fruits = []string{
-	"Apple", "Apricot", "Banana", "Blackberry", "Blueberry", "Cherry", "Peach", "Pear",
+var files = []string{
+	"app.ts", "config.ts", "login.css", "login.test.ts", "login.ts",
+	"package.json", "README.md", "tsconfig.json",
 }
 
 var (
@@ -26,20 +27,20 @@ var (
 func describe() osc508.Tree {
 	shown := options()
 	combobox := &osc508.Element{
-		Key:       "fruit",
+		Key:       "file",
 		Role:      osc508.RoleCombobox,
-		Label:     "Fruit",
+		Label:     "File",
 		Value:     text,
 		Selection: &osc508.Selection{Anchor: caret, Focus: caret},
 		Expanded:  osc508.StateOf(len(shown) > 0),
-		Bounds:    &osc508.Bounds{Col: 7, Row: 0, Cols: 20, Rows: 1},
+		Bounds:    &osc508.Bounds{Col: 6, Row: 0, Cols: 20, Rows: 1},
 	}
 	count := &osc508.Element{Key: "status", Role: osc508.RoleStatus, Value: status()}
 	root := &osc508.Element{
-		Key: "root", Role: osc508.RoleGroup, Label: "Fruit picker",
+		Key: "root", Role: osc508.RoleGroup, Label: "File finder",
 		Children: []*osc508.Element{combobox, count},
 	}
-	focus := "fruit"
+	focus := "file"
 
 	if len(shown) > 0 {
 		active := shown[current]
@@ -49,13 +50,13 @@ func describe() osc508.Tree {
 			focus = active
 		}
 
-		listbox := &osc508.Element{Key: "options", Role: osc508.RoleListbox, Label: "Fruit"}
-		for i, fruit := range shown {
+		listbox := &osc508.Element{Key: "options", Role: osc508.RoleListbox, Label: "File"}
+		for i, file := range shown {
 			listbox.Children = append(listbox.Children, &osc508.Element{
-				Key:      fruit,
+				Key:      file,
 				Role:     osc508.RoleOption,
-				Label:    fruit,
-				Selected: osc508.StateOf(fruit == active),
+				Label:    file,
+				Selected: osc508.StateOf(file == active),
 				Pos:      i + 1,
 				Size:     len(shown),
 				Actions:  []osc508.ActionName{osc508.ActionClick},
@@ -70,9 +71,9 @@ func describe() osc508.Tree {
 func options() []string {
 	var shown []string
 	typed := strings.ToLower(text)
-	for _, fruit := range fruits {
-		if isOpen && strings.HasPrefix(strings.ToLower(fruit), typed) {
-			shown = append(shown, fruit)
+	for _, file := range files {
+		if isOpen && strings.HasPrefix(strings.ToLower(file), typed) {
+			shown = append(shown, file)
 		}
 	}
 	return shown
@@ -93,22 +94,22 @@ func status() string {
 }
 
 func draw() {
-	lines := []string{"Fruit: " + text, status()}
-	for i, fruit := range options() {
+	lines := []string{"File: " + text, status()}
+	for i, file := range options() {
 		if i == current {
-			lines = append(lines, "\x1b[7m> "+fruit+"\x1b[0m")
+			lines = append(lines, "\x1b[7m> "+file+"\x1b[0m")
 		} else {
-			lines = append(lines, "  "+fruit)
+			lines = append(lines, "  "+file)
 		}
 	}
-	fmt.Printf("\x1b[H\x1b[J%s\x1b[1;%dH", strings.Join(lines, "\r\n"), 8+caret)
+	fmt.Printf("\x1b[H\x1b[J%s\x1b[1;%dH", strings.Join(lines, "\r\n"), 7+caret)
 	if client.Wanted() {
 		client.Publish(describe())
 	}
 }
 
-func choose(fruit string) {
-	text, caret, isOpen, inList = fruit, len(fruit), false, false
+func choose(file string) {
+	text, caret, isOpen, inList = file, len(file), false, false
 }
 
 func move(step int) {
@@ -171,7 +172,7 @@ func main() {
 	running := true
 
 	client = osc508.New(os.Stdout, osc508.Options{
-		Name:     "fruit",
+		Name:     "file",
 		OnDemand: func() { events <- func() {} }, // draws again
 		OnAction: func(a osc508.Action) { events <- func() { choose(a.Key) } },
 	})

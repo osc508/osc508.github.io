@@ -1,0 +1,50 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Listbox Pattern";
+export const description = "How to deliver an accessible listbox in a terminal program using OSC 508";
+
+# Listbox Pattern
+
+A listbox is a list of options that the user moves through to choose one or more of them.
+
+Lists like this are everywhere in terminal programs: branches, commits, containers, mailboxes. A list with a text field that filters it is a [combobox](/patterns/combobox/) instead.
+
+<Art alt="A panel titled Commits with two rows. Each row has a short hash, an author and a commit message. An arrow marks the first row, “Fix login redirect”.">
+
+```
+┌─ Commits ────────────────────────┐
+│ > 4e0e2c1 Ada Fix login redirect │
+│   c5ff174 Sam Add dark mode      │
+└──────────────────────────────────┘
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) for the web. The roles and the keys are the same.
+
+## Examples
+
+- [Commit Picker Listbox](/examples/commit-picker-listbox/)
+- [Listbox With Checkable Options](/examples/listbox-checkable-options/)
+
+## Focus Management
+
+A web-based listbox often keeps the focus on the list and points to the current option with `aria-activedescendant`. In the terminal, the focus should be on the current option itself, and move with it.
+
+```tree
+listbox "Commits"
+  option "Fix login redirect", 1 of 2, selected, focused
+    description "Ada, 4e0e2c1"
+  option "Add dark mode", 2 of 2
+    description "Sam, c5ff174"
+```
+
+## Rows With Columns
+
+A row often packs several columns together, and the first one is rarely what the user is looking for. In the drawing above, reading the row from left to right would start every option with a hash.
+
+The option's label should be the part that tells the rows apart, which here is the commit message. The rest can go in the description, which is read after it. Symbols and colours that carry a meaning need words, such as "unstaged" for a file name in red.
+
+## Long Lists
+
+A list of thousands of rows doesn't need thousands of options in the tree. Send the ones that are on the screen, and give each its position in the whole list. In lazygit's list of 79 keybindings, NVDA and JAWS say "1 of 79" however many rows fit in the window.

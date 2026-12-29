@@ -5,37 +5,37 @@ import tty
 
 from osc508 import Bounds, Client, Element, Selection, Tree
 
-NOTE = """Boil the potatoes in the stock.
-Fry the leeks in butter.
-Add the leeks to the stock.
-Serve with bread."""
-NOTE_WIDTH, NOTE_ROWS = 56, 5
+FILE = """theme = dark
+editor = vim
+diff = vim
+pager = less"""
+FILE_WIDTH, FILE_ROWS = 56, 5
 FIELDS = {"find": "Find", "replacement": "Replace with"}
 FIELD_WIDTH = 30
 BUTTONS = {"next": "Find Next", "replace": "Replace", "close": "Close"}
 BUTTON_COLS = {"next": 13, "replace": 27, "close": 39}
-TAB_ORDER = [*FIELDS, *BUTTONS, "note"]  # while the dialog is open
+TAB_ORDER = [*FIELDS, *BUTTONS, "file"]  # while the dialog is open
 
 opened = False
-focus = "note"
-values = {"note": NOTE, "find": "", "replacement": ""}
+focus = "file"
+values = {"file": FILE, "find": "", "replacement": ""}
 selections = dict.fromkeys(values, (0, 0))  # the caret is the second number
 status = ""
 
 
 # Describes the screen to screen readers. Runs after every frame.
 def describe():
-    # The note is always here, also while the dialog is open.
+    # The file is always here, also while the dialog is open.
     children = [
         Element(
             "textbox",
-            key="note",
-            label="Note",
+            key="file",
+            label="config.ini",
             multiline=True,
-            value=values["note"],
-            selection=Selection(*selections["note"]),
+            value=values["file"],
+            selection=Selection(*selections["file"]),
             actions=["focus"],
-            bounds=Bounds(0, 0, NOTE_WIDTH, NOTE_ROWS),
+            bounds=Bounds(0, 0, FILE_WIDTH, FILE_ROWS),
         )
     ]
     if opened:
@@ -54,7 +54,7 @@ def describe():
             )
         )
     return Tree(
-        Element("group", key="root", label="Notes", children=children),
+        Element("group", key="root", label="Editor", children=children),
         focus=focus,
     )
 
@@ -82,10 +82,10 @@ def button(key):
 
 
 def draw():
-    note = values["note"]
-    start, end = sorted(selections["note"])
-    note = f"{note[:start]}\x1b[7m{note[start:end]}\x1b[0m{note[end:]}"
-    write("\x1b[?25l\x1b[H\x1b[J" + note.replace("\n", "\r\n"))
+    file = values["file"]
+    start, end = sorted(selections["file"])
+    file = f"{file[:start]}\x1b[7m{file[start:end]}\x1b[0m{file[end:]}"
+    write("\x1b[?25l\x1b[H\x1b[J" + file.replace("\n", "\r\n"))
     if opened:
         draw_at(0, 6, "┌─ Find and Replace " + "─" * 35 + "┐")
         for row in range(7, 11):
@@ -102,7 +102,7 @@ def draw():
         draw_at(0, 6, "Ctrl+F: Find and Replace")
     if focus in values:
         caret = selections[focus][1]
-        if focus == "note":
+        if focus == "file":
             row, col = position(caret)
         else:
             row, col = 7 + TAB_ORDER.index(focus), 16 + caret
@@ -115,9 +115,9 @@ def draw_at(col, row, text):
     write(f"\x1b[{row + 1};{col + 1}H{text}")
 
 
-# The row and column of a place in the note.
+# The row and column of a place in the file.
 def position(offset):
-    before = values["note"][:offset].split("\n")
+    before = values["file"][:offset].split("\n")
     return len(before) - 1, len(before[-1])
 
 
@@ -131,29 +131,29 @@ def click(key):
     if key == "next":
         status = find_next()
     elif key == "replace":
-        start, end = sorted(selections["note"])
-        found = values["note"][start:end]
+        start, end = sorted(selections["file"])
+        found = values["file"][start:end]
         if found and found == values["find"]:
-            replace_selection("note", values["replacement"])
+            replace_selection("file", values["replacement"])
             status = "Replaced. " + find_next()
         else:
             status = find_next()
     elif key == "close":
         opened = False
-        move_to("note")
+        move_to("file")
 
 
-# Selects the next match in the note, and returns what to say about it.
+# Selects the next match in the file, and returns what to say about it.
 def find_next():
-    note, text = values["note"], values["find"]
-    start = note.find(text, max(selections["note"]))
+    file, text = values["file"], values["find"]
+    start = file.find(text, max(selections["file"]))
     if start < 0:
-        start = note.find(text)  # from the top again
+        start = file.find(text)  # from the top again
     if not text or start < 0:
         return "No matches"
-    selections["note"] = (start, start + len(text))
+    selections["file"] = (start, start + len(text))
     row, _ = position(start)
-    return f"Line {row + 1}: {note.splitlines()[row]}"
+    return f"Line {row + 1}: {file.splitlines()[row]}"
 
 
 def replace_selection(key, text):
@@ -172,7 +172,7 @@ def press(key):
         step = 1 if key == "\t" else -1
         i = TAB_ORDER.index(focus) + step
         move_to(TAB_ORDER[i % len(TAB_ORDER)])
-    elif focus == "note":
+    elif focus == "file":
         edit(key)
     elif key == "\x1b":  # Escape
         click("close")
@@ -185,7 +185,7 @@ def press(key):
         click(focus)
 
 
-# Handles a key in the note or in a field.
+# Handles a key in the file or in a field.
 def edit(key):
     text = values[focus]
     caret = selections[focus][1]
@@ -193,7 +193,7 @@ def edit(key):
         selections[focus] = (max(caret - 1, 0),) * 2
     elif key == "\x1b[C":  # Right
         selections[focus] = (min(caret + 1, len(text)),) * 2
-    elif key in ("\x1b[A", "\x1b[B") and focus == "note":  # Up and Down
+    elif key in ("\x1b[A", "\x1b[B") and focus == "file":  # Up and Down
         lines = text.split("\n")
         row, col = position(caret)
         row += 1 if key == "\x1b[B" else -1
@@ -206,10 +206,10 @@ def edit(key):
             selections[focus] = (max(start - 1, 0), end)
         replace_selection(focus, "")
     elif key == "\r":  # Enter
-        if text.count("\n") < NOTE_ROWS - 1:
+        if text.count("\n") < FILE_ROWS - 1:
             replace_selection(focus, "\n")
     elif len(key) == 1 and " " <= key <= "~":
-        width = NOTE_WIDTH if focus == "note" else FIELD_WIDTH
+        width = FILE_WIDTH if focus == "file" else FIELD_WIDTH
         line = text.split("\n")[text.count("\n", 0, caret)]
         if len(line) < width - 1:
             replace_selection(focus, key)
@@ -233,7 +233,7 @@ def read():
     return os.read(0, 4096).decode(errors="replace")
 
 
-client = Client("notes", write, on_action=on_action)
+client = Client("editor", write, on_action=on_action)
 
 terminal = termios.tcgetattr(0)
 tty.setraw(0)

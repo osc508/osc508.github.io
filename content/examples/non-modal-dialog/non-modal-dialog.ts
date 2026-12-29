@@ -1,7 +1,7 @@
 import { Client, type Action, type Element, type Tree } from "osc508"
 
-const noteWidth = 56
-const noteRows = 5
+const fileWidth = 56
+const fileRows = 5
 const fields: Record<string, string> = {
   find: "Find",
   replacement: "Replace with",
@@ -16,22 +16,22 @@ const buttons = [
 const tabOrder = [
   ...Object.keys(fields),
   ...buttons.map(({ key }) => key),
-  "note",
+  "file",
 ]
 
 let opened = false
-let focus = "note"
+let focus = "file"
 const values: Record<string, string> = {
-  note: `Boil the potatoes in the stock.
-Fry the leeks in butter.
-Add the leeks to the stock.
-Serve with bread.`,
+  file: `theme = dark
+editor = vim
+diff = vim
+pager = less`,
   find: "",
   replacement: "",
 }
 // The caret is the second number.
 const selections: Record<string, [number, number]> = {
-  note: [0, 0],
+  file: [0, 0],
   find: [0, 0],
   replacement: [0, 0],
 }
@@ -39,16 +39,16 @@ let status = ""
 
 // Describes the screen to screen readers. Runs after every frame.
 function describe(): Tree {
-  const [anchor, caret] = selections.note
-  const note: Element = {
-    key: "note",
+  const [anchor, caret] = selections.file
+  const file: Element = {
+    key: "file",
     role: "textbox",
-    label: "Note",
+    label: "config.ini",
     multiline: true,
-    value: values.note,
+    value: values.file,
     selection: { anchor, focus: caret },
     actions: ["focus"],
-    bounds: { col: 0, row: 0, cols: noteWidth, rows: noteRows },
+    bounds: { col: 0, row: 0, cols: fileWidth, rows: fileRows },
   }
   const dialog: Element = {
     key: "dialog",
@@ -66,9 +66,9 @@ function describe(): Tree {
     root: {
       key: "root",
       role: "group",
-      label: "Notes",
-      // The note is always here, also while the dialog is open.
-      children: opened ? [note, dialog] : [note],
+      label: "Editor",
+      // The file is always here, also while the dialog is open.
+      children: opened ? [file, dialog] : [file],
     },
     focus,
   }
@@ -98,11 +98,11 @@ function button(key: string, label: string, col: number): Element {
 }
 
 function draw() {
-  const { note } = values
-  const start = Math.min(...selections.note)
-  const end = Math.max(...selections.note)
-  const selected = `\x1b[7m${note.slice(start, end)}\x1b[0m`
-  const text = note.slice(0, start) + selected + note.slice(end)
+  const { file } = values
+  const start = Math.min(...selections.file)
+  const end = Math.max(...selections.file)
+  const selected = `\x1b[7m${file.slice(start, end)}\x1b[0m`
+  const text = file.slice(0, start) + selected + file.slice(end)
   write(`\x1b[?25l\x1b[H\x1b[J${text.replaceAll("\n", "\r\n")}`)
   if (opened) {
     drawAt(0, 6, `┌─ Find and Replace ${"─".repeat(35)}┐`)
@@ -125,7 +125,7 @@ function draw() {
   if (focus in values) {
     const caret = selections[focus][1]
     const [row, col] =
-      focus === "note"
+      focus === "file"
         ? position(caret)
         : [7 + tabOrder.indexOf(focus), 16 + caret]
     drawAt(col, row, "\x1b[?25h") // shows the cursor
@@ -137,9 +137,9 @@ function drawAt(col: number, row: number, text: string) {
   write(`\x1b[${row + 1};${col + 1}H${text}`)
 }
 
-// The row and column of a place in the note.
+// The row and column of a place in the file.
 function position(offset: number): [number, number] {
-  const before = values.note.slice(0, offset).split("\n")
+  const before = values.file.slice(0, offset).split("\n")
   return [before.length - 1, before[before.length - 1].length]
 }
 
@@ -151,30 +151,30 @@ function click(key: string) {
   if (key === "next") {
     status = findNext()
   } else if (key === "replace") {
-    const start = Math.min(...selections.note)
-    const end = Math.max(...selections.note)
-    const found = values.note.slice(start, end)
+    const start = Math.min(...selections.file)
+    const end = Math.max(...selections.file)
+    const found = values.file.slice(start, end)
     if (found && found === values.find) {
-      replaceSelection("note", values.replacement)
+      replaceSelection("file", values.replacement)
       status = `Replaced. ${findNext()}`
     } else {
       status = findNext()
     }
   } else if (key === "close") {
     opened = false
-    moveTo("note")
+    moveTo("file")
   }
 }
 
-// Selects the next match in the note, and returns what to say about it.
+// Selects the next match in the file, and returns what to say about it.
 function findNext(): string {
-  const { note, find } = values
-  let start = note.indexOf(find, Math.max(...selections.note))
-  if (start < 0) start = note.indexOf(find) // from the top again
+  const { file, find } = values
+  let start = file.indexOf(find, Math.max(...selections.file))
+  if (start < 0) start = file.indexOf(find) // from the top again
   if (!find || start < 0) return "No matches"
-  selections.note = [start, start + find.length]
+  selections.file = [start, start + find.length]
   const [row] = position(start)
-  return `Line ${row + 1}: ${note.split("\n")[row]}`
+  return `Line ${row + 1}: ${file.split("\n")[row]}`
 }
 
 function replaceSelection(key: string, text: string) {
@@ -196,7 +196,7 @@ function press(key: string) {
   } else if (opened && (key === "\t" || key === "\x1b[Z")) {
     const step = key === "\t" ? 1 : tabOrder.length - 1 // Tab and Shift+Tab
     moveTo(tabOrder[(tabOrder.indexOf(focus) + step) % tabOrder.length])
-  } else if (focus === "note") {
+  } else if (focus === "file") {
     edit(key)
   } else if (key === "\x1b") {
     click("close") // Escape
@@ -208,7 +208,7 @@ function press(key: string) {
   }
 }
 
-// Handles a key in the note or in a field.
+// Handles a key in the file or in a field.
 function edit(key: string) {
   const text = values[focus]
   const caret = selections[focus][1]
@@ -217,7 +217,7 @@ function edit(key: string) {
     moveCaret(focus, Math.max(caret - 1, 0)) // Left
   } else if (key === "\x1b[C") {
     moveCaret(focus, Math.min(caret + 1, text.length)) // Right
-  } else if ((key === "\x1b[A" || key === "\x1b[B") && focus === "note") {
+  } else if ((key === "\x1b[A" || key === "\x1b[B") && focus === "file") {
     let [row, col] = position(caret) // Up and Down
     row += key === "\x1b[B" ? 1 : -1
     if (row in lines) {
@@ -229,9 +229,9 @@ function edit(key: string) {
     if (start === end) selections[focus] = [Math.max(start - 1, 0), end]
     replaceSelection(focus, "")
   } else if (key === "\r") {
-    if (lines.length < noteRows) replaceSelection(focus, "\n") // Enter
+    if (lines.length < fileRows) replaceSelection(focus, "\n") // Enter
   } else if (/^[ -~]$/.test(key)) {
-    const width = focus === "note" ? noteWidth : fieldWidth
+    const width = focus === "file" ? fileWidth : fieldWidth
     const line = lines[text.slice(0, caret).split("\n").length - 1]
     if (line.length < width - 1) replaceSelection(focus, key)
   }
@@ -247,7 +247,7 @@ function write(data: string) {
   process.stdout.write(data)
 }
 
-const client = new Client({ name: "notes", write, onAction })
+const client = new Client({ name: "editor", write, onAction })
 
 process.stdin.setRawMode(true)
 process.stdin.setEncoding("utf8")

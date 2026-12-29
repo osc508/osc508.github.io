@@ -10,30 +10,30 @@ import (
 
 var (
 	client  *osc508.Client
-	playing bool
+	running bool
 )
 
 // Describes the screen to screen readers. Runs after every frame.
 func describe() osc508.Tree {
 	button := &osc508.Element{
-		Key:     "play", // stays the same when the label changes
+		Key:     "server", // stays the same when the label changes
 		Role:    osc508.RoleButton,
 		Label:   label(),
 		Actions: []osc508.ActionName{osc508.ActionClick},
 		Bounds:  &osc508.Bounds{Col: 0, Row: 0, Cols: len(label()) + 4, Rows: 1},
 	}
 	root := &osc508.Element{
-		Key: "root", Role: osc508.RoleGroup, Label: "Player",
+		Key: "root", Role: osc508.RoleGroup, Label: "Dev server",
 		Children: []*osc508.Element{button},
 	}
-	return osc508.Tree{Root: root, Focus: "play"}
+	return osc508.Tree{Root: root, Focus: "server"}
 }
 
 func label() string {
-	if playing {
-		return "Pause"
+	if running {
+		return "Stop server"
 	}
-	return "Play"
+	return "Start server"
 }
 
 func draw() {
@@ -44,7 +44,7 @@ func draw() {
 }
 
 func press() {
-	playing = !playing
+	running = !running
 }
 
 func main() {
@@ -53,7 +53,7 @@ func main() {
 	running := true
 
 	client = osc508.New(os.Stdout, osc508.Options{
-		Name:     "player",
+		Name:     "server",
 		OnDemand: func() { events <- func() {} }, // draws again
 		OnAction: func(osc508.Action) { events <- press },
 	})

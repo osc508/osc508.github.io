@@ -6,22 +6,22 @@ import tty
 from osc508 import Bounds, Client, Element, Selection, Tree
 
 FIELDS = {
-    "street": "Street",
-    "city": "City",
-    "state": "State",
-    "zip": "Zip",
-    "instructions": "Special instructions",
+    "host": "Host",
+    "port": "Port",
+    "user": "User",
+    "database": "Database",
+    "certificate": "Certificate",
 }
-BUTTONS = {"verify": "Verify Address", "add": "Add", "cancel": "Cancel"}
-BUTTON_COLS = {"verify": 19, "add": 38, "cancel": 46}
+BUTTONS = {"test": "Test Connection", "add": "Add", "cancel": "Cancel"}
+BUTTON_COLS = {"test": 18, "add": 38, "cancel": 46}
 TAB_ORDER = [*FIELDS, *BUTTONS]
 HINT = [
-    "For example, gate code or other information",
-    "to help the driver find you",
+    "For example, /etc/db.pem. Leave it empty",
+    "to connect without encryption",
 ]
 WIDTH = 30  # of a field
 
-address = "No delivery address"
+connection = "No connections"
 opened = False
 focus = "open"
 values = dict.fromkeys(FIELDS, "")
@@ -37,7 +37,7 @@ def describe():
             Element(
                 "dialog",
                 key="dialog",
-                label="Add Delivery Address",
+                label="Add Connection",
                 actions=["dismiss"],
                 bounds=Bounds(2, 4, 56, 11),
                 children=[
@@ -57,13 +57,13 @@ def describe():
             )
         ]
     else:
-        bounds = Bounds(0, 0, len(address), 1)
+        bounds = Bounds(0, 0, len(connection), 1)
         children = [
-            Element("text", key="address", label=address, bounds=bounds),
-            button("open", "Add Delivery Address", 0, 2),
+            Element("text", key="connection", label=connection, bounds=bounds),
+            button("open", "Add Connection", 0, 2),
         ]
     return Tree(
-        Element("group", key="root", label="Checkout", children=children),
+        Element("group", key="root", label="Database client", children=children),
         focus=focus,
     )
 
@@ -73,7 +73,7 @@ def field(key, row):
         "textbox",
         key=key,
         label=FIELDS[key],
-        described_by=["hint"] if key == "instructions" else [],
+        described_by=["hint"] if key == "certificate" else [],
         value=values[key],
         selection=Selection(caret, caret) if key == focus else None,
         actions=["focus"],
@@ -89,10 +89,10 @@ def button(key, label, col, row):
 
 
 def draw():
-    write(f"\x1b[?25l\x1b[H\x1b[J{address}")
-    draw_button("open", "Add Delivery Address", 0, 2)
+    write(f"\x1b[?25l\x1b[H\x1b[J{connection}")
+    draw_button("open", "Add Connection", 0, 2)
     if opened:
-        draw_at(2, 4, "┌─ Add Delivery Address " + "─" * 31 + "┐")
+        draw_at(2, 4, "┌─ Add Connection " + "─" * 37 + "┐")
         for row in range(5, 14):
             draw_at(2, row, "│" + " " * 54 + "│")
         draw_at(2, 14, "└" + "─" * 54 + "┘")
@@ -127,21 +127,21 @@ def move_to(key):
 
 
 def click(key):
-    global address, opened, values, status
-    if key == "verify":
-        # A real program would look the address up.
-        needed = ["street", "city", "state", "zip"]
+    global connection, opened, values, status
+    if key == "test":
+        # A real program would connect to the server.
+        needed = ["host", "port", "user", "database"]
         complete = all(values[key] for key in needed)
-        status = "Address verified" if complete else "Address incomplete"
+        status = "Connection works" if complete else "Connection incomplete"
     elif key == "open":
         opened = True
         values = dict.fromkeys(FIELDS, "")
         status = ""
-        move_to("street")
+        move_to("host")
     elif key in BUTTONS:
         if key == "add":
-            street, city = values["street"], values["city"]
-            address = f"Delivery address: {street}, {city}"
+            host, port = values["host"], values["port"]
+            connection = f"Connection: {host}:{port}"
         opened = False
         move_to("open")  # back to the button that opened the dialog
 
@@ -192,7 +192,7 @@ def read():
     return os.read(0, 4096).decode(errors="replace")
 
 
-client = Client("checkout", write, on_action=on_action)
+client = Client("database", write, on_action=on_action)
 
 terminal = termios.tcgetattr(0)
 tty.setraw(0)

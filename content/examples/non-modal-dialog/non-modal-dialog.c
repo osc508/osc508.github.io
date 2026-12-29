@@ -5,19 +5,19 @@
 
 #include "osc508.h"
 
-/* The fields, the buttons and the note, in the order that Tab moves through them. */
-enum { FIND, REPLACEMENT, NEXT, REPLACE, CLOSE, NOTE, STOPS };
-enum { FIELDS = NEXT, FIELD_WIDTH = 30, NOTE_WIDTH = 56, NOTE_ROWS = 5 };
+/* The fields, the buttons and the file, in the order that Tab moves through them. */
+enum { FIND, REPLACEMENT, NEXT, REPLACE, CLOSE, CONFIG, STOPS };
+enum { FIELDS = NEXT, FIELD_WIDTH = 30, FILE_WIDTH = 56, FILE_ROWS = 5 };
 static const struct { const char *key, *label; int col, row; } stops[STOPS] = {
 	{ "find", "Find", 16, 7 },
 	{ "replacement", "Replace with", 16, 8 },
 	{ "next", "Find Next", 13, 10 },
 	{ "replace", "Replace", 27, 10 },
 	{ "close", "Close", 39, 10 },
-	{ "note", "Note", 0, 0 },
+	{ "file", "config.ini", 0, 0 },
 };
 
-/* The text in the note or in a field. */
+/* The text in the file or in a field. */
 struct text {
 	char value[1024];
 	int anchor, caret; /* what's selected is between these */
@@ -25,27 +25,27 @@ struct text {
 
 static struct osc508_client *client;
 static int opened;
-static int focus = NOTE;
+static int focus = CONFIG;
 static struct text fields[FIELDS];
-static struct text note = {
-	"Boil the potatoes in the stock.\n"
-	"Fry the leeks in butter.\n"
-	"Add the leeks to the stock.\n"
-	"Serve with bread.", 0, 0
+static struct text file = {
+	"theme = dark\n"
+	"editor = vim\n"
+	"diff = vim\n"
+	"pager = less", 0, 0
 };
 static char status[1100];
 
 static struct osc508_element *add_textbox(struct osc508_tree *tree,
 					  struct osc508_element *parent, int i)
 {
-	struct text *text = i == NOTE ? &note : &fields[i];
+	struct text *text = i == CONFIG ? &file : &fields[i];
 	struct osc508_element *box;
 
 	box = osc508_add(tree, parent, OSC508_ROLE_TEXTBOX, stops[i].key);
 	box->label = stops[i].label;
 	box->value = text->value;
 	box->actions = OSC508_ACTION_FOCUS;
-	if (i == NOTE || i == focus)
+	if (i == CONFIG || i == focus)
 		osc508_set_selection(box, text->anchor, text->caret);
 	return box;
 }
@@ -57,12 +57,12 @@ static void describe(struct osc508_tree *tree)
 	int i;
 
 	root = osc508_add(tree, NULL, OSC508_ROLE_GROUP, "root");
-	root->label = "Notes";
+	root->label = "Editor";
 
-	/* The note is always here, also while the dialog is open. */
-	element = add_textbox(tree, root, NOTE);
+	/* The file is always here, also while the dialog is open. */
+	element = add_textbox(tree, root, CONFIG);
 	element->multiline = 1;
-	osc508_set_bounds(element, 0, 0, NOTE_WIDTH, NOTE_ROWS);
+	osc508_set_bounds(element, 0, 0, FILE_WIDTH, FILE_ROWS);
 
 	if (opened) {
 		dialog = osc508_add(tree, root, OSC508_ROLE_DIALOG, "dialog");
@@ -74,7 +74,7 @@ static void describe(struct osc508_tree *tree)
 			osc508_set_bounds(element, stops[i].col, stops[i].row, FIELD_WIDTH, 1);
 		}
 		osc508_add(tree, dialog, OSC508_ROLE_STATUS, "status")->value = status;
-		for (i = FIELDS; i < NOTE; i++) {
+		for (i = FIELDS; i < CONFIG; i++) {
 			element = osc508_add(tree, dialog, OSC508_ROLE_BUTTON, stops[i].key);
 			element->label = stops[i].label;
 			element->actions = OSC508_ACTION_CLICK;
@@ -121,14 +121,14 @@ static void draw(void)
 	int i, line, row;
 
 	fputs("\033[?25l\033[H\033[J", stdout);
-	for (i = 0; note.value[i]; i++) {
-		if (i == start_of(&note) && i < end_of(&note))
+	for (i = 0; file.value[i]; i++) {
+		if (i == start_of(&file) && i < end_of(&file))
 			fputs("\033[7m", stdout);
-		if (i == end_of(&note))
+		if (i == end_of(&file))
 			fputs("\033[0m", stdout);
-		if (note.value[i] == '\n')
+		if (file.value[i] == '\n')
 			putchar('\r');
-		putchar(note.value[i]);
+		putchar(file.value[i]);
 	}
 	fputs("\033[0m", stdout);
 	if (opened) {
@@ -149,16 +149,16 @@ static void draw(void)
 			printf(": \033[4m%-*s\033[0m", FIELD_WIDTH, fields[i].value);
 		}
 		draw_at(2, 9, status);
-		for (i = FIELDS; i < NOTE; i++) {
+		for (i = FIELDS; i < CONFIG; i++) {
 			draw_at(stops[i].col, stops[i].row, i == focus ? "\033[7m" : "");
 			printf("[ %s ]\033[0m", stops[i].label);
 		}
 	} else {
 		draw_at(0, 6, "Ctrl+F: Find and Replace");
 	}
-	if (focus == NOTE) {
-		row = row_of(note.value, note.caret, &line);
-		draw_at(note.caret - line, row, "\033[?25h"); /* shows the cursor */
+	if (focus == CONFIG) {
+		row = row_of(file.value, file.caret, &line);
+		draw_at(file.caret - line, row, "\033[?25h"); /* shows the cursor */
 	} else if (focus < FIELDS) {
 		draw_at(16 + fields[focus].caret, stops[focus].row, "\033[?25h");
 	}
@@ -191,24 +191,24 @@ static void replace_selection(struct text *text, const char *replacement)
 	text->anchor = text->caret = start + (int)added;
 }
 
-/* Selects the next match in the note, and says so in the status. */
+/* Selects the next match in the file, and says so in the status. */
 static void find_next(const char *prefix)
 {
 	const char *find = fields[FIND].value;
-	const char *found = strstr(note.value + end_of(&note), find);
+	const char *found = strstr(file.value + end_of(&file), find);
 	int line, row;
 
 	if (!found)
-		found = strstr(note.value, find); /* from the top again */
+		found = strstr(file.value, find); /* from the top again */
 	if (!*find || !found) {
 		snprintf(status, sizeof status, "%sNo matches", prefix);
 		return;
 	}
-	note.anchor = (int)(found - note.value);
-	note.caret = note.anchor + (int)strlen(find);
-	row = row_of(note.value, note.anchor, &line);
+	file.anchor = (int)(found - file.value);
+	file.caret = file.anchor + (int)strlen(find);
+	row = row_of(file.value, file.anchor, &line);
 	snprintf(status, sizeof status, "%sLine %d: %.*s", prefix, row + 1,
-		 (int)strcspn(note.value + line, "\n"), note.value + line);
+		 (int)strcspn(file.value + line, "\n"), file.value + line);
 }
 
 static void click(int i)
@@ -217,26 +217,26 @@ static void click(int i)
 		find_next("");
 	} else if (i == REPLACE) {
 		const char *find = fields[FIND].value;
-		size_t length = (size_t)(end_of(&note) - start_of(&note));
+		size_t length = (size_t)(end_of(&file) - start_of(&file));
 
 		if (length > 0 && length == strlen(find) &&
-		    strncmp(note.value + start_of(&note), find, length) == 0) {
-			replace_selection(&note, fields[REPLACEMENT].value);
+		    strncmp(file.value + start_of(&file), find, length) == 0) {
+			replace_selection(&file, fields[REPLACEMENT].value);
 			find_next("Replaced. ");
 		} else {
 			find_next("");
 		}
 	} else if (i == CLOSE) {
 		opened = 0;
-		move_to(NOTE);
+		move_to(CONFIG);
 	}
 }
 
-/* Handles a key in the note or in a field. */
+/* Handles a key in the file or in a field. */
 static void edit(struct text *text, const char *key)
 {
 	int line, row = row_of(text->value, text->caret, &line);
-	int width = text == &note ? NOTE_WIDTH : FIELD_WIDTH;
+	int width = text == &file ? FILE_WIDTH : FIELD_WIDTH;
 
 	if (strcmp(key, "\033[D") == 0) { /* Left */
 		text->anchor = text->caret = text->caret > 0 ? text->caret - 1 : 0;
@@ -261,7 +261,7 @@ static void edit(struct text *text, const char *key)
 			text->anchor--;
 		replace_selection(text, "");
 	} else if (strcmp(key, "\r") == 0) { /* Enter */
-		if (row_of(text->value, (int)strlen(text->value), &line) < NOTE_ROWS - 1)
+		if (row_of(text->value, (int)strlen(text->value), &line) < FILE_ROWS - 1)
 			replace_selection(text, "\n");
 	} else if (key[0] >= ' ' && key[0] <= '~') {
 		if ((int)strcspn(text->value + line, "\n") < width - 1)
@@ -279,8 +279,8 @@ static void press(const char *key)
 		move_to((focus + 1) % STOPS);
 	} else if (opened && strcmp(key, "\033[Z") == 0) { /* Shift+Tab */
 		move_to((focus + STOPS - 1) % STOPS);
-	} else if (focus == NOTE) {
-		edit(&note, key);
+	} else if (focus == CONFIG) {
+		edit(&file, key);
 	} else if (strcmp(key, "\033") == 0) { /* Escape */
 		click(CLOSE);
 	} else if (focus < FIELDS) {
@@ -320,7 +320,7 @@ int main(void)
 	char input[4096];
 	ssize_t i, length;
 
-	settings.name = "notes";
+	settings.name = "editor";
 	settings.on_action = on_action;
 	client = osc508_new(STDIN_FILENO, STDOUT_FILENO, &settings);
 	if (!client || tcgetattr(STDIN_FILENO, &terminal) != 0)

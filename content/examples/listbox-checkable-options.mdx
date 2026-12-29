@@ -1,0 +1,40 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Listbox With Checkable Options";
+export const description = "A listbox for choosing which files to commit in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Listbox With Checkable Options Example
+
+This list for choosing which files to commit follows the [checkbox pattern](/patterns/checkbox/) and the [listbox pattern](/patterns/listbox/).
+This example illustrates a list whose options can be checked. The arrow keys move through it, and Space checks and unchecks the current option.
+
+## Demo Video
+
+<Demos example="listbox-checkable-options" />
+
+## Selected And Checked
+
+The arrow on the screen is the `selected` property, and the `x` is the `checked` property. They change separately. Moving through the list changes which option is selected, and leaves the checks alone.
+
+## Example Code
+
+<Code example="listbox-checkable-options" />
+
+## Example OSC 508 Accessibility Tree
+
+In the commit example above, when the user has moved down to "src/app.ts", the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+listbox "Files to commit"
+  option "README.md", 1 of 5, not checked
+  option "package.json", 2 of 5, checked
+  option "src/app.ts", 3 of 5, not checked, selected, focused
+  option "src/login.ts", 4 of 5, not checked
+  option "src/theme.ts", 5 of 5, not checked
+```
+
+When the user presses Space, only that option changes.
+
+```tree
+option "src/app.ts", 3 of 5, checked, selected, focused
+```

@@ -1,0 +1,50 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Commit Picker Listbox";
+export const description = "A listbox for choosing a commit in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Commit Picker Listbox Example
+
+This list for choosing a commit follows the [listbox pattern](/patterns/listbox/).
+This example illustrates options with several columns, in a list that's longer than the screen.
+
+## Demo Video
+
+<Demos example="commit-picker-listbox" />
+
+## Reading The Message First
+
+On the screen, each row starts with the commit's hash. In the tree, the option's label is the commit's message, because that's what tells the commits apart. The author and the hash are in the option's description, which is read after it.
+
+## Scrolling
+
+The list has ten commits, and the screen has room for five. Only those five are in the tree. Each has its position in the whole list, so the last one is still "10 of 10".
+
+## Example Code
+
+<Code example="commit-picker-listbox" />
+
+## Example OSC 508 Accessibility Tree
+
+In the commit picker example above, when the user has moved down to the sixth commit, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+listbox "Commits"
+  option "Add dark mode", 2 of 10
+    description "Sam, c5ff174"
+  option "Speed up search", 3 of 10
+    description "Ada, 91b3d07"
+  option "Update the install guide", 4 of 10
+    description "Kim, e27a6f5"
+  option "Remove unused icons", 5 of 10
+    description "Sam, 0d48c9b"
+  option "Sort invoices by date", 6 of 10, selected, focused
+    description "Kim, 7fa15e2"
+status ""
+```
+
+When the user presses Enter, the focus stays where it is and the status changes, which announces it.
+
+```tree
+status "Checked out 7fa15e2"
+```

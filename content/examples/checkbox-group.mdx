@@ -1,0 +1,33 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Checkbox Group";
+export const description = "A group of checkboxes for an HTTP client's request options in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Checkbox Group Example
+
+These checkboxes for an HTTP client's request options follow the [checkbox pattern](/patterns/checkbox/).
+This example illustrates checkboxes that are controls of their own, as in a form. Tab moves between them, and Space checks and unchecks them.
+
+## Demo Video
+
+<Demos example="checkbox-group" />
+
+## Naming The Group
+
+The checkboxes are in a `group` with the same name as the heading above them on the screen. "Send cookies" alone doesn't say what the setting is for, and the group's name does. Not every screen reader reads it, as the [named group pattern](/patterns/named-group/) explains.
+
+## Example Code
+
+<Code example="checkbox-group" />
+
+## Example OSC 508 Accessibility Tree
+
+In the request options example above, when the user has moved to the third checkbox and checked it, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Request options"
+  checkbox "Follow redirects", checked
+  checkbox "Verify certificates", checked
+  checkbox "Send cookies", checked, focused
+  checkbox "Use a proxy", not checked
+```

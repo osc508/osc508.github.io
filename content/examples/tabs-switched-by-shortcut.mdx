@@ -1,0 +1,37 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Tabs Switched By Shortcut";
+export const description = "Tabs that are switched with a shortcut in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Tabs Switched By Shortcut Example
+
+These tabs for a repository's branches, remotes and tags follow the [tabs pattern](/patterns/tabs/).
+This example illustrates tabs that are switched with a shortcut, while the user stays in the list below them. The shortcuts are `[` and `]`.
+
+## Demo Video
+
+<Demos example="tabs-switched-by-shortcut" />
+
+## Naming The List
+
+The focus goes from an option in one list to an option in the next, and never to a tab. So the list has the same name as its tab, to tell the user which tab they've come to.
+
+Each tab remembers its current option. Switching away and back returns the user to where they were.
+
+## Example Code
+
+<Code example="tabs-switched-by-shortcut" />
+
+## Example OSC 508 Accessibility Tree
+
+In the branches example above, when the user has pressed `]` once, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+tablist "Branches"
+  tab "Local branches", 1 of 3
+  tab "Remotes", 2 of 3, selected
+  tab "Tags", 3 of 3
+listbox "Remotes"
+  option "origin", 1 of 2, selected, focused
+  option "upstream", 2 of 2
+```

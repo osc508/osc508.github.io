@@ -14,45 +14,45 @@ const width = 30 // of a field
 
 var (
 	fields = []struct{ key, label string }{
-		{"street", "Street"},
-		{"city", "City"},
-		{"state", "State"},
-		{"zip", "Zip"},
-		{"instructions", "Special instructions"},
+		{"host", "Host"},
+		{"port", "Port"},
+		{"user", "User"},
+		{"database", "Database"},
+		{"certificate", "Certificate"},
 	}
 	buttons = []struct {
 		key, label string
 		col        int
 	}{
-		{"verify", "Verify Address", 19},
+		{"test", "Test Connection", 18},
 		{"add", "Add", 38},
 		{"cancel", "Cancel", 46},
 	}
 	tabOrder = []string{
-		"street", "city", "state", "zip", "instructions", "verify", "add", "cancel",
+		"host", "port", "user", "database", "certificate", "test", "add", "cancel",
 	}
 	hint = []string{
-		"For example, gate code or other information",
-		"to help the driver find you",
+		"For example, /etc/db.pem. Leave it empty",
+		"to connect without encryption",
 	}
 
-	client  *osc508.Client
-	address = "No delivery address"
-	opened  bool
-	focus   = "open"
-	values  = map[string]string{}
-	caret   int // in the field that has the focus
-	status  string
+	client     *osc508.Client
+	connection = "No connections"
+	opened     bool
+	focus      = "open"
+	values     = map[string]string{}
+	caret      int // in the field that has the focus
+	status     string
 )
 
 // Describes the screen to screen readers. Runs after every frame.
 func describe() osc508.Tree {
-	root := &osc508.Element{Key: "root", Role: osc508.RoleGroup, Label: "Checkout"}
+	root := &osc508.Element{Key: "root", Role: osc508.RoleGroup, Label: "Database client"}
 	if opened {
 		dialog := &osc508.Element{
 			Key:     "dialog",
 			Role:    osc508.RoleDialog,
-			Label:   "Add Delivery Address",
+			Label:   "Add Connection",
 			Actions: []osc508.ActionName{osc508.ActionDismiss},
 			Bounds:  &osc508.Bounds{Col: 2, Row: 4, Cols: 56, Rows: 11},
 		}
@@ -73,10 +73,10 @@ func describe() osc508.Tree {
 	} else {
 		root.Children = []*osc508.Element{
 			{
-				Key: "address", Role: osc508.RoleText, Label: address,
-				Bounds: &osc508.Bounds{Cols: len(address), Rows: 1},
+				Key: "connection", Role: osc508.RoleText, Label: connection,
+				Bounds: &osc508.Bounds{Cols: len(connection), Rows: 1},
 			},
-			button("open", "Add Delivery Address", 0, 2),
+			button("open", "Add Connection", 0, 2),
 		}
 	}
 	return osc508.Tree{Root: root, Focus: focus}
@@ -88,7 +88,7 @@ func field(key, label string, row int) *osc508.Element {
 		Actions: []osc508.ActionName{osc508.ActionFocus},
 		Bounds:  &osc508.Bounds{Col: 26, Row: row, Cols: width, Rows: 1},
 	}
-	if key == "instructions" {
+	if key == "certificate" {
 		element.DescribedBy = []string{"hint"}
 	}
 	if key == focus {
@@ -106,10 +106,10 @@ func button(key, label string, col, row int) *osc508.Element {
 }
 
 func draw() {
-	fmt.Printf("\x1b[?25l\x1b[H\x1b[J%s", address)
-	drawButton("open", "Add Delivery Address", 0, 2)
+	fmt.Printf("\x1b[?25l\x1b[H\x1b[J%s", connection)
+	drawButton("open", "Add Connection", 0, 2)
 	if opened {
-		drawAt(2, 4, "┌─ Add Delivery Address "+strings.Repeat("─", 31)+"┐")
+		drawAt(2, 4, "┌─ Add Connection "+strings.Repeat("─", 37)+"┐")
 		for row := 5; row < 14; row++ {
 			drawAt(2, row, "│"+strings.Repeat(" ", 54)+"│")
 		}
@@ -158,22 +158,22 @@ func moveTo(key string) {
 
 func click(key string) {
 	switch key {
-	case "verify":
-		// A real program would look the address up.
-		status = "Address verified"
-		for _, key := range []string{"street", "city", "state", "zip"} {
+	case "test":
+		// A real program would connect to the server.
+		status = "Connection works"
+		for _, key := range []string{"host", "port", "user", "database"} {
 			if values[key] == "" {
-				status = "Address incomplete"
+				status = "Connection incomplete"
 			}
 		}
 	case "open":
 		opened = true
 		clear(values)
 		status = ""
-		moveTo("street")
+		moveTo("host")
 	case "add", "cancel":
 		if key == "add" {
-			address = fmt.Sprintf("Delivery address: %s, %s", values["street"], values["city"])
+			connection = fmt.Sprintf("Connection: %s:%s", values["host"], values["port"])
 		}
 		opened = false
 		moveTo("open") // back to the button that opened the dialog
@@ -229,7 +229,7 @@ func main() {
 	running := true
 
 	client = osc508.New(os.Stdout, osc508.Options{
-		Name:     "checkout",
+		Name:     "database",
 		OnDemand: func() { events <- func() {} }, // draws again
 		OnAction: func(action osc508.Action) { events <- func() { onAction(action) } },
 	})

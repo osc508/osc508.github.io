@@ -1,25 +1,25 @@
 import { Client, type Action, type Element, type Tree } from "osc508"
 
 const fields: Record<string, string> = {
-  street: "Street",
-  city: "City",
-  state: "State",
-  zip: "Zip",
-  instructions: "Special instructions",
+  host: "Host",
+  port: "Port",
+  user: "User",
+  database: "Database",
+  certificate: "Certificate",
 }
 const buttons = [
-  { key: "verify", label: "Verify Address", col: 19 },
+  { key: "test", label: "Test Connection", col: 18 },
   { key: "add", label: "Add", col: 38 },
   { key: "cancel", label: "Cancel", col: 46 },
 ]
 const tabOrder = [...Object.keys(fields), ...buttons.map(({ key }) => key)]
 const hint = [
-  "For example, gate code or other information",
-  "to help the driver find you",
+  "For example, /etc/db.pem. Leave it empty",
+  "to connect without encryption",
 ]
 const width = 30 // of a field
 
-let address = "No delivery address"
+let connection = "No connections"
 let opened = false
 let focus = "open"
 let values: Record<string, string> = {}
@@ -31,7 +31,7 @@ function describe(): Tree {
   const dialog: Element = {
     key: "dialog",
     role: "dialog",
-    label: "Add Delivery Address",
+    label: "Add Connection",
     actions: ["dismiss"],
     bounds: { col: 2, row: 4, cols: 56, rows: 11 },
     children: [
@@ -48,18 +48,18 @@ function describe(): Tree {
   }
   const page: Element[] = [
     {
-      key: "address",
+      key: "connection",
       role: "text",
-      label: address,
-      bounds: { col: 0, row: 0, cols: address.length, rows: 1 },
+      label: connection,
+      bounds: { col: 0, row: 0, cols: connection.length, rows: 1 },
     },
-    button("open", "Add Delivery Address", 0, 2),
+    button("open", "Add Connection", 0, 2),
   ]
   return {
     root: {
       key: "root",
       role: "group",
-      label: "Checkout",
+      label: "Database client",
       // Only the dialog while it's open, and not what's behind it.
       children: opened ? [dialog] : page,
     },
@@ -72,7 +72,7 @@ function field(key: string, row: number): Element {
     key,
     role: "textbox",
     label: fields[key],
-    describedBy: key === "instructions" ? ["hint"] : undefined,
+    describedBy: key === "certificate" ? ["hint"] : undefined,
     value: values[key],
     selection: key === focus ? { anchor: caret, focus: caret } : undefined,
     actions: ["focus"],
@@ -91,10 +91,10 @@ function button(key: string, label: string, col: number, row: number): Element {
 }
 
 function draw() {
-  write(`\x1b[?25l\x1b[H\x1b[J${address}`)
-  drawButton("open", "Add Delivery Address", 0, 2)
+  write(`\x1b[?25l\x1b[H\x1b[J${connection}`)
+  drawButton("open", "Add Connection", 0, 2)
   if (opened) {
-    drawAt(2, 4, `┌─ Add Delivery Address ${"─".repeat(31)}┐`)
+    drawAt(2, 4, `┌─ Add Connection ${"─".repeat(37)}┐`)
     for (let row = 5; row < 14; row++) {
       drawAt(2, row, `│${" ".repeat(54)}│`)
     }
@@ -130,19 +130,19 @@ function moveTo(key: string) {
 }
 
 function click(key: string) {
-  if (key === "verify") {
-    // A real program would look the address up.
-    const { street, city, state, zip } = values
-    const complete = street && city && state && zip
-    status = complete ? "Address verified" : "Address incomplete"
+  if (key === "test") {
+    // A real program would connect to the server.
+    const { host, port, user, database } = values
+    const complete = host && port && user && database
+    status = complete ? "Connection works" : "Connection incomplete"
   } else if (key === "open") {
     opened = true
-    values = { street: "", city: "", state: "", zip: "", instructions: "" }
+    values = { host: "", port: "", user: "", database: "", certificate: "" }
     status = ""
-    moveTo("street")
+    moveTo("host")
   } else if (key === "add" || key === "cancel") {
     if (key === "add") {
-      address = `Delivery address: ${values.street}, ${values.city}`
+      connection = `Connection: ${values.host}:${values.port}`
     }
     opened = false
     moveTo("open") // back to the button that opened the dialog
@@ -187,7 +187,7 @@ function write(data: string) {
   process.stdout.write(data)
 }
 
-const client = new Client({ name: "checkout", write, onAction })
+const client = new Client({ name: "database", write, onAction })
 
 process.stdin.setRawMode(true)
 process.stdin.setEncoding("utf8")

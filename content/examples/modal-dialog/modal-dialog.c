@@ -6,25 +6,25 @@
 #include "osc508.h"
 
 /* The fields and then the buttons, in the order that Tab moves through them. */
-enum { STREET, CITY, STATE, ZIP, INSTRUCTIONS, VERIFY, ADD, CANCEL, STOPS };
-enum { FIELDS = VERIFY, WIDTH = 30 /* of a field */ };
+enum { HOST, PORT, USER, DATABASE, CERTIFICATE, TEST, ADD, CANCEL, STOPS };
+enum { FIELDS = TEST, WIDTH = 30 /* of a field */ };
 static const struct { const char *key, *label; int col, row; } stops[STOPS + 1] = {
-	{ "street", "Street", 26, 5 },
-	{ "city", "City", 26, 6 },
-	{ "state", "State", 26, 7 },
-	{ "zip", "Zip", 26, 8 },
-	{ "instructions", "Special instructions", 26, 9 },
-	{ "verify", "Verify Address", 19, 13 },
+	{ "host", "Host", 26, 5 },
+	{ "port", "Port", 26, 6 },
+	{ "user", "User", 26, 7 },
+	{ "database", "Database", 26, 8 },
+	{ "certificate", "Certificate", 26, 9 },
+	{ "test", "Test Connection", 18, 13 },
 	{ "add", "Add", 38, 13 },
 	{ "cancel", "Cancel", 46, 13 },
-	{ "open", "Add Delivery Address", 0, 2 }, /* opens the dialog */
+	{ "open", "Add Connection", 0, 2 }, /* opens the dialog */
 };
 enum { OPEN = STOPS };
-#define HINT_1 "For example, gate code or other information"
-#define HINT_2 "to help the driver find you"
+#define HINT_1 "For example, /etc/db.pem. Leave it empty"
+#define HINT_2 "to connect without encryption"
 
 static struct osc508_client *client;
-static char address[128] = "No delivery address";
+static char connection[128] = "No connections";
 static int opened;
 static int focus = OPEN;
 static char values[FIELDS][WIDTH];
@@ -40,7 +40,7 @@ static void add_field(struct osc508_tree *tree, struct osc508_element *parent, i
 	field->value = values[i];
 	field->actions = OSC508_ACTION_FOCUS;
 	osc508_set_bounds(field, stops[i].col, stops[i].row, WIDTH, 1);
-	if (i == INSTRUCTIONS)
+	if (i == CERTIFICATE)
 		field->described_by[0] = "hint";
 	if (i == focus)
 		osc508_set_selection(field, caret, caret);
@@ -64,12 +64,12 @@ static void describe(struct osc508_tree *tree)
 	int i;
 
 	root = osc508_add(tree, NULL, OSC508_ROLE_GROUP, "root");
-	root->label = "Checkout";
+	root->label = "Database client";
 
 	if (opened) {
 		/* Only the dialog, and not what's behind it. */
 		dialog = osc508_add(tree, root, OSC508_ROLE_DIALOG, "dialog");
-		dialog->label = "Add Delivery Address";
+		dialog->label = "Add Connection";
 		dialog->actions = OSC508_ACTION_DISMISS;
 		osc508_set_bounds(dialog, 2, 4, 56, 11);
 		for (i = 0; i < FIELDS; i++)
@@ -81,9 +81,9 @@ static void describe(struct osc508_tree *tree)
 		for (i = FIELDS; i < STOPS; i++)
 			add_button(tree, dialog, i);
 	} else {
-		text = osc508_add(tree, root, OSC508_ROLE_TEXT, "address");
-		text->label = address;
-		osc508_set_bounds(text, 0, 0, (int)strlen(address), 1);
+		text = osc508_add(tree, root, OSC508_ROLE_TEXT, "connection");
+		text->label = connection;
+		osc508_set_bounds(text, 0, 0, (int)strlen(connection), 1);
 		add_button(tree, root, OPEN);
 	}
 	tree->focus = stops[focus].key;
@@ -104,11 +104,11 @@ static void draw(void)
 {
 	int i, row;
 
-	printf("\033[?25l\033[H\033[J%s", address);
+	printf("\033[?25l\033[H\033[J%s", connection);
 	draw_button(OPEN);
 	if (opened) {
-		draw_at(2, 4, "┌─ Add Delivery Address ");
-		for (i = 0; i < 31; i++)
+		draw_at(2, 4, "┌─ Add Connection ");
+		for (i = 0; i < 37; i++)
 			fputs("─", stdout);
 		fputs("┐", stdout);
 		for (row = 5; row < 14; row++) {
@@ -151,19 +151,19 @@ static void move_to(int i)
 
 static void click(int i)
 {
-	if (i == VERIFY) {
-		/* A real program would look the address up. */
-		int complete = *values[STREET] && *values[CITY] && *values[STATE] && *values[ZIP];
-		status = complete ? "Address verified" : "Address incomplete";
+	if (i == TEST) {
+		/* A real program would connect to the server. */
+		int complete = *values[HOST] && *values[PORT] && *values[USER] && *values[DATABASE];
+		status = complete ? "Connection works" : "Connection incomplete";
 	} else if (i == OPEN) {
 		opened = 1;
 		memset(values, 0, sizeof values);
 		status = "";
-		move_to(STREET);
+		move_to(HOST);
 	} else if (i == ADD || i == CANCEL) {
 		if (i == ADD)
-			snprintf(address, sizeof address, "Delivery address: %s, %s",
-				 values[STREET], values[CITY]);
+			snprintf(connection, sizeof connection, "Connection: %s:%s",
+				 values[HOST], values[PORT]);
 		opened = 0;
 		move_to(OPEN); /* back to the button that opened the dialog */
 	}
@@ -240,7 +240,7 @@ int main(void)
 	char input[4096];
 	ssize_t i, length;
 
-	settings.name = "checkout";
+	settings.name = "database";
 	settings.on_action = on_action;
 	client = osc508_new(STDIN_FILENO, STDOUT_FILENO, &settings);
 	if (!client || tcgetattr(STDIN_FILENO, &terminal) != 0)

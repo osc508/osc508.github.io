@@ -5,8 +5,9 @@ import tty
 
 from osc508 import Bounds, Client, Element, Selection, Tree
 
-FRUIT = [
-    "Apple", "Apricot", "Banana", "Blackberry", "Blueberry", "Cherry", "Peach", "Pear",
+FILES = [
+    "app.ts", "config.ts", "login.css", "login.test.ts", "login.ts",
+    "package.json", "README.md", "tsconfig.json",
 ]
 
 text = ""
@@ -23,43 +24,43 @@ def describe():
 
     combobox = Element(
         "combobox",
-        key="fruit",
-        label="Fruit",
+        key="file",
+        label="File",
         value=text,
         selection=Selection(caret, caret),
         expanded=bool(shown),
         controls=["options"] if shown else [],
         active_descendant=active,
-        bounds=Bounds(7, 0, 20, 1),
+        bounds=Bounds(6, 0, 20, 1),
     )
     children = [combobox, Element("status", key="status", value=status())]
     if shown:
-        listbox = Element("listbox", key="options", label="Fruit")
+        listbox = Element("listbox", key="options", label="File")
         listbox.children = [
             Element(
                 "option",
-                key=fruit,
-                label=fruit,
-                selected=fruit == active,
+                key=file,
+                label=file,
+                selected=file == active,
                 pos=i + 1,
                 size=len(shown),
                 actions=["click"],
                 bounds=Bounds(0, i + 2, 27, 1),
             )
-            for i, fruit in enumerate(shown)
+            for i, file in enumerate(shown)
         ]
         children.append(listbox)
 
     return Tree(
-        Element("group", key="root", label="Fruit picker", children=children),
-        focus=active if in_list else "fruit",
+        Element("group", key="root", label="File finder", children=children),
+        focus=active if in_list else "file",
     )
 
 
 def options():
     if not is_open:
         return []
-    return [fruit for fruit in FRUIT if fruit.lower().startswith(text.lower())]
+    return [file for file in FILES if file.lower().startswith(text.lower())]
 
 
 def status():
@@ -70,17 +71,17 @@ def status():
 
 
 def draw():
-    lines = [f"Fruit: {text}", status()]
-    for i, fruit in enumerate(options()):
-        lines.append(f"\x1b[7m> {fruit}\x1b[0m" if i == current else f"  {fruit}")
-    write("\x1b[H\x1b[J" + "\r\n".join(lines) + f"\x1b[1;{8 + caret}H")
+    lines = [f"File: {text}", status()]
+    for i, file in enumerate(options()):
+        lines.append(f"\x1b[7m> {file}\x1b[0m" if i == current else f"  {file}")
+    write("\x1b[H\x1b[J" + "\r\n".join(lines) + f"\x1b[1;{7 + caret}H")
     if client.wanted:
         client.publish(describe())
 
 
-def choose(fruit):
+def choose(file):
     global text, caret, is_open, in_list
-    text, caret, is_open, in_list = fruit, len(fruit), False, False
+    text, caret, is_open, in_list = file, len(file), False, False
 
 
 def move(step):
@@ -132,7 +133,7 @@ def read():
     return os.read(0, 4096).decode(errors="replace")
 
 
-client = Client("fruit", write, on_action=lambda action: choose(action.key))
+client = Client("file", write, on_action=lambda action: choose(action.key))
 
 terminal = termios.tcgetattr(0)
 tty.setraw(0)

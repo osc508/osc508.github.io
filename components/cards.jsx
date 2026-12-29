@@ -1,7 +1,7 @@
 // The list of patterns: a card for each, with a drawing, a name and a description.
 // The drawings are decoration, so screen readers skip them. Their colours come from site.css, for light and dark.
 const drawings = {
-  // [ Play ], with the focus on it
+  // [ Start ], with the focus on it
   button: (
     <>
       <path className="stroke" d="M29 38H22V62H29M71 38H78V62H71" />
@@ -29,6 +29,52 @@ const drawings = {
       <path className="stroke dim" d="M37 53H74" />
       <rect className="link" x="37" y="67" width="17" height="9" />
       <rect className="dimmed" x="61" y="67" width="17" height="9" />
+    </>
+  ),
+  // Three boxes in brackets, with the middle one checked
+  checkbox: (
+    <>
+      <path className="stroke dim" d="M22 17H17V31H22M34 17H39V31H34M50 24H82" />
+      <path className="stroke" d="M22 43H17V57H22M34 43H39V57H34M50 50H76" />
+      <path className="stroke pick" d="M24 46L32 54M32 46L24 54" />
+      <path className="stroke dim" d="M22 69H17V83H22M34 69H39V83H34M50 76H70" />
+    </>
+  ),
+  // A list with the current row filled in
+  listbox: (
+    <>
+      <path className="stroke dim" d="M20 22H66M20 38H76" />
+      <rect className="link" x="12" y="46" width="76" height="16" />
+      <path className="stroke on-link" d="M20 54H60" />
+      <path className="stroke dim" d="M20 70H72M20 85H54" />
+    </>
+  ),
+  // A status line that's being announced, under a program
+  live: (
+    <>
+      <path className="stroke dim" d="M14 18H70M14 32H82M14 46H56" />
+      <path className="stroke faint" d="M14 59H86" />
+      <path className="stroke" d="M14 76H46" />
+      <path className="stroke pick" d="M58 70Q62 76 58 82M68 66Q75 76 68 86M78 62Q88 76 78 90" />
+    </>
+  ),
+  // Two panels with titles in their borders, and the focus in the first
+  group: (
+    <>
+      <path className="stroke pick" d="M18 22H10V80H46V22H38" />
+      <path className="stroke" d="M22 22H34" />
+      <path className="stroke dim" d="M18 38H38M18 52H32" />
+      <path className="stroke dim" d="M62 22H54V80H90V22H82M66 22H78M62 38H82M62 52H76" />
+    </>
+  ),
+  // Three tabs, with the first one selected, over its panel
+  tabs: (
+    <>
+      <rect className="link" x="10" y="18" width="26" height="18" />
+      <path className="stroke on-link" d="M16 27H30" />
+      <path className="stroke dim" d="M44 27H58M70 27H84" />
+      <path className="stroke" d="M10 38H90V84H10Z" />
+      <path className="stroke dim" d="M20 53H66M20 68H54" />
     </>
   ),
 };

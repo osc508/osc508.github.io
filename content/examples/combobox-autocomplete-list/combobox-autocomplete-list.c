@@ -6,10 +6,11 @@
 
 #include "osc508.h"
 
-static const char *const fruits[] = {
-	"Apple", "Apricot", "Banana", "Blackberry", "Blueberry", "Cherry", "Peach", "Pear"
+static const char *const files[] = {
+	"app.ts", "config.ts", "login.css", "login.test.ts", "login.ts",
+	"package.json", "README.md", "tsconfig.json"
 };
-enum { FRUITS = sizeof fruits / sizeof fruits[0], MAX_TEXT = 19 };
+enum { FILES = sizeof files / sizeof files[0], MAX_TEXT = 19 };
 
 static struct osc508_client *client;
 static char text[MAX_TEXT + 1];
@@ -18,26 +19,26 @@ static int is_open;
 static int current; /* the option that Enter chooses */
 static int in_list; /* whether the user has moved to it with the arrow keys */
 
-static int options(const char *shown[FRUITS]);
+static int options(const char *shown[FILES]);
 static const char *status(void);
 
 /* Describes the screen to screen readers. Runs after every frame. */
 static void describe(struct osc508_tree *tree)
 {
 	struct osc508_element *root, *combobox, *listbox, *option;
-	const char *shown[FRUITS];
+	const char *shown[FILES];
 	int i, count = options(shown);
 
 	root = osc508_add(tree, NULL, OSC508_ROLE_GROUP, "root");
-	root->label = "Fruit picker";
+	root->label = "File finder";
 
-	combobox = osc508_add(tree, root, OSC508_ROLE_COMBOBOX, "fruit");
-	combobox->label = "Fruit";
+	combobox = osc508_add(tree, root, OSC508_ROLE_COMBOBOX, "file");
+	combobox->label = "File";
 	combobox->value = text;
 	osc508_set_selection(combobox, caret, caret);
 	combobox->expanded = OSC508_BOOL(count > 0);
-	osc508_set_bounds(combobox, 7, 0, 20, 1);
-	tree->focus = "fruit";
+	osc508_set_bounds(combobox, 6, 0, 20, 1);
+	tree->focus = "file";
 
 	osc508_add(tree, root, OSC508_ROLE_STATUS, "status")->value = status();
 
@@ -49,7 +50,7 @@ static void describe(struct osc508_tree *tree)
 		tree->focus = shown[current];
 
 	listbox = osc508_add(tree, root, OSC508_ROLE_LISTBOX, "options");
-	listbox->label = "Fruit";
+	listbox->label = "File";
 	for (i = 0; i < count; i++) {
 		option = osc508_add(tree, listbox, OSC508_ROLE_OPTION, shown[i]);
 		option->label = shown[i];
@@ -62,19 +63,19 @@ static void describe(struct osc508_tree *tree)
 }
 
 /* Fills in the options that are showing, and returns how many there are. */
-static int options(const char *shown[FRUITS])
+static int options(const char *shown[FILES])
 {
 	int i, count = 0;
-	for (i = 0; i < FRUITS; i++)
-		if (is_open && strncasecmp(fruits[i], text, strlen(text)) == 0)
-			shown[count++] = fruits[i];
+	for (i = 0; i < FILES; i++)
+		if (is_open && strncasecmp(files[i], text, strlen(text)) == 0)
+			shown[count++] = files[i];
 	return count;
 }
 
 static const char *status(void)
 {
 	static char line[32];
-	const char *shown[FRUITS];
+	const char *shown[FILES];
 	int count = options(shown);
 	if (!is_open)
 		return "";
@@ -86,12 +87,12 @@ static const char *status(void)
 
 static void draw(void)
 {
-	const char *shown[FRUITS];
+	const char *shown[FILES];
 	int i, count = options(shown);
-	printf("\033[H\033[JFruit: %s\r\n%s", text, status());
+	printf("\033[H\033[JFile: %s\r\n%s", text, status());
 	for (i = 0; i < count; i++)
 		printf(i == current ? "\r\n\033[7m> %s\033[0m" : "\r\n  %s", shown[i]);
-	printf("\033[1;%dH", 8 + caret);
+	printf("\033[1;%dH", 7 + caret);
 	fflush(stdout);
 
 	if (osc508_wanted(client)) {
@@ -104,16 +105,16 @@ static void draw(void)
 	}
 }
 
-static void choose(const char *fruit)
+static void choose(const char *file)
 {
-	snprintf(text, sizeof text, "%s", fruit);
+	snprintf(text, sizeof text, "%s", file);
 	caret = (int)strlen(text);
 	is_open = in_list = 0;
 }
 
 static void move(int step)
 {
-	const char *shown[FRUITS];
+	const char *shown[FILES];
 	int count = options(shown);
 	if (count == 0) {
 		is_open = 1;
@@ -134,7 +135,7 @@ static void edited(void)
 
 static void press(const char *key)
 {
-	const char *shown[FRUITS];
+	const char *shown[FILES];
 	int count = options(shown);
 	size_t length = strlen(text);
 
@@ -191,7 +192,7 @@ int main(void)
 	char input[4096];
 	ssize_t i, length;
 
-	settings.name = "fruit";
+	settings.name = "file";
 	settings.on_action = on_action;
 	client = osc508_new(STDIN_FILENO, STDOUT_FILENO, &settings);
 	if (!client || tcgetattr(STDIN_FILENO, &terminal) != 0)

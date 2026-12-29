@@ -1,0 +1,36 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Named Groups";
+export const description = "Two panels with the same buttons in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Named Groups Example
+
+These panels for two containers follow the [named group pattern](/patterns/named-group/).
+This example illustrates two groups that have the same buttons.
+
+## Demo Video
+
+<Demos example="named-groups" />
+
+## Telling The Buttons Apart
+
+Both panels have a button that says "Stop". On the screen, the panel around it shows which container it stops. In the tree, each panel is a `group` with the panel's title as its label.
+
+Not every screen reader reads the name of a group, so the buttons have the container in their own labels too: "Stop website" and "Stop backend". The word on the screen comes first, so the button still starts with what a sighted colleague would call it.
+
+## Example Code
+
+<Code example="named-groups" />
+
+## Example OSC 508 Accessibility Tree
+
+In the containers example above, when the user has stopped the website and moved on to the backend, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Website"
+  button "Start website"
+  button "Pause website"
+group "Backend"
+  button "Stop backend", focused
+  button "Pause backend"
+```

@@ -3,25 +3,25 @@ use osc508::{ActionName, Bounds, Client, Element, Role, Selection, Tree};
 use std::io::{self, Read, Write};
 
 const FIELDS: [(&str, &str); 5] = [
-    ("street", "Street"),
-    ("city", "City"),
-    ("state", "State"),
-    ("zip", "Zip"),
-    ("instructions", "Special instructions"),
+    ("host", "Host"),
+    ("port", "Port"),
+    ("user", "User"),
+    ("database", "Database"),
+    ("certificate", "Certificate"),
 ];
 const BUTTONS: [(&str, &str, u16); 3] = [
-    ("verify", "Verify Address", 19),
+    ("test", "Test Connection", 18),
     ("add", "Add", 38),
     ("cancel", "Cancel", 46),
 ];
 const HINT: [&str; 2] = [
-    "For example, gate code or other information",
-    "to help the driver find you",
+    "For example, /etc/db.pem. Leave it empty",
+    "to connect without encryption",
 ];
 const WIDTH: usize = 30; // of a field
 
 struct App {
-    address: String,
+    connection: String,
     opened: bool,
     focus: &'static str,
     values: [String; 5],
@@ -50,28 +50,28 @@ impl App {
             // Only the dialog, and not what's behind it.
             vec![Element {
                 role: Role::Dialog,
-                label: Some("Add Delivery Address".into()),
+                label: Some("Add Connection".into()),
                 actions: vec![ActionName::Dismiss],
                 bounds: Some(Bounds { col: 2, row: 4, cols: 56, rows: 11 }),
                 children,
                 ..Element::new("dialog")
             }]
         } else {
-            let cols = self.address.len() as u16;
+            let cols = self.connection.len() as u16;
             vec![
                 Element {
                     role: Role::Text,
-                    label: Some(self.address.clone()),
+                    label: Some(self.connection.clone()),
                     bounds: Some(Bounds { col: 0, row: 0, cols, rows: 1 }),
-                    ..Element::new("address")
+                    ..Element::new("connection")
                 },
-                button("open", "Add Delivery Address", 0, 2),
+                button("open", "Add Connection", 0, 2),
             ]
         };
         Tree {
             root: Element {
                 role: Role::Group,
-                label: Some("Checkout".into()),
+                label: Some("Database client".into()),
                 children,
                 ..Element::new("root")
             },
@@ -86,7 +86,7 @@ impl App {
         Element {
             role: Role::Textbox,
             label: Some(label.into()),
-            described_by: (key == "instructions").then(|| "hint".into()).into_iter().collect(),
+            described_by: (key == "certificate").then(|| "hint".into()).into_iter().collect(),
             value: Some(self.values[i].clone()),
             selection: (key == self.focus).then_some(caret),
             actions: vec![ActionName::Focus],
@@ -96,10 +96,10 @@ impl App {
     }
 
     fn draw(&self, client: &Client) -> io::Result<()> {
-        print!("\x1b[?25l\x1b[H\x1b[J{}", self.address);
-        self.draw_button("open", "Add Delivery Address", 0, 2);
+        print!("\x1b[?25l\x1b[H\x1b[J{}", self.connection);
+        self.draw_button("open", "Add Connection", 0, 2);
         if self.opened {
-            draw_at(2, 4, &format!("┌─ Add Delivery Address {}┐", "─".repeat(31)));
+            draw_at(2, 4, &format!("┌─ Add Connection {}┐", "─".repeat(37)));
             for row in 5..14 {
                 draw_at(2, row, &format!("│{}│", " ".repeat(54)));
             }
@@ -144,21 +144,21 @@ impl App {
 
     fn click(&mut self, key: &str) {
         match key {
-            "verify" => {
-                // A real program would look the address up.
+            "test" => {
+                // A real program would connect to the server.
                 let complete = self.values[..4].iter().all(|value| !value.is_empty());
-                self.status = if complete { "Address verified" } else { "Address incomplete" };
+                self.status = if complete { "Connection works" } else { "Connection incomplete" };
             }
             "open" => {
                 self.opened = true;
                 self.values = Default::default();
                 self.status = "";
-                self.move_to("street");
+                self.move_to("host");
             }
             "add" | "cancel" => {
                 if key == "add" {
-                    let [street, city, ..] = &self.values;
-                    self.address = format!("Delivery address: {street}, {city}");
+                    let [host, port, ..] = &self.values;
+                    self.connection = format!("Connection: {host}:{port}");
                 }
                 self.opened = false;
                 self.move_to("open"); // back to the button that opened the dialog
@@ -225,9 +225,9 @@ fn main() -> io::Result<()> {
     enable_raw_mode()?;
     print!("\x1b[?1049h"); // the alternate screen
     io::stdout().flush()?;
-    let client = Client::start("checkout");
+    let client = Client::start("database");
     let mut app = App {
-        address: "No delivery address".into(),
+        connection: "No connections".into(),
         opened: false,
         focus: "open",
         values: Default::default(),

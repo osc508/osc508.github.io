@@ -2,8 +2,9 @@ use crossterm::terminal::{disable_raw_mode, enable_raw_mode};
 use osc508::{ActionName, Bounds, Client, Element, Role, Selection, Tree};
 use std::io::{self, Read, Write};
 
-const FRUITS: [&str; 8] = [
-    "Apple", "Apricot", "Banana", "Blackberry", "Blueberry", "Cherry", "Peach", "Pear",
+const FILES: [&str; 8] = [
+    "app.ts", "config.ts", "login.css", "login.test.ts", "login.ts",
+    "package.json", "README.md", "tsconfig.json",
 ];
 
 #[derive(Default)]
@@ -25,14 +26,14 @@ impl Picker {
 
         let combobox = Element {
             role: Role::Combobox,
-            label: Some("Fruit".into()),
+            label: Some("File".into()),
             value: Some(self.text.clone()),
             selection: Some(Selection { anchor: self.caret, focus: self.caret }),
             expanded: Some(!shown.is_empty()),
             controls: active.map(|_| "options".into()).into_iter().collect(),
             active_descendant: active.map(Into::into),
-            bounds: Some(Bounds { col: 7, row: 0, cols: 20, rows: 1 }),
-            ..Element::new("fruit")
+            bounds: Some(Bounds { col: 6, row: 0, cols: 20, rows: 1 }),
+            ..Element::new("file")
         };
         let status = Element {
             role: Role::Status,
@@ -41,19 +42,19 @@ impl Picker {
         };
         let mut children = vec![combobox, status];
         if !shown.is_empty() {
-            let option = |(i, fruit): (usize, &&str)| Element {
+            let option = |(i, file): (usize, &&str)| Element {
                 role: Role::Option,
-                label: Some(fruit.to_string()),
+                label: Some(file.to_string()),
                 selected: Some(i == self.current),
                 pos: Some(i + 1),
                 size: Some(shown.len()),
                 actions: vec![ActionName::Click],
                 bounds: Some(Bounds { col: 0, row: i as u16 + 2, cols: 27, rows: 1 }),
-                ..Element::new(*fruit)
+                ..Element::new(*file)
             };
             children.push(Element {
                 role: Role::Listbox,
-                label: Some("Fruit".into()),
+                label: Some("File".into()),
                 children: shown.iter().enumerate().map(option).collect(),
                 ..Element::new("options")
             });
@@ -62,19 +63,19 @@ impl Picker {
         Tree {
             root: Element {
                 role: Role::Group,
-                label: Some("Fruit picker".into()),
+                label: Some("File finder".into()),
                 children,
                 ..Element::new("root")
             },
-            focus: active.filter(|_| self.in_list).unwrap_or("fruit").into(),
+            focus: active.filter(|_| self.in_list).unwrap_or("file").into(),
             ..Tree::default()
         }
     }
 
     fn options(&self) -> Vec<&'static str> {
         let text = self.text.to_lowercase();
-        let matches = |fruit: &&str| self.is_open && fruit.to_lowercase().starts_with(&text);
-        FRUITS.into_iter().filter(matches).collect()
+        let matches = |file: &&str| self.is_open && file.to_lowercase().starts_with(&text);
+        FILES.into_iter().filter(matches).collect()
     }
 
     fn status(&self) -> String {
@@ -87,15 +88,15 @@ impl Picker {
     }
 
     fn draw(&self, client: &Client) -> io::Result<()> {
-        let mut lines = vec![format!("Fruit: {}", self.text), self.status()];
-        for (i, fruit) in self.options().iter().enumerate() {
+        let mut lines = vec![format!("File: {}", self.text), self.status()];
+        for (i, file) in self.options().iter().enumerate() {
             lines.push(if i == self.current {
-                format!("\x1b[7m> {fruit}\x1b[0m")
+                format!("\x1b[7m> {file}\x1b[0m")
             } else {
-                format!("  {fruit}")
+                format!("  {file}")
             });
         }
-        print!("\x1b[H\x1b[J{}\x1b[1;{}H", lines.join("\r\n"), 8 + self.caret);
+        print!("\x1b[H\x1b[J{}\x1b[1;{}H", lines.join("\r\n"), 7 + self.caret);
         io::stdout().flush()?;
         if client.wanted() {
             let _ = client.publish(&self.describe());
@@ -103,9 +104,9 @@ impl Picker {
         Ok(())
     }
 
-    fn choose(&mut self, fruit: &str) {
-        self.text = fruit.into();
-        self.caret = fruit.len();
+    fn choose(&mut self, file: &str) {
+        self.text = file.into();
+        self.caret = file.len();
         self.is_open = false;
         self.in_list = false;
     }
@@ -142,8 +143,8 @@ impl Picker {
         match key {
             // Enter
             "\r" => {
-                if let Some(fruit) = active {
-                    self.choose(fruit);
+                if let Some(file) = active {
+                    self.choose(file);
                 }
             }
             // Escape
@@ -173,7 +174,7 @@ fn main() -> io::Result<()> {
     enable_raw_mode()?;
     print!("\x1b[?1049h"); // the alternate screen
     io::stdout().flush()?;
-    let client = Client::start("fruit");
+    let client = Client::start("file");
     let mut picker = Picker::default();
     let mut buffer = [0; 4096];
     loop {

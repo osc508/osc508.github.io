@@ -1,11 +1,11 @@
 import { Code, Demos } from "../../components/example.jsx";
 
 export const title = "Button With Changing Label";
-export const description = "A play and pause button in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+export const description = "A button that starts and stops a dev server in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
 
 # Button With Changing Label Example
 
-This play and pause button follows the [button pattern](/patterns/button/).
+This button for starting and stopping a dev server follows the [button pattern](/patterns/button/).
 This example illustrates a label that changes when the button is pressed.
 
 ## Demo Video
@@ -25,13 +25,13 @@ In a terminal program, the button should keep the same key when its label change
 Before the button is pressed, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
 
 ```tree
-group "Player"
-  button "Play", focused
+group "Dev server"
+  button "Start server", focused
 ```
 
 After it's pressed, only the label is different.
 
 ```tree
-group "Player"
-  button "Pause", focused
+group "Dev server"
+  button "Stop server", focused
 ```

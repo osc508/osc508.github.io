@@ -1,18 +1,33 @@
 import { Card, Cards } from "../components/cards.jsx";
 
 export const title = "Patterns";
-export const description = "How to deliver accessible buttons, comboboxes and dialogs in terminal programs using OSC 508.";
+export const description = "How to deliver accessible buttons, dialogs, lists, tabs and other widgets in terminal programs using OSC 508.";
 
 # Patterns
 
 <Cards>
   <Card name="Button" href="/patterns/button/" drawing="button">
-    A button is a widget that lets the user trigger an action, such as submitting a form, closing a dialog or playing a song.
+    A button is a widget that lets the user trigger an action, such as submitting a form, closing a dialog or starting a server.
+  </Card>
+  <Card name="Checkbox" href="/patterns/checkbox/" drawing="checkbox">
+    A checkbox is a widget that the user can turn on and off, such as a setting or a file to commit.
   </Card>
   <Card name="Combobox" href="/patterns/combobox/" drawing="combobox">
     A combobox is a text input field with a popup of values to choose from, such as a fuzzy finder, a shell history search or a command palette.
   </Card>
   <Card name="Dialog" href="/patterns/dialog/" drawing="dialog">
     A dialog is a window on top of the rest of a program, such as a question to answer before something is deleted.
+  </Card>
+  <Card name="Listbox" href="/patterns/listbox/" drawing="listbox">
+    A listbox is a list of options to move through and choose from, such as branches, commits or containers.
+  </Card>
+  <Card name="Live Region" href="/patterns/live-region/" drawing="live">
+    A live region is a part of the screen that's announced when it changes, such as a number of results or a status line.
+  </Card>
+  <Card name="Named Group" href="/patterns/named-group/" drawing="group">
+    A named group is a part of the screen with a name, such as a panel with a title in its border.
+  </Card>
+  <Card name="Tabs" href="/patterns/tabs/" drawing="tabs">
+    Tabs are a set of panels that share one place on the screen, with a row of labels for choosing which one to show.
   </Card>
 </Cards>

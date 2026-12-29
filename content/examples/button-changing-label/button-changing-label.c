@@ -6,11 +6,11 @@
 #include "osc508.h"
 
 static struct osc508_client *client;
-static int playing;
+static int running;
 
 static const char *label(void)
 {
-	return playing ? "Pause" : "Play";
+	return running ? "Stop server" : "Start server";
 }
 
 /* Describes the screen to screen readers. Runs after every frame. */
@@ -19,14 +19,14 @@ static void describe(struct osc508_tree *tree)
 	struct osc508_element *root, *button;
 
 	root = osc508_add(tree, NULL, OSC508_ROLE_GROUP, "root");
-	root->label = "Player";
+	root->label = "Dev server";
 
-	/* The key, "play", stays the same when the label changes. */
-	button = osc508_add(tree, root, OSC508_ROLE_BUTTON, "play");
+	/* The key, "server", stays the same when the label changes. */
+	button = osc508_add(tree, root, OSC508_ROLE_BUTTON, "server");
 	button->label = label();
 	button->actions = OSC508_ACTION_CLICK;
 	osc508_set_bounds(button, 0, 0, (int)strlen(label()) + 4, 1);
-	tree->focus = "play";
+	tree->focus = "server";
 }
 
 static void draw(void)
@@ -46,7 +46,7 @@ static void draw(void)
 
 static void press(void)
 {
-	playing = !playing;
+	running = !running;
 }
 
 static void on_action(void *user, const struct osc508_action *action)
@@ -63,7 +63,7 @@ int main(void)
 	char input[4096];
 	ssize_t length;
 
-	settings.name = "player";
+	settings.name = "server";
 	settings.on_action = on_action;
 	client = osc508_new(STDIN_FILENO, STDOUT_FILENO, &settings);
 	if (!client || tcgetattr(STDIN_FILENO, &terminal) != 0)

@@ -1,0 +1,47 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Streaming Text";
+export const description = "A coding agent whose reply arrives a few letters at a time in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Streaming Text Example
+
+This coding agent, whose reply arrives a few letters at a time, follows the [live region pattern](/patterns/live-region/).
+This example illustrates a status that says when the reply starts and when it's finished. The reply is always the same, whatever the user types.
+
+## Demo Video
+
+<Demos example="streaming-text" />
+
+## Keeping The Reply Quiet
+
+The conversation is a `log` that isn't live. If it were, screen readers would start reading it again whenever more of the reply arrived. Only the `status` is live, and it changes twice: to "Working" when the user sends a message, and to "Reply finished" at the end. The user can then read the reply in their own time, and the focus never leaves the message field.
+
+The program breaks the reply into lines to fit the screen. In the tree, it's one piece of text without the line breaks.
+
+## Example Code
+
+<Code example="streaming-text" />
+
+## Example OSC 508 Accessibility Tree
+
+In the coding agent example above, while the reply is arriving, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+log "Conversation"
+  text "Fix the login test"
+  text "The test fails because the session expires t"
+status "Working"
+textbox "Message", focused
+  value "", caret at 0
+```
+
+When all of it has arrived, the tree looks like this.
+
+```tree
+log "Conversation"
+  text "Fix the login test"
+  text "The test fails because the session expires too soon. It lasts for 30 minutes, and the test moves the clock ahead by an hour. I made the session last for two hours."
+status "Reply finished"
+textbox "Message", focused
+  value "", caret at 0
+```

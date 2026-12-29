@@ -1,0 +1,49 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Named Group Pattern";
+export const description = "How to name the parts of a terminal program's screen using OSC 508";
+
+# Named Group Pattern
+
+A named group is a part of the screen with a name, such as a panel with a title in its border.
+
+<Art alt="Two panels, one above the other. The top one is titled Request and has a field labelled URL. The bottom one is titled Response and says 200 OK.">
+
+```
+┌─ Request ──────────┐
+│ URL: example.com█  │
+└────────────────────┘
+┌─ Response ─────────┐
+│ 200 OK             │
+└────────────────────┘
+```
+
+</Art>
+
+This page is a terminal-specific version of [ARIA's `group` role](https://www.w3.org/TR/wai-aria-1.2/#group) for the web. The panel's title is the group's label. The border around it is decoration, and stays out of the tree.
+
+```tree
+group "Request"
+  textbox "URL", focused
+    value "example.com", caret at 11
+group "Response"
+  text "200 OK"
+```
+
+## Examples
+
+- [Named Groups](/examples/named-groups/)
+
+## When The Name Is Heard
+
+A group's name is meant to be read when the focus moves into the group, so that the user knows which part of the screen they've come to. How dependable that is varies between screen readers. In tests:
+
+- NVDA and Orca read the name.
+- JAWS read it in some programs, but not when the focus landed on an option in a list.
+- VoiceOver mostly left it out.
+
+So a group's name helps, but nothing should depend on it. A field called "Host" in a group called "Proxy" is only "Host" to some users. "Proxy host" works for everyone.
+
+## Groups Around A Single List
+
+A panel that only holds a list doesn't need a group. Give the panel's title to the list instead. When a group and the list in it had the same name, NVDA and Orca read it twice: "Commits grouping, Commits list". The list's name was also the one that VoiceOver read.

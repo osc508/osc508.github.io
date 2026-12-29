@@ -1,7 +1,8 @@
 import { Client, type Element, type Tree } from "osc508"
 
-const fruits = [
-  "Apple", "Apricot", "Banana", "Blackberry", "Blueberry", "Cherry", "Peach", "Pear",
+const files = [
+  "app.ts", "config.ts", "login.css", "login.test.ts", "login.ts",
+  "package.json", "README.md", "tsconfig.json",
 ]
 
 let text = ""
@@ -17,15 +18,15 @@ function describe(): Tree {
 
   const children: Element[] = [
     {
-      key: "fruit",
+      key: "file",
       role: "combobox",
-      label: "Fruit",
+      label: "File",
       value: text,
       selection: { anchor: caret, focus: caret },
       expanded: shown.length > 0,
       controls: shown.length > 0 ? ["options"] : [],
       activeDescendant: active,
-      bounds: { col: 7, row: 0, cols: 20, rows: 1 },
+      bounds: { col: 6, row: 0, cols: 20, rows: 1 },
     },
     { key: "status", role: "status", value: status() },
   ]
@@ -33,12 +34,12 @@ function describe(): Tree {
     children.push({
       key: "options",
       role: "listbox",
-      label: "Fruit",
-      children: shown.map((fruit, i) => ({
-        key: fruit,
+      label: "File",
+      children: shown.map((file, i) => ({
+        key: file,
         role: "option",
-        label: fruit,
-        selected: fruit === active,
+        label: file,
+        selected: file === active,
         pos: i + 1,
         size: shown.length,
         actions: ["click"],
@@ -48,15 +49,15 @@ function describe(): Tree {
   }
 
   return {
-    root: { key: "root", role: "group", label: "Fruit picker", children },
-    focus: inList ? active : "fruit",
+    root: { key: "root", role: "group", label: "File finder", children },
+    focus: inList ? active : "file",
   }
 }
 
 function options(): string[] {
   if (!isOpen) return []
   const typed = text.toLowerCase()
-  return fruits.filter((fruit) => fruit.toLowerCase().startsWith(typed))
+  return files.filter((file) => file.toLowerCase().startsWith(typed))
 }
 
 function status(): string {
@@ -66,17 +67,17 @@ function status(): string {
 }
 
 function draw() {
-  const lines = [`Fruit: ${text}`, status()]
-  options().forEach((fruit, i) => {
-    lines.push(i === current ? `\x1b[7m> ${fruit}\x1b[0m` : `  ${fruit}`)
+  const lines = [`File: ${text}`, status()]
+  options().forEach((file, i) => {
+    lines.push(i === current ? `\x1b[7m> ${file}\x1b[0m` : `  ${file}`)
   })
-  process.stdout.write(`\x1b[H\x1b[J${lines.join("\r\n")}\x1b[1;${8 + caret}H`)
+  process.stdout.write(`\x1b[H\x1b[J${lines.join("\r\n")}\x1b[1;${7 + caret}H`)
   if (client.wanted) client.publish(describe())
 }
 
-function choose(fruit: string) {
-  text = fruit
-  caret = fruit.length
+function choose(file: string) {
+  text = file
+  caret = file.length
   isOpen = false
   inList = false
 }
@@ -126,7 +127,7 @@ function press(key: string) {
 }
 
 const client = new Client({
-  name: "fruit",
+  name: "file",
   write: (data) => process.stdout.write(data),
   onAction: (action) => choose(action.key),
 })

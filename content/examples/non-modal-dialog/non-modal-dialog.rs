@@ -2,12 +2,12 @@ use crossterm::terminal::{disable_raw_mode, enable_raw_mode};
 use osc508::{ActionName, Bounds, Client, Element, Role, Selection, Tree};
 use std::io::{self, Read, Write};
 
-const NOTE: &str = "Boil the potatoes in the stock.
-Fry the leeks in butter.
-Add the leeks to the stock.
-Serve with bread.";
-const NOTE_WIDTH: usize = 56;
-const NOTE_ROWS: usize = 5;
+const FILE: &str = "theme = dark
+editor = vim
+diff = vim
+pager = less";
+const FILE_WIDTH: usize = 56;
+const FILE_ROWS: usize = 5;
 const FIELD_WIDTH: usize = 30;
 const BUTTONS: [(&str, &str, u16); 3] = [
     ("next", "Find Next", 13),
@@ -15,9 +15,9 @@ const BUTTONS: [(&str, &str, u16); 3] = [
     ("close", "Close", 39),
 ];
 /// While the dialog is open.
-const TAB_ORDER: [&str; 6] = ["find", "replacement", "next", "replace", "close", "note"];
+const TAB_ORDER: [&str; 6] = ["find", "replacement", "next", "replace", "close", "file"];
 
-/// The note, or a field in the dialog.
+/// The file, or a field in the dialog.
 struct Field {
     key: &'static str,
     label: &'static str,
@@ -56,7 +56,7 @@ impl Field {
 
     /// Handles a key.
     fn edit(&mut self, key: &str) {
-        let is_note = self.key == "note";
+        let is_file = self.key == "file";
         let (row, col) = self.position(self.caret);
         let lines: Vec<&str> = self.value.split('\n').collect();
         match key {
@@ -64,7 +64,7 @@ impl Field {
             "\x1b[D" => self.move_caret(self.caret.saturating_sub(1)),
             "\x1b[C" => self.move_caret((self.caret + 1).min(self.value.len())),
             // Up and Down
-            "\x1b[A" | "\x1b[B" if is_note => {
+            "\x1b[A" | "\x1b[B" if is_file => {
                 let row = if key == "\x1b[B" { row + 1 } else { row.wrapping_sub(1) };
                 if let Some(line) = lines.get(row) {
                     let before: usize = lines[..row].iter().map(|line| line.len() + 1).sum();
@@ -79,9 +79,9 @@ impl Field {
                 self.replace_selection("");
             }
             // Enter
-            "\r" if lines.len() < NOTE_ROWS => self.replace_selection("\n"),
+            "\r" if lines.len() < FILE_ROWS => self.replace_selection("\n"),
             _ => {
-                let width = if is_note { NOTE_WIDTH } else { FIELD_WIDTH };
+                let width = if is_file { FILE_WIDTH } else { FIELD_WIDTH };
                 if matches!(key.as_bytes(), [b' '..=b'~']) && lines[row].len() < width - 1 {
                     self.replace_selection(key);
                 }
@@ -93,7 +93,7 @@ impl Field {
 struct App {
     opened: bool,
     focus: &'static str,
-    note: Field,
+    file: Field,
     fields: [Field; 2],
     status: String,
 }
@@ -101,12 +101,12 @@ struct App {
 impl App {
     /// Describes the screen to screen readers. Runs after every frame.
     fn describe(&self) -> Tree {
-        let bounds = Bounds { col: 0, row: 0, cols: NOTE_WIDTH as u16, rows: NOTE_ROWS as u16 };
-        // The note is always here, also while the dialog is open.
+        let bounds = Bounds { col: 0, row: 0, cols: FILE_WIDTH as u16, rows: FILE_ROWS as u16 };
+        // The file is always here, also while the dialog is open.
         let mut children = vec![Element {
             multiline: true,
-            selection: Some(Selection { anchor: self.note.anchor, focus: self.note.caret }),
-            ..textbox(&self.note, bounds)
+            selection: Some(Selection { anchor: self.file.anchor, focus: self.file.caret }),
+            ..textbox(&self.file, bounds)
         }];
         if self.opened {
             let mut dialog = Element {
@@ -143,7 +143,7 @@ impl App {
         Tree {
             root: Element {
                 role: Role::Group,
-                label: Some("Notes".into()),
+                label: Some("Editor".into()),
                 children,
                 ..Element::new("root")
             },
@@ -153,10 +153,10 @@ impl App {
     }
 
     fn draw(&self, client: &Client) -> io::Result<()> {
-        let (start, end) = self.note.selected();
-        let note = &self.note.value;
-        let note = format!("{}\x1b[7m{}\x1b[0m{}", &note[..start], &note[start..end], &note[end..]);
-        print!("\x1b[?25l\x1b[H\x1b[J{}", note.replace('\n', "\r\n"));
+        let (start, end) = self.file.selected();
+        let file = &self.file.value;
+        let file = format!("{}\x1b[7m{}\x1b[0m{}", &file[..start], &file[start..end], &file[end..]);
+        print!("\x1b[?25l\x1b[H\x1b[J{}", file.replace('\n', "\r\n"));
         if self.opened {
             draw_at(0, 6, &format!("┌─ Find and Replace {}┐", "─".repeat(35)));
             for row in 7..11 {
@@ -177,8 +177,8 @@ impl App {
         } else {
             draw_at(0, 6, "Ctrl+F: Find and Replace");
         }
-        let cursor = if self.focus == "note" {
-            Some(self.note.position(self.note.caret))
+        let cursor = if self.focus == "file" {
+            Some(self.file.position(self.file.caret))
         } else {
             let field = self.fields.iter().position(|field| field.key == self.focus);
             field.map(|i| (7 + i, 16 + self.fields[i].caret))
@@ -195,17 +195,17 @@ impl App {
 
     fn move_to(&mut self, key: &str) {
         let found = TAB_ORDER.into_iter().find(|other| *other == key);
-        self.focus = found.unwrap_or("note");
+        self.focus = found.unwrap_or("file");
     }
 
     fn click(&mut self, key: &str) {
         match key {
             "next" => self.status = self.find_next(),
             "replace" => {
-                let (start, end) = self.note.selected();
+                let (start, end) = self.file.selected();
                 let [find, replacement] = &self.fields;
-                if start < end && self.note.value[start..end] == find.value {
-                    self.note.replace_selection(&replacement.value);
+                if start < end && self.file.value[start..end] == find.value {
+                    self.file.replace_selection(&replacement.value);
                     self.status = format!("Replaced. {}", self.find_next());
                 } else {
                     self.status = self.find_next();
@@ -213,27 +213,27 @@ impl App {
             }
             "close" => {
                 self.opened = false;
-                self.move_to("note");
+                self.move_to("file");
             }
             _ => {}
         }
     }
 
-    /// Selects the next match in the note, and returns what to say about it.
+    /// Selects the next match in the file, and returns what to say about it.
     fn find_next(&mut self) -> String {
         let text = &self.fields[0].value;
-        let note = &self.note.value;
-        let (_, from) = self.note.selected();
-        let next = note[from..].find(text).map(|i| from + i);
-        let found = next.or_else(|| note.find(text)); // from the top again
+        let file = &self.file.value;
+        let (_, from) = self.file.selected();
+        let next = file[from..].find(text).map(|i| from + i);
+        let found = next.or_else(|| file.find(text)); // from the top again
         let Some(start) = found.filter(|_| !text.is_empty()) else {
             return "No matches".into();
         };
-        let (row, _) = self.note.position(start);
-        let line = note.split('\n').nth(row).unwrap_or_default();
+        let (row, _) = self.file.position(start);
+        let line = file.split('\n').nth(row).unwrap_or_default();
         let message = format!("Line {}: {line}", row + 1);
-        self.note.anchor = start;
-        self.note.caret = start + text.len();
+        self.file.anchor = start;
+        self.file.caret = start + text.len();
         message
     }
 
@@ -251,7 +251,7 @@ impl App {
                 let i = TAB_ORDER.iter().position(|other| *other == self.focus).unwrap_or(0);
                 self.move_to(TAB_ORDER[(i + step) % TAB_ORDER.len()]);
             }
-            _ if self.focus == "note" => self.note.edit(key),
+            _ if self.focus == "file" => self.file.edit(key),
             // Escape
             "\x1b" => self.click("close"),
             _ => {
@@ -286,11 +286,11 @@ fn main() -> io::Result<()> {
     enable_raw_mode()?;
     print!("\x1b[?1049h"); // the alternate screen
     io::stdout().flush()?;
-    let client = Client::start("notes");
+    let client = Client::start("editor");
     let mut app = App {
         opened: false,
-        focus: "note",
-        note: Field::new("note", "Note", NOTE),
+        focus: "file",
+        file: Field::new("file", "config.ini", FILE),
         fields: [Field::new("find", "Find", ""), Field::new("replacement", "Replace with", "")],
         status: String::new(),
     };

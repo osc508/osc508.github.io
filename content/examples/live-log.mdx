@@ -1,0 +1,34 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Live Log";
+export const description = "A log of a deploy that announces each new line in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+
+# Live Log Example
+
+This log of a deploy follows the [live region pattern](/patterns/live-region/).
+This example illustrates a log whose new lines are read out while the focus stays on a button.
+
+## Demo Video
+
+<Demos example="live-log" />
+
+## Announcing One Line At A Time
+
+The log isn't a live region. When a line is added, the program adds it to the log and also sends it as a polite announcement. In tests with a log whose `live` property was `polite`, screen readers went back to its first line every time that something was added.
+
+The lines stay in the log, so the user can go back to one that they missed.
+
+## Example Code
+
+<Code example="live-log" />
+
+## Example OSC 508 Accessibility Tree
+
+In the deploy example above, when the second step is done, the OSC 508 accessibility tree sent from the program to the terminal looks like this. Along with it, the program sends the announcement "All 48 tests passed".
+
+```tree
+button "Deploy", focused
+log "Progress"
+  text "Built in 12 seconds"
+  text "All 48 tests passed"
+```

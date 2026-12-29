@@ -1,11 +1,11 @@
 import { Code, Demos } from "../../components/example.jsx";
 
 export const title = "Modal Dialog";
-export const description = "A dialog with a form for a delivery address in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+export const description = "A dialog with a form for a database connection in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
 
 # Modal Dialog Example
 
-This modal dialog for adding a delivery address follows the [dialog pattern](/patterns/dialog/).
+This modal dialog for adding a database connection follows the [dialog pattern](/patterns/dialog/).
 This example illustrates a dialog with a form in it.
 
 ## Demo Video
@@ -26,25 +26,25 @@ An [example of a non-modal dialog](/examples/non-modal-dialog/) is also availabl
 
 ## Example OSC 508 Accessibility Tree
 
-When the user has typed a street and moved on to the city, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+When the user has typed a host and moved on to the port, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
 
 ```tree
-group "Checkout"
-  dialog "Add Delivery Address"
-    textbox "Street"
-      value "1 Main St"
-    textbox "City", focused
+group "Database client"
+  dialog "Add Connection"
+    textbox "Host"
+      value "localhost"
+    textbox "Port", focused
       value "", caret at 0
-    textbox "State"
+    textbox "User"
       value ""
-    textbox "Zip"
+    textbox "Database"
       value ""
-    textbox "Special instructions"
+    textbox "Certificate"
       value ""
-      described by text "For example, gate code or other information to help the driver find you"
-    text "For example, gate code or other information to help the driver find you"
+      described by text "For example, /etc/db.pem. Leave it empty to connect without encryption"
+    text "For example, /etc/db.pem. Leave it empty to connect without encryption"
     status ""
-    button "Verify Address"
+    button "Test Connection"
     button "Add"
     button "Cancel"
 ```

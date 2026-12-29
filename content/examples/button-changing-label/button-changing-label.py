@@ -5,26 +5,26 @@ import tty
 
 from osc508 import Bounds, Client, Element, Tree
 
-playing = False
+running = False
 
 
 # Describes the screen to screen readers. Runs after every frame.
 def describe():
     button = Element(
         "button",
-        key="play",  # stays the same when the label changes
+        key="server",  # stays the same when the label changes
         label=label(),
         actions=["click"],
         bounds=Bounds(0, 0, len(label()) + 4, 1),
     )
     return Tree(
-        Element("group", key="root", label="Player", children=[button]),
-        focus="play",
+        Element("group", key="root", label="Dev server", children=[button]),
+        focus="server",
     )
 
 
 def label():
-    return "Pause" if playing else "Play"
+    return "Stop server" if running else "Start server"
 
 
 def draw():
@@ -34,8 +34,8 @@ def draw():
 
 
 def press():
-    global playing
-    playing = not playing
+    global running
+    running = not running
 
 
 def write(data):
@@ -47,7 +47,7 @@ def read():
     return os.read(0, 4096).decode(errors="replace")
 
 
-client = Client("player", write, on_action=lambda action: press())
+client = Client("server", write, on_action=lambda action: press())
 
 terminal = termios.tcgetattr(0)
 tty.setraw(0)

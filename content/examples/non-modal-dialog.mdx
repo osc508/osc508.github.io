@@ -5,7 +5,7 @@ export const description = "A find and replace dialog that leaves the text behin
 
 # Non-Modal Dialog Example
 
-This non-modal dialog for finding and replacing text in a note follows the [dialog pattern](/patterns/dialog/).
+This non-modal dialog for finding and replacing text in a config file follows the [dialog pattern](/patterns/dialog/).
 This example illustrates a dialog that stays open while the user works on what's behind it.
 
 ## Demo Video
@@ -22,7 +22,7 @@ An [example of a modal dialog](/examples/modal-dialog/) is also available.
 
 ## Announcing Changes Behind The Dialog
 
-"Find Next" selects a match in the note, but the focus stays on the button. Screen readers follow the focus, so the user wouldn't hear what was found. This example puts the line with the match in a `status` inside the dialog, which is announced without moving the focus.
+"Find Next" selects a match in the file, but the focus stays on the button. Screen readers follow the focus, so the user wouldn't hear what was found. This example puts the line with the match in a `status` inside the dialog, which is announced without moving the focus.
 
 ## Example Code
 
@@ -33,19 +33,19 @@ An [example of a modal dialog](/examples/modal-dialog/) is also available.
 When the user has pressed "Find Next", the OSC 508 accessibility tree sent from the program to the terminal looks like this.
 
 ```tree
-group "Notes"
-  textbox "Note"
-    value "Boil the potatoes in the stock."
-          "Fry the leeks in butter."
-          "Add the leeks to the stock."
-          "Serve with bread."
-    selected "leeks" on line 2
+group "Editor"
+  textbox "config.ini"
+    value "theme = dark"
+          "editor = vim"
+          "diff = vim"
+          "pager = less"
+    selected "vim" on line 2
   dialog "Find and Replace"
     textbox "Find"
-      value "leeks"
+      value "vim"
     textbox "Replace with"
-      value "onions"
-    status "Line 2: Fry the leeks in butter."
+      value "helix"
+    status "Line 2: editor = vim"
     button "Find Next", focused
     button "Replace"
     button "Close"

@@ -1,11 +1,11 @@
 import { Code, Demos } from "../../components/example.jsx";
 
 export const title = "Editable Combobox With List Autocomplete";
-export const description = "A combobox for choosing a fruit in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
+export const description = "A combobox for finding a file in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python and C.";
 
 # Editable Combobox With List Autocomplete Example
 
-This combobox for choosing the name of a fruit follows the [combobox pattern](/patterns/combobox/).
+This combobox for finding a file by its name follows the [combobox pattern](/patterns/combobox/).
 This example illustrates the autocomplete behavior known as list autocomplete with manual selection.
 
 ## Demo Video
@@ -18,16 +18,16 @@ This example illustrates the autocomplete behavior known as list autocomplete wi
 
 ## Example OSC 508 Accessibility Tree
 
-In the fruit picker example above, when the user has typed `b`, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+In the file finder example above, when the user has typed `l`, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
 
 ```tree
-combobox "Fruit", focused
-  value "b", caret at 1, expanded
-  controls listbox "Fruit"
-  active option "Banana"
+combobox "File", focused
+  value "l", caret at 1, expanded
+  controls listbox "File"
+  active option "login.css"
 status "3 matches"
-listbox "Fruit"
-  option "Banana", 1 of 3, selected
-  option "Blackberry", 2 of 3
-  option "Blueberry", 3 of 3
+listbox "File"
+  option "login.css", 1 of 3, selected
+  option "login.test.ts", 2 of 3
+  option "login.ts", 3 of 3
 ```
