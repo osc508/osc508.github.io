@@ -12,7 +12,7 @@ The terminal's messages arrive mixed in with key presses. They tell the client w
 - `offset`: Where in `input` the bytes that your program read start.
 - `length`: How many bytes that is.
 :::
-:::python
+:::python ruby
 - `data`: What your program read. It can be split anywhere, even in the middle of a message.
 :::
 :::c
@@ -22,7 +22,7 @@ The terminal's messages arrive mixed in with key presses. They tell the client w
 
 ## Returns
 
-:::rust go typescript dotnet java
+:::rust go typescript dotnet java ruby
 `true` if the input was nothing but whole messages for the client, so you can skip it. Otherwise `false`, and you handle the input as usual.
 :::
 :::python
@@ -48,7 +48,7 @@ An {type.input}:
 :::go typescript c
 - The callbacks in the {type.options} are called before this returns.
 :::
-:::python
+:::python ruby
 - The callbacks you gave {new} are called before this returns.
 :::
 :::dotnet
@@ -60,11 +60,16 @@ An {type.input}:
 - The callbacks you set on the {type.client} are called before this returns.
 - If your program uses Lanterna, Lanterna reads the terminal itself. The [library's README](https://github.com/osc508/java#with-lanterna) explains how to get the terminal's messages from it.
 :::
+:::ruby
+- It takes bytes in any encoding, so pass on what `readpartial` gives you as it is.
+- With the tty-reader gem, pass on what `TTY::Reader#read_keypress` returns. It gives you each of the terminal's messages whole.
+- RatatuiRuby 1.5.2 reads the terminal itself, and loses key presses after one of the terminal's messages. Don't call {start} in a program that uses its `poll_event`.
+:::
 - When a message and a key press arrive in the same read, it counts as something to handle. Your own input handling then sees the message too, so it has to ignore escape sequences that it doesn't know.
 :::rust
 - crossterm drops the terminal's messages before your program sees them. Our [patched version](https://github.com/osc508/crossterm/tree/osc508) passes them on as `Event::Sequence`.
 :::
-:::go typescript python dotnet java
+:::go typescript python dotnet java ruby
 - Keep calling it while {suspend} or {close} is waiting, because that's how they find out that the terminal has finished.
 :::
 

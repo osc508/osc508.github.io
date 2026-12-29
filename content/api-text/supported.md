@@ -2,7 +2,7 @@ Says whether the terminal supports OSC 508.
 
 You rarely need it. To decide whether to build a tree, check {wanted} instead, which is only true when the terminal supports the protocol and something is reading trees.
 
-:::go typescript python dotnet java rust c
+:::go typescript python dotnet java ruby rust c
 ## Returns
 :::
 
@@ -21,6 +21,9 @@ You rarely need it. To decide whether to build a tree, check {wanted} instead, w
 :::
 :::dotnet java
 `true` if it does, `false` if it doesn't, or `null` if it hasn't answered yet.
+:::
+:::ruby
+`true` if it does, `false` if it doesn't, or `nil` if it hasn't answered yet.
 :::
 :::c
 1 if it does, 0 if it doesn't, or -1 if it hasn't answered yet.

@@ -8,7 +8,15 @@ Its `code` says which problem it is:
 - `too-many-nodes`: the tree has more elements than the terminal takes. Every terminal takes at least 2000.
 - `too-large`: the update is larger than the terminal takes. Every terminal takes at least 256 KiB.
 :::
-:::typescript python dotnet java
+:::ruby
+Its `code` says which problem it is:
+
+- `:too_deep`: elements are nested more than 64 levels deep.
+- `:too_many_children`: one element has more than 2000 children.
+- `:too_many_nodes`: the tree has more elements than the terminal takes. Every terminal takes at least 2000.
+- `:too_large`: the update is larger than the terminal takes. Every terminal takes at least 256 KiB.
+:::
+:::typescript python dotnet java ruby
 {publish} returns it. If it stopped your program instead, that would happen only to people whose assistive technology reads the tree.
 :::
 :::rust go

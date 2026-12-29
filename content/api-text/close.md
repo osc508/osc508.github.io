@@ -1,4 +1,4 @@
-:::go typescript python dotnet java
+:::go typescript python dotnet java ruby
 Ends the session for good. Call it before your program exits, while the terminal is still in raw mode.
 :::
 :::c
@@ -22,6 +22,11 @@ The terminal stops showing your program's tree. Without this, its last messages 
 
 - `timeout`: How long to wait for the terminal's last messages. A second if you leave it out. With `Duration.ZERO`, it doesn't wait.
 :::
+:::ruby
+## Parameters
+
+- `timeout`: How many seconds to wait for the terminal's last messages. 1 if you leave it out. With 0, it doesn't wait.
+:::
 
 ## Returns
 
@@ -34,7 +39,7 @@ A promise that resolves once the terminal has sent its last messages, or after a
 :::python
 `True` if the terminal has sent its last messages, or `False` if the time ran out first.
 :::
-:::dotnet
+:::dotnet ruby
 `true` if the terminal has sent its last messages, or `false` if the time ran out first.
 :::
 :::java
@@ -63,6 +68,10 @@ With a `timeout`, `true` if the terminal has sent its last messages, or `false` 
 :::java
 - The terminal's last messages arrive through {feed}, so keep passing input to it from another thread. If your program reads its input on the same thread, pass `Duration.ZERO`, and then keep reading input until {drained} is true.
 - A `try` statement with the client as its resource closes it too. It waits for up to a second.
+:::
+:::ruby
+- The terminal's last messages arrive through {feed}, so keep passing input to it from another thread. If your program reads its input on the same thread, pass a `timeout` of 0, and then keep reading input until {drained} is true.
+- Don't call it from a signal handler, because Ruby doesn't allow locks there. Set a flag in the handler, and call this from your main loop.
 :::
 :::c
 - It reads the terminal itself while it waits, and drops what it reads, so make sure that nothing else is reading the terminal's input at the time.

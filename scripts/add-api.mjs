@@ -40,6 +40,7 @@ try {
     python: () => run("python3", [extract("python.py"), source]),
     dotnet: () => run("dotnet", ["run", extract("dotnet.cs"), source]),
     java: () => run(process.env.JAVA ?? "java", [extract("javadoc.java"), source]),
+    ruby: () => run(process.env.RUBY ?? "ruby", [extract("ruby.rb"), source]),
     c: () => run("node", [extract("c.mjs"), source]),
   }[lang]());
   for (const i of items) { i.concept = concept(lang, i); i.slug = slug(i); i.members = (i.members ?? []).filter((m) => m.doc !== "private"); }
@@ -73,7 +74,7 @@ try {
     // The overview has the first sentence.
     const lead = (full ? own(readFileSync(text, "utf8"), item) : item.doc).trim().split("\n\n")[0].replace(/\s+/g, " ");
     const first = (lead.match(/^.*?[.:](?= [A-Z]|$)/)?.[0] ?? lead).replace(/:$/, ".");
-    return { slug: item.slug, name: item.name, short: item.owner === "Client" && item.name !== "New" ? item.name.replace(/^Client(\.|::)/, "") : item.name, group: group(item), concept: item.concept,
+    return { slug: item.slug, name: item.name, short: item.owner === "Client" && item.name !== "New" ? item.name.replace(/^Client(\.|::|#)/, "") : item.name, group: group(item), concept: item.concept,
       signature: item.sig, summary: full ? first : item.doc ? comment(first, item) : "", source: `https://github.com/osc508/${lang}/blob/${ref}/${item.file}#L${item.line}` };
   });
   writeFileSync(join(out, "index.json"), JSON.stringify(index, null, 2) + "\n");
@@ -86,7 +87,7 @@ try {
   function link(item, self) { return item === self ? `\`${item.name}\`` : `[\`${item.name}\`](${item.slug}.md)`; }
   function named(name, self) {
     const n = name.replace(/^(osc508::|crate::)/, "");
-    return items.find((i) => i.name === n) ?? items.find((i) => self && i.owner && i.owner === (self.owner ?? self.name) && i.name.replace(/^.*(\.|::)/, "") === n);
+    return items.find((i) => i.name === n) ?? items.find((i) => self && i.owner && i.owner === (self.owner ?? self.name) && i.name.replace(/^.*(\.|::|#)/, "") === n);
   }
   // A shared text, with only what applies to this language, and with its names for things.
   function own(text, self) {

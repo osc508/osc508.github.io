@@ -24,14 +24,14 @@ Leave out what the other fields say. With "Save button", people hear "button" tw
 
 What the element holds: the text that's in a text field, or the text of a document.
 
-:::rust go typescript python dotnet java
+:::rust go typescript python dotnet java ruby
 For a number, such as a slider's, use `{.num}` instead.
 :::
 :::c
 For a number, such as a slider's, use {set-number} instead.
 :::
 
-:::rust typescript python dotnet java
+:::rust typescript python dotnet java ruby
 Give a text field a value even when it's empty. That's how the terminal can tell an empty field from an element that has no value. It matters most for a `combobox`, because one with no value and no `{.selection}` is taken for a menu that people can't type in.
 :::
 :::go
@@ -66,6 +66,9 @@ Actions of your own go in `{.custom-actions}`. `ActionName.Custom` is ignored he
 :::java
 Actions of your own go in `{.custom-actions}`. `ActionName.CUSTOM` is ignored here.
 :::
+:::ruby
+Actions of your own go in `{.custom-actions}`. `:custom` is ignored here.
+:::
 :::typescript
 Actions of your own go in `{.custom-actions}`.
 :::
@@ -87,6 +90,9 @@ Combine them with `|`, as in `OSC508_ACTION_CLICK | OSC508_ACTION_FOCUS`. Action
 :::
 :::java
 `ActionName.SET_VALUE` and `ActionName.SET_SELECTION` work only if you turn on `textActions` on the {type.client}.
+:::
+:::ruby
+`:set_value` and `:set_selection` work only if you turn on `text_actions` in {new}.
 :::
 :::c
 `OSC508_ACTION_SET_VALUE` and `OSC508_ACTION_SET_SELECTION` work only if you turn on `text_actions` in the {type.options}.
@@ -114,6 +120,9 @@ For something that can be selected but isn't, say so with a false value. `None` 
 :::dotnet java
 For something that can be selected but isn't, use `false`. `null` means that it can't be selected at all.
 :::
+:::ruby
+For something that can be selected but isn't, use `false`. `nil` means that it can't be selected at all.
+:::
 :::go
 For something that can be selected but isn't, use `False`. `Unset` means that it can't be selected at all. {bool} makes either from a `bool`.
 :::
@@ -137,6 +146,9 @@ Whether a checkbox, a switch, a radio button or a menu item is checked. It can a
 :::java
 `null` means that it can't be checked at all. A `boolean` works here, and `Checked.MIXED` is for the third state. See {type.checked}.
 :::
+:::ruby
+`nil` means that it can't be checked at all. `:mixed` is for the third state.
+:::
 :::go
 `Unset` means that it can't be checked at all. This is the only field that takes `Mixed`.
 :::
@@ -157,6 +169,9 @@ Whether it's open, for something that opens and closes, such as a folder in a tr
 :::dotnet java
 `null` means that it doesn't open or close.
 :::
+:::ruby
+`nil` means that it doesn't open or close.
+:::
 :::go
 `Unset` means that it doesn't open or close.
 :::
@@ -176,6 +191,9 @@ Whether a toggle button is on, such as one for bold text.
 :::
 :::dotnet java
 `null` means that it's an ordinary button.
+:::
+:::ruby
+`nil` means that it's an ordinary button.
 :::
 :::go
 `Unset` means that it's an ordinary button.
@@ -228,6 +246,9 @@ The value of something that's a number, such as a slider, a progress bar or a sp
 :::
 :::dotnet java
 `null` leaves it out, for progress that can't be measured.
+:::
+:::ruby
+`nil` leaves it out, for progress that can't be measured.
 :::
 :::go
 It's a pointer, because 0 is a number like any other. `nil` leaves it out, for progress that can't be measured.

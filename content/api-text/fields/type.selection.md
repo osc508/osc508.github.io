@@ -17,6 +17,9 @@ It's counted in Unicode code points from 0, which isn't how .NET strings count. 
 :::java
 It's counted in Unicode code points from 0, which isn't how Java strings count. {code-point-offset} converts from indexes in a string.
 :::
+:::ruby
+It's counted in characters from 0, as Ruby's own string indexes are.
+:::
 
 ## focus
 

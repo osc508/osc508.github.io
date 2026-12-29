@@ -20,6 +20,9 @@ If the message is on screen, don't use this. Put it in the tree as an element wi
 :::java
 - `priority`: `Priority.POLITE` waits until the screen reader has finished speaking, and is what you get if you leave it out. `Priority.ASSERTIVE` interrupts it, so save that for what can't wait. See {type.priority}.
 :::
+:::ruby
+- `priority`: `:polite` waits until the screen reader has finished speaking, and is what you get if you leave it out. `:assertive` interrupts it, so save that for what can't wait. See {type.priority}.
+:::
 :::c
 - `priority`: `OSC508_PRIORITY_POLITE` waits until the screen reader has finished speaking. `OSC508_PRIORITY_ASSERTIVE` interrupts it, so save that for what can't wait. See {type.priority}.
 :::

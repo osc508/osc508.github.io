@@ -1,6 +1,6 @@
 Says whether the terminal has answered everything that the client asked it.
 
-:::python
+:::python ruby
 You need it if your program reads its input on the same thread that calls {suspend} or {close}. Call those with a `timeout` of 0, and then keep passing input to {feed} until this is true. After that, none of the terminal's messages can end up in the program that uses the terminal next.
 :::
 :::dotnet

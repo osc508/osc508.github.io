@@ -8,9 +8,9 @@ import { latest } from "../lib/versions.mjs";
 import { Copy } from "./copy.jsx";
 import { Tabs } from "./tabs.jsx";
 
-const languages = [["Python", "py"], ["Rust", "rs"], ["Go", "go"], ["TypeScript", "ts"], ["C#", "cs"], ["Java", "java"], ["C", "c"]];
+const languages = [["Python", "py"], ["Rust", "rs"], ["Go", "go"], ["TypeScript", "ts"], ["C#", "cs"], ["Java", "java"], ["Ruby", "rb"], ["C", "c"]];
 
-const names = { sh: "Shell", tree: "Accessibility tree", toml: "TOML", c: "C", json: "JSON", go: "Go", rust: "Rust", typescript: "TypeScript", python: "Python", csharp: "C#", java: "Java", kotlin: "Kotlin", xml: "XML" };
+const names = { sh: "Shell", tree: "Accessibility tree", toml: "TOML", c: "C", json: "JSON", go: "Go", rust: "Rust", typescript: "TypeScript", python: "Python", csharp: "C#", java: "Java", ruby: "Ruby", kotlin: "Kotlin", xml: "XML" };
 
 const themes = { light: lightstar, dark: darkstar };
 const plain = lightstar.colors["editor.foreground"];

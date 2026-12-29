@@ -1,0 +1,45 @@
+import { Program } from "../../components/example.jsx";
+import { ReferenceLink } from "../../components/reference.jsx";
+
+export const title = "Ruby Library";
+export const description = "How to install the OSC 508 library for Ruby and use it to make a terminal program accessible.";
+
+# Ruby OSC 508 Library
+
+This library adds OSC 508 support to terminal programs written in Ruby.
+
+You need Ruby 3.2 or later. The library has no dependencies, and works with any program that reads the terminal's input itself or with the tty-reader gem. It doesn't work with RatatuiRuby yet, because RatatuiRuby loses key presses after one of the terminal's messages.
+
+## Installation
+
+With RubyGems:
+
+```sh
+gem install osc508
+```
+
+With Bundler:
+
+```sh
+bundle add osc508
+```
+
+## Example
+
+This is a whole program with a button that starts and stops a dev server, from the [Button With Changing Label example](/examples/button-changing-label/).
+
+<Program example="button-changing-label" extension="rb" />
+
+To run it on Linux or macOS, save it as `button.rb`:
+
+```sh
+ruby button.rb
+```
+
+Press Space or Enter to press the button, and Ctrl+C to leave. To hear it with a screen reader, run it in a terminal that supports OSC 508, such as [Ectoplasm](/downloads/ectoplasm/).
+
+There are more programs in Ruby in the examples for each of the [patterns](/patterns/).
+
+## API Reference
+
+Every function and type is described in the <ReferenceLink lang="ruby" />.

@@ -7,13 +7,13 @@ The key of the element to act on. It's always one that was in the last tree you 
 :::rust
 What to do to it, with what it takes to do it, such as the new text. It's always something that the element listed. See {type.actionkind}.
 :::
-:::go typescript python dotnet java c
+:::go typescript python dotnet java ruby c
 What to do to it. It's always something that the element listed. See {type.actionname}.
 :::
 
 ## num
 
-:::rust go python dotnet java
+:::rust go python dotnet java ruby
 The number to change the element to, when someone sets the value of something with a number, such as a slider.
 :::
 :::c

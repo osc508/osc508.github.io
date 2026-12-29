@@ -12,7 +12,7 @@ Whether the tree takes the place of the terminal's own text or adds to it. Repla
 
 ## region, region-rows
 
-:::rust go typescript python dotnet java
+:::rust go typescript python dotnet java ruby
 The part of the screen that your program draws in, if it doesn't fill the screen. {type.bounds} are counted from its top row. See {type.region}.
 :::
 :::c
