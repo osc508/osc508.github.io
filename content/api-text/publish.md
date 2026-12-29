@@ -21,6 +21,9 @@ Give it the whole tree each time. The library works out what's different from th
 :::python
 `None` if the tree was sent, or if there was nothing to send. Otherwise, a {type.error} says why it couldn't be sent. It's returned rather than raised, because raising would stop the program only for people whose assistive technology reads the tree.
 :::
+:::dotnet
+`null` if the tree was sent, or if there was nothing to send. Otherwise, a {type.error} says why it couldn't be sent. It's returned rather than thrown, because throwing would stop the program only for people whose assistive technology reads the tree.
+:::
 :::c
 `OSC508_OK` if the tree was sent, or if there was nothing to send. Otherwise, the {type.error} says why it couldn't be sent, and {strerror} puts that in words.
 :::
@@ -63,6 +66,16 @@ If the `write` function you gave the client throws, that error isn't caught.
 :::python
 If the `write` function you gave the client raises an exception, it isn't caught.
 :::
+:::dotnet
+The error's `Code` is one of these:
+
+- `TooDeep`: elements are nested more than 64 levels deep.
+- `TooManyChildren`: one element has more than 2000 children.
+- `TooManyNodes`: the tree has more elements than the terminal takes. Every terminal takes at least 2000.
+- `TooLarge`: the update is larger than the terminal takes. Every terminal takes at least 256 KiB.
+
+If the `write` function you gave the client throws, that exception isn't caught.
+:::
 :::c
 - `OSC508_ERR_NO_ROOT`: the tree has no elements.
 - `OSC508_ERR_TOO_DEEP`: elements are nested more than 64 levels deep.
@@ -83,7 +96,7 @@ If one of your lists is long enough to reach a limit, include only the items on 
 :::go
 - You can call it from any goroutine. If the terminal is slow to read, it waits, as drawing does.
 :::
-:::python
+:::python dotnet
 - You can call it from any thread.
 :::
 :::c

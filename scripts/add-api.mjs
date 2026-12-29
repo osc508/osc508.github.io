@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { LANGS, EXT, concept, group, slug } from "./api/names.mjs";
+import { LANGS, EXT, code as marked, concept, group, slug } from "./api/names.mjs";
 
 const here = resolve(import.meta.dirname, "..");
 const [lang, version, ...flags] = process.argv.slice(2);
@@ -38,6 +38,7 @@ try {
     go: () => run(process.env.GO ?? "go", ["run", extract("go.go"), source]),
     typescript: () => run("node", [extract("typescript.mjs"), source, join(here, "node_modules/typescript/lib/typescript.js")]),
     python: () => run("python3", [extract("python.py"), source]),
+    dotnet: () => run("dotnet", ["run", extract("dotnet.cs"), source]),
     c: () => run("node", [extract("c.mjs"), source]),
   }[lang]());
   for (const i of items) { i.concept = concept(lang, i); i.slug = slug(i); i.members = (i.members ?? []).filter((m) => m.doc !== "private"); }
@@ -54,17 +55,17 @@ try {
     if (!full && !item.doc) missing.push(item.name);
     const fields = shared ? fieldTexts(item) : new Map();
     const parts = [`# \`${item.name}\``];
-    if (item.sig) parts.push("```" + lang + "\n" + item.sig + "\n```");
+    if (item.sig) parts.push("```" + marked(lang) + "\n" + item.sig + "\n```");
     parts.push(full ? own(readFileSync(text, "utf8"), item) : item.doc ? comment(item.doc, item) : "_Not described yet._");
     if (item.members.length) {
       const values = item.members.every((m) => /^[A-Z]/.test(m.name) && / = |^\w+(\(\w+\))?$/.test(m.sig));
-      parts.push(values ? "## Values" : "## Fields");
+      parts.push(values ? "## Values" : lang === "dotnet" ? "## Properties" : "## Fields");
       for (const m of item.members) {
         if (values && !m.doc) { parts.push(`- \`${m.sig}\``); continue; }
         if (values) { parts.push(`- \`${m.sig}\`: ${comment(m.doc, item).replace(/\s+/g, " ")}`); continue; }
         const field = fields.get(m.name);
         if (!field && !m.doc) missing.push(`${item.name}.${m.name}`);
-        parts.push(`### \`${m.name}\``, "```" + lang + "\n" + m.sig + "\n```", field ?? (m.doc ? comment(m.doc, item) : "_Not described yet._"));
+        parts.push(`### \`${m.name}\``, "```" + marked(lang) + "\n" + m.sig + "\n```", field ?? (m.doc ? comment(m.doc, item) : "_Not described yet._"));
       }
     }
     writeFileSync(join(out, `${item.slug}.md`), tidy(parts) + "\n");
@@ -98,7 +99,7 @@ try {
     }
     return kept.join("\n")
       .replace(/^(\{[a-z.-]+\}(?:, )?)+$/gm, (l) => l.split(", ").filter((n) => items.some((i) => `{${i.concept}}` === n)).join(", "))
-      .replace(/^@example$/m, () => "```" + lang + "\n" + example(self.concept) + "\n```")
+      .replace(/^@example$/m, () => "```" + marked(lang) + "\n" + example(self.concept) + "\n```")
       .replace(/^(`[^`]+`)\n: (.*)$/gm, "- $1: $2")
       .replace(/\{([a-z][\w.-]*)\}/g, (_, c) => { const i = items.find((i) => i.concept === c); if (!i) throw new Error(`${LANGS[lang]} has nothing called ${c}`); return link(i, self); });
   }

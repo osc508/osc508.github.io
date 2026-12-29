@@ -4,7 +4,7 @@ The terminal's messages arrive mixed in with key presses. They tell the client w
 
 ## Parameters
 
-:::rust go typescript
+:::rust go typescript dotnet
 - `input`: What your program read. It can be split anywhere, even in the middle of a message.
 :::
 :::python
@@ -17,7 +17,7 @@ The terminal's messages arrive mixed in with key presses. They tell the client w
 
 ## Returns
 
-:::rust go typescript
+:::rust go typescript dotnet
 `true` if the input was nothing but whole messages for the client, so you can skip it. Otherwise `false`, and you handle the input as usual.
 :::
 :::python
@@ -46,11 +46,16 @@ An {type.input}:
 :::python
 - The callbacks you gave {new} are called before this returns.
 :::
+:::dotnet
+- The callbacks you set on the {type.client} are called before this returns.
+- `Console.ReadKey` gives you the terminal's messages one character at a time. Pass on each character, as in the example.
+- If your program reads bytes from standard input, pass them on as they are.
+:::
 - When a message and a key press arrive in the same read, it counts as something to handle. Your own input handling then sees the message too, so it has to ignore escape sequences that it doesn't know.
 :::rust
 - crossterm drops the terminal's messages before your program sees them. Our [patched version](https://github.com/osc508/crossterm/tree/osc508) passes them on as `Event::Sequence`.
 :::
-:::go typescript python
+:::go typescript python dotnet
 - Keep calling it while {suspend} or {close} is waiting, because that's how they find out that the terminal has finished.
 :::
 

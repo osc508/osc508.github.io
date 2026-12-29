@@ -1,5 +1,6 @@
 // A library's API reference: the overview of a version, and the page of each function and type in it.
 import { LANGS, counterparts, groups, history, overviewTitle, page, pages, summary, url, versionAt, versions } from "../lib/api.mjs";
+import { code } from "../scripts/api/names.mjs";
 import { CodeBlock } from "./example.jsx";
 import { Frame } from "./frame.jsx";
 import { Versions } from "./versions.jsx";
@@ -32,7 +33,7 @@ export function Reference({ lang, at, slug }) {
           <>
             <h2 id="history">History</h2>
             <dl>{history(lang, version, self.name).map(({ version: v, was }) => (
-              <div key={v}><dt>{v}</dt><dd>{was === undefined ? "Added." : <><p>Changed from:</p><CodeBlock code={was} lang={lang} /></>}</dd></div>
+              <div key={v}><dt>{v}</dt><dd>{was === undefined ? "Added." : <><p>Changed from:</p><CodeBlock code={was} lang={code(lang)} /></>}</dd></div>
             ))}</dl>
             <h2 id="source-code">Source code</h2>
             <p><a href={self.source}>{place(self.source)}</a></p>

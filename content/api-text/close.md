@@ -1,4 +1,4 @@
-:::go typescript python
+:::go typescript python dotnet
 Ends the session for good. Call it before your program exits, while the terminal is still in raw mode.
 :::
 :::c
@@ -12,6 +12,11 @@ The terminal stops showing your program's tree. Without this, its last messages 
 
 - `timeout`: How many seconds to wait for the terminal's last messages. 1 if you leave it out. With 0, it doesn't wait.
 :::
+:::dotnet
+## Parameters
+
+- `timeout`: How long to wait for the terminal's last messages. A second if you leave it out. With `TimeSpan.Zero`, it doesn't wait.
+:::
 
 ## Returns
 
@@ -23,6 +28,9 @@ A promise that resolves once the terminal has sent its last messages, or after a
 :::
 :::python
 `True` if the terminal has sent its last messages, or `False` if the time ran out first.
+:::
+:::dotnet
+`true` if the terminal has sent its last messages, or `false` if the time ran out first.
 :::
 
 ## Example
@@ -39,6 +47,10 @@ A promise that resolves once the terminal has sent its last messages, or after a
 :::
 :::python
 - The terminal's last messages arrive through {feed}, so keep passing input to it from another thread. If your program reads its input on the same thread, pass a `timeout` of 0, and then keep reading input until {drained} is true.
+:::
+:::dotnet
+- The terminal's last messages arrive through {feed}, so keep passing input to it from another thread. If your program reads its input on the same thread, pass `TimeSpan.Zero`, and then keep reading input until {drained} is true.
+- `Dispose` does the same, so a `using` declaration closes the client too. It waits for up to a second.
 :::
 :::c
 - It reads the terminal itself while it waits, and drops what it reads, so make sure that nothing else is reading the terminal's input at the time.

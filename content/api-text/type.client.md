@@ -15,6 +15,13 @@ Make one when your program starts, and use the same one until it exits.
 4. Call {suspend} before another program uses the terminal, and {resume} afterwards.
 5. Drop it before your program exits. That ends the session, as {suspend} does.
 :::
+:::dotnet
+1. Make it with {new}, set the callbacks below that you need, and call {start} once the terminal is ready.
+2. Pass everything your program reads from the terminal to {feed}.
+3. After each frame, call {publish} if {wanted} is true.
+4. Call {suspend} before another program uses the terminal, and {resume} afterwards.
+5. Call {close} before your program exits.
+:::
 :::go typescript python
 1. Make it with {new}, and call {start} once the terminal is in raw mode.
 2. Pass everything your program reads from the terminal to {feed}.
@@ -36,6 +43,6 @@ You can call its methods from any goroutine. {suspend} and {close} are the only 
 :::typescript
 Its callbacks run while {feed} is running, so they have finished by the time it returns.
 :::
-:::python
+:::python dotnet
 You can call its methods from any thread. Callbacks run on the thread that called {feed}.
 :::

@@ -42,4 +42,4 @@ Tag it in its own repository, and with that repository checked out beside this o
 npm run add-api go 0.2.1
 ```
 
-That adds its API reference and makes it the latest, so `/latest/` shows it and the version before it gets `noindex`. With `-- --strict` it fails if anything public isn't described. Rust needs a Rust toolchain, Go needs Go and Python needs Python 3.
+That adds its API reference and makes it the latest, so `/latest/` shows it and the version before it gets `noindex`. With `-- --strict` it fails if anything public isn't described. Rust needs a Rust toolchain, Go needs Go, Python needs Python 3 and .NET needs the .NET 10 SDK or later.

@@ -3,6 +3,9 @@ One thing on screen, such as a button or an item in a list, and what's inside it
 :::rust go typescript python
 Every field is described below. Fill in the ones that apply and leave out the rest. Most elements need only a key, a role and a label.
 :::
+:::dotnet
+Every property is described below. Set the ones that apply and leave out the rest. Most elements need only a key, a role and a label.
+:::
 :::c
 Make one with {add}, then fill in what applies. Every field is described below. Whatever you don't set is left out, and most elements need only a key, a role and a label.
 :::

@@ -1,0 +1,37 @@
+import { Program } from "../../components/example.jsx";
+import { ReferenceLink } from "../../components/reference.jsx";
+
+export const title = ".NET Library";
+export const description = "How to install the OSC 508 library for .NET and use it to make a terminal program accessible.";
+
+# .NET OSC 508 Library
+
+This library adds OSC 508 support to terminal programs written in C# and other .NET languages.
+
+You need .NET 8 or later. The library has no dependencies, works with any TUI framework, and supports Native AOT.
+
+## Installation
+
+```sh
+dotnet add package Osc508
+```
+
+## Example
+
+This is a whole program with a button that starts and stops a dev server, from the [Button With Changing Label example](/examples/button-changing-label/).
+
+<Program example="button-changing-label" extension="cs" />
+
+To run it on Linux or macOS, save it as `button.cs`. With .NET 10 or later, you don't need a project, because the first line installs the library:
+
+```sh
+dotnet run button.cs
+```
+
+With .NET 8 or 9, add the package to a console project instead, and leave out the first line.
+
+Press Space or Enter to press the button, and Ctrl+C to leave. To hear it with a screen reader, run it in a terminal that supports OSC 508, such as [Ectoplasm](/downloads/ectoplasm/).
+
+## API Reference
+
+Every function and type is described in the <ReferenceLink lang="dotnet" />.
