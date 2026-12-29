@@ -1,0 +1,21 @@
+import { Posted } from "../../components/posts.jsx";
+
+export const title = "Adding a “downloads” section";
+export const description = "You can now install a terminal and some programs that support OSC 508. They're a transitional step, and the long term goal is to get that support upstream.";
+export const date = "2026-12-28";
+
+# Adding a “downloads” section
+
+<Posted date={date} />
+
+The OSC 508 site now has a [downloads section](/downloads/). There's a terminal called [Ectoplasm](/downloads/ectoplasm/), which is a Ghostty fork with OSC 508 patched in, and there are versions of [fzf](/downloads/fzf/) and [Posting](/downloads/posting/) to use in it. Until today, trying OSC 508 with your own screen reader meant building everything from source, which I think was probably a little bit too much of a barrier to entry.
+
+My long term goal is to get OSC 508 support upstream, into the TUIs and terminal emulators that people already use. I don't want to maintain a parallel set of accessible versions indefinitely. Providing wholly separate “accessibility versions” of things is well understood to be an accessibility anti-pattern so I want to be very clear about this being a transitional step. People who use voice control or screen readers should have their needs met by the same software as everybody else uses.
+
+But it's a lot to ask an upstream maintainer to merge and support a draft protocol that nobody is using yet. Terminals don't have much reason to support OSC 508 until programs do, and programs don't have much reason to until terminals do. We have a chicken-and-egg problem here and I think the solution is to deliver both simultaneously.
+
+They're also a way to stress test the whole idea. The testing so far only covers the things I personally thought of trying, and while I'm a competent accessibility practitioner, I'm not a screen reader user. Using this stuff every day, for real work, with your own screen reader set up the way you like it, is bound to turn up problems that I'd never find by myself. I'd much rather hear about those now, while OSC 508 is still a draft, than after other projects have bought into it.
+
+So this is all experimental, and there are gaps. Ectoplasm is only ready to download for macOS, and on Linux and Windows you still have to build it. None of it is affiliated with the original projects, so if something breaks, please tell me and not them. And when one of those projects supports OSC 508 itself, I'll be very happy to retire the forked version.
+
+If you try any of it, [let me know how it goes](https://github.com/orgs/osc508/discussions), even if everything just works. And if you maintain a TUI or a terminal and want to know what supporting OSC 508 would involve, I'd love to talk!
