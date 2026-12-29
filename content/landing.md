@@ -20,7 +20,7 @@ Screen readers also differ significantly from one another in their behaviour, an
 
 ## Downloads
 
-Ectoplasm is a Ghostty fork with OSC 508 patched in. It's available to download today.
+Ectoplasm is a Ghostty fork with OSC 508 patched in. It's available to download today. The others are experimental versions of existing programs with OSC 508 patched in, and they aren't affiliated with or supported by the original projects.
 
 - [Install Ectoplasm](/downloads/ectoplasm/)
 - [Install fzf](/downloads/fzf/)
@@ -52,6 +52,7 @@ Another purpose is to help clarify the technical details of OSC 508 support for 
 - [dialog](https://github.com/osc508/dialog/pull/1)
 - [ncurses](https://github.com/osc508/ncurses/pull/1)
 - [GhostWin](https://github.com/osc508/ghostwin/pull/1)
+- [Hex1b](https://github.com/osc508/hex1b/pull/1)
 
 ## Discussions
 
