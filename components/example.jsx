@@ -49,9 +49,9 @@ export async function Program({ example, extension }) {
   return <div className="block"><div className="strip"><span>{example}.{extension}</span><Copy /></div><pre className="code program"><code dangerouslySetInnerHTML={{ __html: await highlight(code, extension) }} /></pre></div>;
 }
 
-// The same in every language that it's been written in.
+// The same in every language.
 export function Code({ example }) {
-  const tabs = languages.filter(([, extension]) => existsSync(`content/examples/${example}/${example}.${extension}`)).map(([name, extension]) => ({ name, panel: <Program example={example} extension={extension} /> }));
+  const tabs = languages.map(([name, extension]) => ({ name, panel: <Program example={example} extension={extension} /> }));
   return <Tabs label="Language" remember="language" tabs={tabs} />;
 }
 

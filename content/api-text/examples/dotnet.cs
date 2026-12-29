@@ -86,12 +86,12 @@ static class Examples
         // #end
     }
 
-    static void Feed(Client client, Action<ConsoleKeyInfo> handleKey)
+    static void Feed(Client client, Func<string> readInput, Action<string> handleKeys)
     {
         // #feed
-        var key = Console.ReadKey(intercept: true);
-        if (!client.Feed(key.KeyChar.ToString()))
-            handleKey(key);
+        var input = readInput();
+        if (!client.Feed(input))
+            handleKeys(input);
         // #end
     }
 

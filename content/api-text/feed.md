@@ -48,7 +48,7 @@ An {type.input}:
 :::
 :::dotnet
 - The callbacks you set on the {type.client} are called before this returns.
-- `Console.ReadKey` gives you the terminal's messages one character at a time. Pass on each character, as in the example.
+- `Console.ReadKey` gives you the terminal's messages one character at a time, starting with Escape. Collect a whole message before you pass it on. Otherwise, your program takes its characters for key presses. The `Read` function in the [button example](/examples/button-changing-label/) does that.
 - If your program reads bytes from standard input, pass them on as they are.
 :::
 - When a message and a key press arrive in the same read, it counts as something to handle. Your own input handling then sees the message too, so it has to ignore escape sequences that it doesn't know.

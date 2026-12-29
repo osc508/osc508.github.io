@@ -20,6 +20,7 @@ client.Start();
 ## Things to know
 
 - Only the first call does anything.
+- If your program reads keys with `Console.ReadKey`, setting `Console.TreatControlCAsInput` first is enough. It stops the terminal from showing what arrives.
 
 ## See also
 

@@ -11,6 +11,9 @@ Call it once the terminal is in raw mode. Otherwise the answer can show up on th
 ## Things to know
 
 - Only the first call does anything.
+:::dotnet
+- If your program reads keys with `Console.ReadKey`, setting `Console.TreatControlCAsInput` first is enough. It stops the terminal from showing what arrives.
+:::
 :::go
 - If `SkipQuery` is set in the {type.options}, it starts the session without asking.
 :::
