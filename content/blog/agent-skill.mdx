@@ -1,0 +1,23 @@
+import { Posted } from "../../components/posts.jsx";
+
+export const title = "The now-or-never moment for TUI accessibility";
+export const description = "There's now an agent skill for OSC 508. I think accessibility is about to become a reason that people, and their agents, pick one TUI over another.";
+export const date = "2026-12-29";
+
+# The now-or-never moment for TUI accessibility
+
+<Posted date={date} />
+
+There's now an [agent skill](/agents/skill/) for OSC 508. It teaches an AI agent to use a terminal program through its accessibility tree, the same one a screen reader gets, instead of reading the drawn screen and working out what everything is.
+
+I have a hot take to go with it. I think accessibility is about to become one of the things that decides which TUIs thrive.
+
+As we hand more work over to agents, they're going to start influencing which software gets used. Some of that will be direct. If you delegate a whole task, choosing the tools is often part of the task. Earlier this year [a study](https://amplifying.ai/research/claude-code-picks/report) gave one popular coding agent a hundred open-ended prompts that left the choice of tools up to it, and it had some very firm favourites. When it picked something for CI, it was GitHub Actions 94% of the time.
+
+The rest will come from the humans. There's a lot of hype around [Rex](https://www.superlogical.com/rex) from Superlogical, and that community is particularly excited about using agents to automate work across multiple terminal panes. People are building [tools that let one agent run a whole pack of others](https://github.com/boundsj/rex-pack), each in its own pane. But when an agent needs to read a TUI in the next pane, all it gets is the drawn screen. Mark Holton tried it and called it "[the same grid-scraping that makes any terminal automation brittle](https://dev.to/mark_holton/exploring-rex-part-1-claude-code-plans-codex-reviews-and-i-stop-being-the-clipboard-149)". Even outside of the accessibility community there are people describing a need for something like OSC 508. This is why I'm completely convinced the magic now-or-never moment for TUI accessibility is here. An economic tailwind of this magnitude just feels like a once in a lifetime opportunity to me.
+
+There's been some good debate in the accessibility world about the relationship between AI and accessibility. An article in May memorably argued that [The Web Is Being Made Accessible for AI, Not People](https://www.techpolicy.press/the-web-is-being-made-accessible-for-ai-not-people/), as sites add LLM-friendly versions of their content with an eagerness rarely seen for accommodations for humans.
+
+> Accessibility is a civil right. Treating it as a fortunate side-effect of fashionable AI development is another way of saying that disabled people’s needs, on their own, were never considered sufficient.
+
+This is a critique I agree with at an ideological level. At the same time, I want the outcome I'm aiming for (an accessible terminal ecosystem) more than I want the world to give it to me for ideologically pure reasons. So to the extent it's possible to harness competitive forces relating to AI's effect on the software market in order to deliver more accessible software, I'm for sure making that trade-off every damn day of the week.
