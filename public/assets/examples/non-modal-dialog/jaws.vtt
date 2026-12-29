@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00.000 --> 00:03.260
+Editor. config.ini. edit. Contains text. Type in text
+
+00:03.260 --> 00:07.090
+[Ctrl+F] Control F. Find and Replace. dialog. Find. Edit. Type in text
+
+00:07.090 --> 00:08.450
+[vim] v. i. m
+
+00:08.450 --> 00:10.850
+[Tab] Replace with. Edit. Type in text
+
+00:10.850 --> 00:12.620
+[helix] h. e. l. i. x
+
+00:12.620 --> 00:15.500
+[Tab] Find Next. Button. To activate press spacebar
+
+00:15.500 --> 00:18.290
+[Space] Space… Line 2: editor = vim
+
+00:18.290 --> 00:21.180
+[Tab] Replace. Button. To activate press spacebar
+
+00:21.180 --> 00:24.390
+[Space] Space… Replaced. Line 3: diff = vim
+
+00:24.390 --> 00:26.830
+[Space] Space… Replaced. No matches
+
+00:26.830 --> 00:29.933
+[Escape] Escape… config.ini. edit. Contains text. Type in text

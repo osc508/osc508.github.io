@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00.000 --> 00:03.310
+Request options, grouping. Follow redirects, check box, checked
+
+00:03.310 --> 00:05.460
+[Tab] Verify certificates, check box, checked
+
+00:05.460 --> 00:07.490
+[Tab] Send cookies, check box, not checked
+
+00:07.490 --> 00:08.570
+[Space] checked
+
+00:08.570 --> 00:09.660
+[Space] not checked
+
+00:09.660 --> 00:11.833
+[Shift+Tab] Verify certificates, check box, checked

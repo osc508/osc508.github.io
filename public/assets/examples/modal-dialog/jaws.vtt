@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00.000 --> 00:03.690
+Database client. Add Connection. Button. To activate press spacebar
+
+00:03.690 --> 00:07.080
+[Enter] Enter… Add Connection. dialog. Host. Edit. Type in text
+
+00:07.080 --> 00:09.370
+[localhost] l. o. c. a. l. h. o. s. t
+
+00:09.370 --> 00:11.540
+[Tab] Port. Edit. Type in text
+
+00:11.540 --> 00:13.060
+[5432] 5. 4. 3. 2
+
+00:13.060 --> 00:15.270
+[Tab] User. Edit. Type in text
+
+00:15.270 --> 00:16.540
+[ada] a. d. a
+
+00:16.540 --> 00:18.890
+[Tab] Database. Edit. Type in text
+
+00:18.890 --> 00:20.410
+[shop] s. h. o. p
+
+00:20.410 --> 00:26.560
+[Tab] Certificate. Edit. For example, /etc/db.pem. Leave it empty to connect without encryption. Type in text
+
+00:26.560 --> 00:29.660
+[Tab] Test Connection. Button. To activate press spacebar
+
+00:29.660 --> 00:31.570
+[Space] Space… Connection works
+
+00:31.570 --> 00:34.300
+[Tab] Add. Button. To activate press spacebar
+
+00:34.300 --> 00:37.100
+[Enter] Enter… Add Connection. Button. To activate press spacebar

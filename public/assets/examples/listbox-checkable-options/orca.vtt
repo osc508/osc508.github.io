@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00.270 --> 00:03.080
+Files to commit List with 5 items. README.md not checked
+
+00:03.080 --> 00:04.160
+[Space] space. checked
+
+00:04.160 --> 00:05.820
+[Down] package.json checked
+
+00:05.820 --> 00:07.960
+[Down] src/app.ts not checked
+
+00:07.960 --> 00:09.070
+[Space] space. checked
+
+00:09.070 --> 00:10.567
+[Space] space. not checked

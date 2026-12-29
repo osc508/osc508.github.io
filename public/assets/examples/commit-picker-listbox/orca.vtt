@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00.000 --> 00:03.820
+Commit picker grouping. Commits List with 5 items. Fix login redirect. Ada, 4e0e2c1
+
+00:03.820 --> 00:06.390
+[Down] Add dark mode. Sam, c5ff174
+
+00:06.390 --> 00:08.630
+[Down] Speed up search. Ada, 91b3d07
+
+00:08.630 --> 00:11.300
+[End] Create the project. Ada, 5b71e0c
+
+00:11.300 --> 00:13.580
+[Up] Cache profile pictures. Kim, a8d2f16
+
+00:13.580 --> 00:15.880
+[Enter] return. Checked out a8d2f16

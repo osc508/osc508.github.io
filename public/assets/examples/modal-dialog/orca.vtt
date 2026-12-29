@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00.200 --> 00:02.230
+Database client grouping. Add Connection button
+
+00:02.230 --> 00:04.280
+[Enter] return. Add Connection dialog. Host text
+
+00:04.280 --> 00:06.820
+[localhost] l. o. c. a. l. h. o. s. t
+
+00:06.820 --> 00:07.930
+[Tab] tab. Port text
+
+00:07.930 --> 00:09.520
+[5432] 5. 4. 3. 2
+
+00:09.520 --> 00:10.770
+[Tab] tab. User text
+
+00:10.770 --> 00:12.580
+[ada] a. d. a
+
+00:12.580 --> 00:13.790
+[Tab] tab. Database text
+
+00:13.790 --> 00:15.540
+[shop] s. h. o. p
+
+00:15.540 --> 00:20.030
+[Tab] tab. Certificate text. For example, /etc/db.pem. Leave it empty to connect without encryption
+
+00:20.030 --> 00:21.520
+[Tab] tab. Test Connection button
+
+00:21.520 --> 00:22.770
+[Space] space. Connection works
+
+00:22.770 --> 00:23.760
+[Tab] tab. Add button
+
+00:23.760 --> 00:25.570
+[Enter] return. Add Connection button

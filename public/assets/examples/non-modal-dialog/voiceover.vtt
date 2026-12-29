@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00.000 --> 00:01.640
+config.ini text theme = dark. editor = vim
+
+00:01.640 --> 00:03.520
+[Ctrl+F] Find text. Find and Replace, dialog
+
+00:03.520 --> 00:05.060
+[vim] selection… i. m
+
+00:05.060 --> 00:06.400
+[Tab] You are… vim. Replace with text
+
+00:06.400 --> 00:08.430
+[helix] selection… e. l. i. x
+
+00:08.430 --> 00:09.460
+[Tab] You are… Find Next button
+
+00:09.460 --> 00:10.670
+[Space] Line 2: editor = vim
+
+00:10.670 --> 00:11.660
+[Tab] Replace button
+
+00:11.660 --> 00:13.140
+[Space] Replaced. Line 3: diff = vim
+
+00:13.140 --> 00:14.340
+[Space] Replaced. No matches
+
+00:14.340 --> 00:18.817
+[Escape] config.ini text theme = dark. editor = helix. diff = helix. pager = less

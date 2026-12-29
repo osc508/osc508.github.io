@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00.370 --> 00:02.910
+Editor grouping. config.ini text. theme = dark
+
+00:02.910 --> 00:04.950
+[Ctrl+F] left control. Find and Replace dialog. Find text
+
+00:04.950 --> 00:06.750
+[vim] v. i. m
+
+00:06.750 --> 00:07.910
+[Tab] tab. Replace with text
+
+00:07.910 --> 00:09.750
+[helix] h. e. l. i. x
+
+00:09.750 --> 00:11.310
+[Tab] tab. Find Next button
+
+00:11.310 --> 00:13.020
+[Space] space. Line 2: editor = vim
+
+00:13.020 --> 00:14.220
+[Tab] tab. Replace button
+
+00:14.220 --> 00:16.150
+[Space] space. Replaced. Line 3: diff = vim
+
+00:16.150 --> 00:17.660
+[Space] space. Replaced. No matches
+
+00:17.660 --> 00:20.200
+[Escape] escape. config.ini text. diff = helix
