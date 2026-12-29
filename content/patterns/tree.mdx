@@ -9,17 +9,14 @@ A tree is a list whose items can have other items inside them, which the user ca
 
 File explorers are trees, and so are the lists of changed files in many Git programs. A list where nothing opens or closes is a [listbox](/patterns/listbox/) instead.
 
-<Art alt="A panel titled Files with seven rows. A folder called src is open, marked with a minus sign. The rows below it are indented: a closed folder called components, marked with a plus sign, and two files, app.ts and login.ts. An arrow marks components. Below them, without an indent, are a closed folder called tests, package.json and README.md.">
+<Art alt="A panel titled Changes with four rows. A folder called docs is open, marked with a minus sign. Two files are indented below it, guide.md and setup.md, and an arrow marks guide.md. The last row is a closed folder called src, marked with a plus sign.">
 
 ```
-┌─ Files ────────────────┐
-│   - src                │
-│ >   + components       │
-│       app.ts           │
-│       login.ts         │
-│   + tests              │
-│     package.json       │
-│     README.md          │
+┌─ Changes ──────────────┐
+│   - docs               │
+│ >     guide.md         │
+│       setup.md         │
+│   + src                │
 └────────────────────────┘
 ```
 
@@ -37,17 +34,6 @@ Use the `expanded` property to say whether an item is open. Leave the symbol tha
 
 An item with nothing inside it, such as a file, shouldn't have the property at all. If it's `false`, screen readers say that the file is collapsed, and the user will try to open it.
 
-```tree
-tree "Files"
-  treeitem "src", level 1, 1 of 4, expanded
-    treeitem "components", level 2, 1 of 3, not expanded, selected, focused
-    treeitem "app.ts", level 2, 2 of 3
-    treeitem "login.ts", level 2, 3 of 3
-  treeitem "tests", level 1, 2 of 4, not expanded
-  treeitem "package.json", level 1, 3 of 4
-  treeitem "README.md", level 1, 4 of 4
-```
-
 When an item opens or closes, keep the focus on it. The items inside it are added to the tree when it opens, and taken out when it closes.
 
 In tests with the [file explorer example](/examples/file-explorer-tree/), NVDA, Narrator and Orca read "collapsed" and "expanded", and JAWS read "closed" and "open". They read it when the user came to a folder, and again when the folder changed.
@@ -56,13 +42,22 @@ In tests with the [file explorer example](/examples/file-explorer-tree/), NVDA, 
 
 On the screen, a tree is a list of rows, and the indent shows which folder a file is in. In the OSC 508 tree, put what's in a folder inside the folder's own element. Give each item a `level` too, counting from 1.
 
-The level isn't enough by itself. We also tested a version of the example where no item was inside another, and only `level` said which ones belonged in a folder. JAWS, Narrator and Orca read the right levels, but NVDA read "level 1" for every item.
+```tree
+tree "Changes"
+  treeitem "docs", level 1, 1 of 2, expanded
+    treeitem "guide.md", level 2, 1 of 2, selected, focused
+    treeitem "setup.md", level 2, 2 of 2
+  treeitem "src", level 1, 2 of 2, not expanded
+```
 
-That's because NVDA doesn't use `level`. It works the level out from which items are inside which. When "components" is inside "src" in the OSC 508 tree, NVDA reads "level 2". When it isn't inside another item, NVDA reads "level 1".
+NVDA doesn't use the `level` property. It works out the level from the nesting instead: a file in a folder is at level 2, and a file in a folder in another folder is at level 3. When we tested a version of the example without nesting, where every item was directly inside the `tree`, NVDA read "level 1" for all of them. JAWS, Narrator and Orca read the right levels either way.
 
 ## Positions
 
-An item's position is its place among the items in the same folder, not its row on the screen. In the drawing above, "README.md" is on the seventh row, but it's 4 of 4.
+Screen readers can say where an item is in its folder, such as "1 of 2". Count only the items directly inside the same folder, and send the numbers as `pos` and `size`. In the drawing above:
+
+- "guide.md" is 1 of 2, because it's the first of the two files in "docs".
+- "src" is 2 of 2, because it's the second of the two folders at the top level. The files in "docs" don't count, although they're above it on the screen.
 
 NVDA, JAWS and Narrator read the position. For an open folder, JAWS read how many items are in it instead, such as "3 items". Orca doesn't read positions unless the user turns them on in its settings.
 
