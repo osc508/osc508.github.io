@@ -14,9 +14,9 @@ This example illustrates tabs that are switched with a shortcut, while the user 
 
 ## Naming The List
 
-The focus goes from an option in one list to an option in the next, and never to a tab. So the list has the same name as its tab, to tell the user which tab they've come to.
+When you press the shortcut, the focus moves straight into the new tab's list. It never lands on the tab itself, so a screen reader wouldn't say which tab you're in. To fix that, each list has the same name as its tab, and the screen reader can say that name when you arrive.
 
-Each tab remembers its current option. Switching away and back returns the user to where they were.
+Each tab also remembers which item you were on. If you switch to another tab and come back, you're on the same item as before.
 
 ## Example Code
 
