@@ -29,7 +29,7 @@ function Message({ from, to, text, code, ordinary, json, size }) {
 }
 
 const Screen = ({ label, rows }) => (
-  <div className="demo-screen" role="img" aria-label={`The program’s screen. ${label}`} style={{ "--cols": cols }}>
+  <div className="demo-screen" role="img" aria-label={`The program's screen. ${label}`} style={{ "--cols": cols }}>
     <pre aria-hidden="true">{rows.map((row, i) => <div key={i}>{row.map(([text, style], j) => <span key={j} className={style}>{text}</span>)}</div>)}</pre>
   </div>
 );
@@ -39,7 +39,7 @@ export default function Page() {
     <Frame here="/specification/sequence-diagram/">
       <main id="main" tabIndex={-1} className="home wide">
         <h1>{title}</h1>
-        <p>This follows a small program for making a commit, from when it starts until it exits. It’s the one in the <a href="/specification/interactive-demo/">interactive demo</a>, and the OSC 508 messages are recorded from it.</p>
+        <p>This follows a small program for making a commit, from when it starts until it exits. It's the one in the <a href="/specification/interactive-demo/">interactive demo</a>, and the OSC 508 messages are recorded from it.</p>
         <div className="key">
           <p><span className="solid" aria-hidden="true" /> Solid arrows are OSC 508.</p>
           <p><span className="dashed" aria-hidden="true" /> Dashed ones are everything else.</p>
