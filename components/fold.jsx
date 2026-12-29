@@ -1,17 +1,18 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// The menu. It folds on small screens, and starts with the current page in view.
+// The menu, which starts with the current page in view. It's in the page twice, open for wide screens and folded for small ones,
+// and the stylesheet shows one of them. Folding a single one with JavaScript would flash it open first.
 export function Fold({ className, label, summary, children }) {
   const nav = useRef(null);
   useEffect(() => {
-    const narrow = matchMedia("(max-width: 75rem)");
-    const fold = () => { nav.current.querySelector("details").open = !narrow.matches; };
-    narrow.addEventListener("change", fold);
-    fold();
     const current = nav.current.querySelector("[aria-current]");
-    if (current && !narrow.matches && current.offsetTop > nav.current.clientHeight - 60) nav.current.scrollTop = current.offsetTop - nav.current.clientHeight / 2;
-    return () => narrow.removeEventListener("change", fold);
+    if (current && current.offsetTop > nav.current.clientHeight - 60) nav.current.scrollTop = current.offsetTop - nav.current.clientHeight / 2;
   }, []);
-  return <nav className={className} aria-label={label} ref={nav}><details open><summary>{summary}</summary>{children}</details></nav>;
+  return (
+    <>
+      <nav className={className} aria-label={label} ref={nav}>{children}</nav>
+      <nav className={`${className} folded`} aria-label={label}><details><summary>{summary}</summary>{children}</details></nav>
+    </>
+  );
 }

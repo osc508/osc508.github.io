@@ -77,7 +77,6 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 
 /* The menu. The names line up with the logo, so the current page's background sticks out to the left. */
 .side { grid-area: 1 / 1; top: calc(1.5rem - var(--room)); margin-left: -.7rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.side summary { display: none; }
 .side section + section { margin-top: 1.4rem; }
 .side h2 { font-size: .95rem; font-weight: 600; padding: .3rem .7rem; }
 .side a { padding: .3rem .7rem; border-radius: 6px; }
@@ -90,10 +89,15 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .toc a { padding: .35rem .5rem .35rem .7rem; border-left: 2px solid var(--line); }
 .toc a[aria-current] { border-left-color: var(--link); }
 
+/* Both lists are in the page twice, so that small screens get a folded one from the start. These hide the other one. */
+@media (max-width: 75rem) { .side:not(.folded) { display: none; } }
+@media not all and (max-width: 75rem) { .side.folded { display: none; } }
+@media (max-width: 56rem) { .toc:not(.folded) { display: none; } }
+@media not all and (max-width: 56rem) { .toc.folded { display: none; } }
 @media (max-width: 75rem) {
   .frame { grid-template-columns: minmax(0, 1fr) 14rem; }
   .side { grid-area: 1 / 1 / 2 / 3; position: static; max-height: none; background: var(--panel); margin: 0 0 1.5rem; padding: .4rem 1rem; border-radius: 8px; }
-  .side summary { display: list-item; font-weight: 600; padding-block: .3rem; cursor: pointer; }
+  .side summary { font-weight: 600; padding-block: .3rem; cursor: pointer; }
   .side [aria-current] { background: var(--ground); }
   .frame > main { grid-area: 2 / 1; }
   .toc { grid-area: 2 / 2; }
