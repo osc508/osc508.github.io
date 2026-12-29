@@ -8,7 +8,11 @@ import { latest } from "../lib/versions.mjs";
 import { Copy } from "./copy.jsx";
 import { Tabs } from "./tabs.jsx";
 
-const languages = [["Python", "py"], ["Rust", "rs"], ["Go", "go"], ["TypeScript", "ts"], ["C#", "cs"], ["C", "c"]];
+const unixOnly = "This program runs on Linux and macOS, but not on Windows.";
+const untested = "This program hasn’t been tested on Windows.";
+
+// Each with what to know about its programs on Windows, except for the one whose programs work there.
+const languages = [["Python", "py", unixOnly], ["Rust", "rs", untested], ["Go", "go", unixOnly], ["TypeScript", "ts"], ["C#", "cs", untested], ["C", "c", unixOnly]];
 
 const names = { sh: "Shell", tree: "Accessibility tree", toml: "TOML", c: "C", json: "JSON", go: "Go", rust: "Rust", typescript: "TypeScript", python: "Python", csharp: "C#" };
 
@@ -51,7 +55,7 @@ export async function Program({ example, extension }) {
 
 // The same in every language.
 export function Code({ example }) {
-  const tabs = languages.map(([name, extension]) => ({ name, panel: <Program example={example} extension={extension} /> }));
+  const tabs = languages.map(([name, extension, note]) => ({ name, panel: <>{note && <p>{note}</p>}<Program example={example} extension={extension} /></> }));
   return <Tabs label="Language" remember="language" tabs={tabs} />;
 }
 

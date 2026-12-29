@@ -181,6 +181,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 @media (forced-colors: active) { .tabs [role=tab][aria-selected=true] { border-bottom-color: Highlight; } }
 .tabs video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--panel); }
 .tabs [role=tabpanel] > p { margin-top: .6rem; color: var(--dim); }
+.tabs [role=tabpanel] > p + .block { margin-top: .6rem; }
 
 /* The blog */
 .posted { color: var(--dim); font-size: .95rem; }
