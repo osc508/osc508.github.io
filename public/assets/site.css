@@ -255,7 +255,8 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .demo { display: grid; gap: 1rem; margin-block: 2rem; }
 .demo section { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .demo .strip { min-height: 2.6rem; flex-wrap: wrap; row-gap: .3rem; white-space: nowrap; }
-.demo .strip > :first-child { font-size: 1rem; font-weight: 600; color: var(--heading); letter-spacing: 0; margin: 0; }
+.demo .strip > :first-child { font-size: 1rem; font-weight: 600; color: var(--heading); letter-spacing: 0; margin: 0 auto 0 0; }
+.demo .copy + .copy { margin-left: -.5rem; }
 .demo .kind { flex: 1; text-align: right; }
 .demo .screen { container-type: inline-size; padding: 1rem; }
 .demo .screen:focus-within { outline: 3px solid var(--link); outline-offset: -3px; border-radius: 0 0 7px 7px; }

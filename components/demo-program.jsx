@@ -78,9 +78,11 @@ export function DemoProgram({ demo: { terminal, program, restart, settle }, titl
   const screen = useRef(null);
   const lastKey = useRef(-Infinity);
 
+  const focusedNode = () => screen.current.querySelector(`[data-node="${terminal.focus}"]`);
+
   // The keyboard focus follows the program's, but only once the reader is in the program.
   function follow() {
-    const focused = screen.current.querySelector(`[data-node="${terminal.focus}"]`);
+    const focused = focusedNode();
     if (screen.current.contains(document.activeElement) && document.activeElement !== focused) focused?.focus({ preventScroll: true });
   }
   useEffect(follow);
@@ -124,7 +126,11 @@ export function DemoProgram({ demo: { terminal, program, restart, settle }, titl
 
   return (
     <section className="block" aria-labelledby="program">
-      <div className="strip"><Title id="program">{title}</Title><button type="button" className="copy" onClick={restart}>Restart</button></div>
+      <div className="strip">
+        <Title id="program">{title}</Title>
+        <button type="button" className="copy" onClick={() => focusedNode()?.focus()}>Focus</button>
+        <button type="button" className="copy" onClick={restart}>Restart</button>
+      </div>
       <div className="screen" ref={screen} onKeyDown={onKeyDown} style={{ "--cols": cols }}>
         <div className="cells">
           <pre aria-hidden="true">{program.draw().map((row, i) => <div key={i}>{row.map(([text, style], j) => <span key={j} className={style}>{text}</span>)}</div>)}</pre>
