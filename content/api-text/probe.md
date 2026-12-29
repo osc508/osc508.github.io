@@ -1,6 +1,8 @@
 Makes a client for a program that can't pass its input to {feed}, such as one whose framework reads the terminal and drops what it doesn't recognise. If your program can pass its input on, use {new} instead.
 
-This waits for the terminal's answer, for up to half a second. Call it before anything else starts reading the terminal's input.
+This waits for the terminal's answers, for up to a second. Call it before anything else starts reading the terminal's input.
+
+It also starts the session, because it has to read the key that the terminal wants with every message. A session belongs to the screen that it starts on, so if your program uses the alternate screen, switch to it first.
 
 ## Parameters
 

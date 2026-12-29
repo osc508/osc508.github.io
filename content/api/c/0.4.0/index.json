@@ -1,0 +1,372 @@
+[
+  {
+    "slug": "osc508_role",
+    "name": "osc508_role",
+    "short": "osc508_role",
+    "group": "Types",
+    "concept": "type.role",
+    "signature": "enum osc508_role {\n\tOSC508_ROLE_GENERIC,\n\tOSC508_ROLE_GROUP, OSC508_ROLE_REGION, OSC508_ROLE_HEADING, OSC508_ROLE_PARAGRAPH,\n\tOSC508_ROLE_TEXT, OSC508_ROLE_SEPARATOR, OSC508_ROLE_TOOLBAR, OSC508_ROLE_DOCUMENT,\n\tOSC508_ROLE_LOG, OSC508_ROLE_STATUS, OSC508_ROLE_ALERT, OSC508_ROLE_TIMER,\n\tOSC508_ROLE_FIGURE, OSC508_ROLE_IMAGE, OSC508_ROLE_NOTE, OSC508_ROLE_CODE,\n\tOSC508_ROLE_TERMINAL,\n\tOSC508_ROLE_BUTTON, OSC508_ROLE_LINK, OSC508_ROLE_CHECKBOX, OSC508_ROLE_RADIO,\n\tOSC508_ROLE_RADIOGROUP, OSC508_ROLE_SWITCH, OSC508_ROLE_TEXTBOX, OSC508_ROLE_SEARCHBOX,\n\tOSC508_ROLE_COMBOBOX, OSC508_ROLE_SLIDER, OSC508_ROLE_SPINBUTTON,\n\tOSC508_ROLE_PROGRESSBAR, OSC508_ROLE_METER, OSC508_ROLE_SCROLLBAR,\n\tOSC508_ROLE_LIST, OSC508_ROLE_LISTITEM, OSC508_ROLE_LISTBOX, OSC508_ROLE_OPTION,\n\tOSC508_ROLE_MENU, OSC508_ROLE_MENUBAR, OSC508_ROLE_MENUITEM,\n\tOSC508_ROLE_MENUITEMCHECKBOX, OSC508_ROLE_MENUITEMRADIO, OSC508_ROLE_TABLIST,\n\tOSC508_ROLE_TAB, OSC508_ROLE_TABPANEL, OSC508_ROLE_TREE, OSC508_ROLE_TREEITEM,\n\tOSC508_ROLE_TABLE, OSC508_ROLE_GRID, OSC508_ROLE_ROW, OSC508_ROLE_ROWGROUP,\n\tOSC508_ROLE_CELL, OSC508_ROLE_GRIDCELL, OSC508_ROLE_COLUMNHEADER, OSC508_ROLE_ROWHEADER,\n\tOSC508_ROLE_DIALOG, OSC508_ROLE_ALERTDIALOG, OSC508_ROLE_TOOLTIP\n};",
+    "summary": "What an element is.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L31"
+  },
+  {
+    "slug": "osc508_actions",
+    "name": "osc508_actions",
+    "short": "osc508_actions",
+    "group": "Types",
+    "concept": "type.actionname",
+    "signature": "enum {\n\tOSC508_ACTION_CLICK = 1 << 0,\n\tOSC508_ACTION_FOCUS = 1 << 1,\n\tOSC508_ACTION_EXPAND = 1 << 2,\n\tOSC508_ACTION_COLLAPSE = 1 << 3,\n\tOSC508_ACTION_INCREMENT = 1 << 4,\n\tOSC508_ACTION_DECREMENT = 1 << 5,\n\tOSC508_ACTION_SCROLL_INTO_VIEW = 1 << 6,\n\tOSC508_ACTION_SCROLL_UP = 1 << 7,\n\tOSC508_ACTION_SCROLL_DOWN = 1 << 8,\n\tOSC508_ACTION_SHOW_CONTEXT_MENU = 1 << 9,\n\tOSC508_ACTION_DISMISS = 1 << 10,\n\tOSC508_ACTION_CUSTOM = 1 << 11,\n\tOSC508_ACTION_SET_VALUE = 1 << 12,\n\tOSC508_ACTION_SET_SELECTION = 1 << 13\n};",
+    "summary": "The standard actions (§9.1).",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L56"
+  },
+  {
+    "slug": "osc508_state",
+    "name": "osc508_state",
+    "short": "osc508_state",
+    "group": "Types",
+    "concept": "type.state",
+    "signature": "enum osc508_state {\n\tOSC508_UNSET,\n\tOSC508_TRUE,\n\tOSC508_FALSE,\n\tOSC508_MIXED\n};",
+    "summary": "A true or false that can also be left out, which is what zero does. \"Not selected\" and \"can't be selected\" are different things.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L78"
+  },
+  {
+    "slug": "osc508_bool",
+    "name": "OSC508_BOOL",
+    "short": "OSC508_BOOL",
+    "group": "Functions",
+    "concept": "bool",
+    "signature": "#define OSC508_BOOL(condition) ((condition) ? OSC508_TRUE : OSC508_FALSE)",
+    "summary": "`OSC508_TRUE` or `OSC508_FALSE`.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L89"
+  },
+  {
+    "slug": "osc508_presentation",
+    "name": "osc508_presentation",
+    "short": "osc508_presentation",
+    "group": "Types",
+    "concept": "type.presentation",
+    "signature": "enum osc508_presentation {\n\tOSC508_PRESENTATION_REPLACE,\n\tOSC508_PRESENTATION_SUPPLEMENT\n};",
+    "summary": "What a tree does to the terminal's own text (§11.3).",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L92"
+  },
+  {
+    "slug": "osc508_priority",
+    "name": "osc508_priority",
+    "short": "osc508_priority",
+    "group": "Types",
+    "concept": "type.priority",
+    "signature": "enum osc508_priority {\n\tOSC508_PRIORITY_POLITE,\n\tOSC508_PRIORITY_ASSERTIVE\n};",
+    "summary": "How soon an announcement is spoken (§4).",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L98"
+  },
+  {
+    "slug": "osc508_live",
+    "name": "osc508_live",
+    "short": "osc508_live",
+    "group": "Types",
+    "concept": "type.live",
+    "signature": "enum osc508_live {\n\tOSC508_LIVE_UNSET,\n\tOSC508_LIVE_OFF,\n\tOSC508_LIVE_POLITE,\n\tOSC508_LIVE_ASSERTIVE\n};",
+    "summary": "How changes to an element are announced (§7.4).",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L104"
+  },
+  {
+    "slug": "osc508_custom_action",
+    "name": "osc508_custom_action",
+    "short": "osc508_custom_action",
+    "group": "Types",
+    "concept": "type.customaction",
+    "signature": "struct osc508_custom_action {\n\tint id;\n\tconst char *label;\n};",
+    "summary": "An action of the program's own (§9.2).",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L112"
+  },
+  {
+    "slug": "osc508_element",
+    "name": "osc508_element",
+    "short": "osc508_element",
+    "group": "Types",
+    "concept": "type.element",
+    "signature": "struct osc508_element {\n\tenum osc508_role role;\n\tconst char *label;\n\tconst char *value;\n\tconst char *description;\n\tconst char *placeholder;\n\tconst char *lang;\n\tunsigned actions;\n\tconst struct osc508_custom_action *custom_actions;\n\tsize_t custom_action_count;\n\tenum osc508_state selected, checked, expanded, pressed;\n\tunsigned busy : 1;\n\tunsigned disabled : 1;\n\tunsigned required : 1;\n\tunsigned invalid : 1;\n\tunsigned secret : 1;\n\tunsigned multiline : 1;\n\tunsigned multiselectable : 1;\n\tunsigned readonly : 1;\n\tlong pos, size;\n\tlong level;\n\tlong rows, cols;\n\tenum osc508_live live;\n\tconst char *labelled_by[4];\n\tconst char *described_by[4];\n\tconst char *controls[4];\n\tconst char *active_descendant;\n};",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L124"
+  },
+  {
+    "slug": "osc508_set_number",
+    "name": "osc508_set_number",
+    "short": "osc508_set_number",
+    "group": "Functions",
+    "concept": "set-number",
+    "signature": "void osc508_set_number(struct osc508_element *, double num, double min, double max);",
+    "summary": "A number, such as how far along a progress bar is, and what it can be.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L188"
+  },
+  {
+    "slug": "osc508_set_step",
+    "name": "osc508_set_step",
+    "short": "osc508_set_step",
+    "group": "Functions",
+    "concept": "set-step",
+    "signature": "void osc508_set_step(struct osc508_element *, double step);",
+    "summary": "How much the number changes at a time.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L190"
+  },
+  {
+    "slug": "osc508_set_selection",
+    "name": "osc508_set_selection",
+    "short": "osc508_set_selection",
+    "group": "Functions",
+    "concept": "set-selection",
+    "signature": "void osc508_set_selection(struct osc508_element *, long anchor, long caret);",
+    "summary": "A caret, or a selection from anchor to caret, in code points into value.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L192"
+  },
+  {
+    "slug": "osc508_set_cell",
+    "name": "osc508_set_cell",
+    "short": "osc508_set_cell",
+    "group": "Functions",
+    "concept": "set-cell",
+    "signature": "void osc508_set_cell(struct osc508_element *, long row, long col);",
+    "summary": "A place in a table or grid, counted from 0. -1 leaves either out.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L194"
+  },
+  {
+    "slug": "osc508_set_bounds",
+    "name": "osc508_set_bounds",
+    "short": "osc508_set_bounds",
+    "group": "Functions",
+    "concept": "set-bounds",
+    "signature": "void osc508_set_bounds(struct osc508_element *, int col, int row, int cols, int rows);",
+    "summary": "A rectangle of cells, relative to the program's region: the whole screen for a fullscreen program.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L200"
+  },
+  {
+    "slug": "osc508_tree",
+    "name": "osc508_tree",
+    "short": "osc508_tree",
+    "group": "Types",
+    "concept": "type.tree",
+    "signature": "struct osc508_tree {\n\tconst char *focus;\n\tenum osc508_presentation presentation;\n\tint region_rows, region_cursor;\n\tstruct osc508_arena *arena;\n};",
+    "summary": "The program's whole interface, as it is on screen now.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L203"
+  },
+  {
+    "slug": "osc508_tree_new",
+    "name": "osc508_tree_new",
+    "short": "osc508_tree_new",
+    "group": "Functions",
+    "concept": "tree-new",
+    "signature": "struct osc508_tree *osc508_tree_new(void);",
+    "summary": "An empty tree, or NULL without memory for it.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L218"
+  },
+  {
+    "slug": "osc508_tree_free",
+    "name": "osc508_tree_free",
+    "short": "osc508_tree_free",
+    "group": "Functions",
+    "concept": "tree-free",
+    "signature": "void osc508_tree_free(struct osc508_tree *);",
+    "summary": "Frees a tree, its elements, and the text that [`osc508_text`](osc508_text.md) made.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L220"
+  },
+  {
+    "slug": "osc508_set_region",
+    "name": "osc508_set_region",
+    "short": "osc508_set_region",
+    "group": "Functions",
+    "concept": "set-region",
+    "signature": "void osc508_set_region(struct osc508_tree *, int rows, int cursor);",
+    "summary": "The rows that an inline program draws in, and which of them the cursor is on once a frame is drawn, counted from 0 (§7.5). -1 means the last one, where most inline programs leave it.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L227"
+  },
+  {
+    "slug": "osc508_add",
+    "name": "osc508_add",
+    "short": "osc508_add",
+    "group": "Functions",
+    "concept": "add",
+    "signature": "struct osc508_element *osc508_add(struct osc508_tree *, struct osc508_element *parent,\n\t\t\t\t  enum osc508_role, const char *key);",
+    "summary": "Adds an element to the end of a parent.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L244"
+  },
+  {
+    "slug": "osc508_text",
+    "name": "osc508_text",
+    "short": "osc508_text",
+    "group": "Functions",
+    "concept": "text",
+    "signature": "const char *osc508_text(struct osc508_tree *, const char *format, ...);",
+    "summary": "Text that lasts as long as the tree, as printf makes it.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L248"
+  },
+  {
+    "slug": "osc508_action",
+    "name": "osc508_action",
+    "short": "osc508_action",
+    "group": "Types",
+    "concept": "type.action",
+    "signature": "struct osc508_action {\n\tconst char *key;\n\tunsigned name;\n\tint custom_id;\n\tconst char *value;\n\tdouble num;\n\tlong anchor, caret;\n};",
+    "summary": "Something a screen reader or another consumer asked the program to do.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L251"
+  },
+  {
+    "slug": "osc508_options",
+    "name": "osc508_options",
+    "short": "osc508_options",
+    "group": "Types",
+    "concept": "type.options",
+    "signature": "struct osc508_options {\n\tconst char *name;\n\tvoid *user;\n\tvoid (*on_demand)(void *user);\n\tvoid (*on_action)(void *user, const struct osc508_action *);\n\tint text_actions;\n};",
+    "summary": "What a client needs to know about your program, and what to call when the terminal wants something.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L270"
+  },
+  {
+    "slug": "osc508_input",
+    "name": "osc508_input",
+    "short": "osc508_input",
+    "group": "Types",
+    "concept": "type.input",
+    "signature": "enum osc508_input {\n\tOSC508_INPUT_OTHER,\n\tOSC508_INPUT_MESSAGE,\n\tOSC508_INPUT_PARTIAL\n};",
+    "summary": "What [`osc508_feed`](osc508_feed.md) found.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L295"
+  },
+  {
+    "slug": "osc508_error",
+    "name": "osc508_error",
+    "short": "osc508_error",
+    "group": "Types",
+    "concept": "type.error",
+    "signature": "enum osc508_error {\n\tOSC508_OK,\n\tOSC508_ERR_NO_ROOT,\n\tOSC508_ERR_TOO_DEEP,\n\tOSC508_ERR_TOO_MANY_NODES,\n\tOSC508_ERR_TOO_MANY_CHILDREN,\n\tOSC508_ERR_TOO_LARGE,\n\tOSC508_ERR_MEMORY,\n\tOSC508_ERR_WRITE\n};",
+    "summary": "Why a tree couldn't be sent.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L308"
+  },
+  {
+    "slug": "osc508_new",
+    "name": "osc508_new",
+    "short": "osc508_new",
+    "group": "Client",
+    "concept": "new",
+    "signature": "struct osc508_client *osc508_new(int in, int out, const struct osc508_options *);",
+    "summary": "Makes a client.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L330"
+  },
+  {
+    "slug": "osc508_start",
+    "name": "osc508_start",
+    "short": "osc508_start",
+    "group": "Client",
+    "concept": "start",
+    "signature": "void osc508_start(struct osc508_client *);",
+    "summary": "Asks the terminal whether it supports OSC 508.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L336"
+  },
+  {
+    "slug": "osc508_feed",
+    "name": "osc508_feed",
+    "short": "osc508_feed",
+    "group": "Client",
+    "concept": "feed",
+    "signature": "enum osc508_input osc508_feed(struct osc508_client *, const char *input, size_t length);",
+    "summary": "Looks for the terminal's messages in your program's input.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L342"
+  },
+  {
+    "slug": "osc508_supported",
+    "name": "osc508_supported",
+    "short": "osc508_supported",
+    "group": "Client",
+    "concept": "supported",
+    "signature": "int osc508_supported(const struct osc508_client *);",
+    "summary": "Says whether the terminal supports OSC 508.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L345"
+  },
+  {
+    "slug": "osc508_wanted",
+    "name": "osc508_wanted",
+    "short": "osc508_wanted",
+    "group": "Client",
+    "concept": "wanted",
+    "signature": "int osc508_wanted(const struct osc508_client *);",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L351"
+  },
+  {
+    "slug": "osc508_publish",
+    "name": "osc508_publish",
+    "short": "osc508_publish",
+    "group": "Client",
+    "concept": "publish",
+    "signature": "enum osc508_error osc508_publish(struct osc508_client *, const struct osc508_tree *);",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L360"
+  },
+  {
+    "slug": "osc508_clear",
+    "name": "osc508_clear",
+    "short": "osc508_clear",
+    "group": "Client",
+    "concept": "clear",
+    "signature": "enum osc508_error osc508_clear(struct osc508_client *);",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L368"
+  },
+  {
+    "slug": "osc508_announce",
+    "name": "osc508_announce",
+    "short": "osc508_announce",
+    "group": "Client",
+    "concept": "announce",
+    "signature": "enum osc508_error osc508_announce(struct osc508_client *, const char *text,\n\t\t\t\t   enum osc508_priority);",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L375"
+  },
+  {
+    "slug": "osc508_suspend",
+    "name": "osc508_suspend",
+    "short": "osc508_suspend",
+    "group": "Client",
+    "concept": "suspend",
+    "signature": "void osc508_suspend(struct osc508_client *);",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L384"
+  },
+  {
+    "slug": "osc508_resume",
+    "name": "osc508_resume",
+    "short": "osc508_resume",
+    "group": "Client",
+    "concept": "resume",
+    "signature": "void osc508_resume(struct osc508_client *);",
+    "summary": "Starts the session again after [`osc508_suspend`](osc508_suspend.md).",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L386"
+  },
+  {
+    "slug": "osc508_close",
+    "name": "osc508_close",
+    "short": "osc508_close",
+    "group": "Client",
+    "concept": "close",
+    "signature": "void osc508_close(struct osc508_client *);",
+    "summary": "Ends the session and frees the client.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L389"
+  },
+  {
+    "slug": "osc508_strerror",
+    "name": "osc508_strerror",
+    "short": "osc508_strerror",
+    "group": "Functions",
+    "concept": "strerror",
+    "signature": "const char *osc508_strerror(enum osc508_error);",
+    "summary": "What an error means, in English.",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L392"
+  },
+  {
+    "slug": "osc508_format",
+    "name": "osc508_format",
+    "short": "osc508_format",
+    "group": "Functions",
+    "concept": "format",
+    "signature": "char *osc508_format(const struct osc508_tree *);",
+    "summary": "Writes a tree out as it would be sent, for a test to compare, one element to a line, without a terminal (§11.5).",
+    "source": "https://github.com/osc508/c/blob/v0.4.0/osc508.h#L404"
+  }
+]

@@ -9,6 +9,9 @@ The terminal has forgotten your program's tree by then. If something still wants
 ## Things to know
 
 - If the client isn't suspended, it does nothing.
+:::rust
+- If you made the client with {probe}, this waits for the terminal's answer, for up to half a second. Call it before anything else reads the terminal's input.
+:::
 :::go typescript python
 - A client that's been closed can't be resumed. Make a new one.
 :::
