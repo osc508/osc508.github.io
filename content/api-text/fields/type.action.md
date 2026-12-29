@@ -2,9 +2,14 @@
 
 The key of the element to act on. It's always one that was in the last tree you published.
 
-## name
+## name, kind
 
+:::rust
+What to do to it, with what it takes to do it, such as the new text. It's always something that the element listed. See {type.actionkind}.
+:::
+:::go typescript python c
 What to do to it. It's always something that the element listed. See {type.actionname}.
+:::
 
 ## num
 

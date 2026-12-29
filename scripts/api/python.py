@@ -3,7 +3,7 @@ import ast, inspect, json, pathlib, re, sys
 
 root = pathlib.Path(sys.argv[1])
 out, trees = [], {}
-for path in (root / "src/osc508").glob("_*.py"):
+for path in sorted((root / "src/osc508").glob("_*.py")):
     trees[path] = ast.parse(path.read_text())
 names = next(ast.literal_eval(n.value) for p, t in trees.items() if p.name == "__init__.py"
              for n in t.body if isinstance(n, ast.Assign) and n.targets[0].id == "__all__")

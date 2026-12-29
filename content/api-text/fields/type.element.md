@@ -22,7 +22,14 @@ Leave out what the other fields say. With "Save button", people hear "button" tw
 
 ## value
 
-What the element holds: the text that's in a text field, or the text of a document. For a number, such as a slider's, use `{.num}` instead.
+What the element holds: the text that's in a text field, or the text of a document.
+
+:::rust go typescript python
+For a number, such as a slider's, use `{.num}` instead.
+:::
+:::c
+For a number, such as a slider's, use {set-number} instead.
+:::
 
 :::rust typescript python
 Give a text field a value even when it's empty. That's how the terminal can tell an empty field from an element that has no value. It matters most for a `combobox`, because one with no value and no `{.selection}` is taken for a menu that people can't type in.
@@ -173,10 +180,6 @@ Whether what's in a form field is wrong, such as a date that doesn't exist. Say 
 
 Whether it holds a secret, such as a password. Its value and caret are never sent, even if you fill them in, and neither is how long the value is.
 
-:::c
-The protocol and the other libraries call this `protected`, which is a keyword in C++.
-:::
-
 ## multiline
 
 Whether a text field can hold more than one line. If not, line breaks and tabs in its value become spaces. A `document`, a `code` and a `log` can always have several lines.
@@ -202,33 +205,18 @@ It's a pointer, because 0 is a number like any other. `nil` leaves it out, for p
 :::typescript
 Leave it out for progress that can't be measured.
 :::
-:::c
-Set it with {set-number}, because 0 is a number like any other. Filling it in yourself has no effect. `NAN` leaves it out, for progress that can't be measured.
-:::
 
 ## min
 
 The lowest that `{.num}` can be.
 
-:::c
-Set it with {set-number}.
-:::
-
 ## max
 
 The highest that `{.num}` can be.
 
-:::c
-Set it with {set-number}.
-:::
-
 ## step
 
 How much `{.num}` changes each time someone steps it up or down.
-
-:::c
-Set it with {set-step}.
-:::
 
 ## pos
 
@@ -261,9 +249,6 @@ The row that a cell is in, counted from 0. `{.pos}` and `{.level}` are counted f
 :::go
 It's a pointer, because 0 is the first row. `nil` leaves it out.
 :::
-:::c
-Set it with {set-cell}, because 0 is the first row.
-:::
 
 ## col
 
@@ -271,9 +256,6 @@ The column that a cell is in, counted from 0.
 
 :::go
 It's a pointer, because 0 is the first column. `nil` leaves it out.
-:::
-:::c
-Set it with {set-cell}, because 0 is the first column.
 :::
 
 ## live
@@ -286,30 +268,13 @@ A `status` is already polite and an `alert` is already assertive, so they don't 
 
 Where the caret is in `{.value}`, or what's selected there. Screen readers use it to follow along as people type and move the caret. See {type.selection}.
 
-## anchor
-
-Where the selection starts in `{.value}`, counted in characters (Unicode code points) from 0, not in bytes. It's the same as `{.caret}` when nothing is selected.
-
-Set it with {set-selection}.
-
-## caret
-
-Where the caret is in `{.value}`, counted in characters (Unicode code points) from 0, not in bytes. Screen readers use it to follow along as people type and move the caret.
-
-Set it with {set-selection}.
-
 ## bounds
 
 Where the element is on screen. The terminal can use it to show what a screen reader is reading, and magnifiers can follow it.
 
 Give it to the element that has the focus, and to everything that people can act on or type in. If you know only which row something is on, give the whole row.
 
-:::rust go typescript python
 See {type.bounds}.
-:::
-:::c
-The four numbers are the column, the row, the width and the height. Set them with {set-bounds}.
-:::
 
 ## labelled-by
 

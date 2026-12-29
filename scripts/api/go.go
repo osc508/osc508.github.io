@@ -63,6 +63,10 @@ func values(vs []*doc.Value) (m []member) {
 				if n.IsExported() {
 					c := *vs
 					c.Doc, c.Comment = nil, nil
+					// Which number a name has doesn't matter to anyone.
+					if len(c.Values) == 1 && strings.Contains(show(c.Values[0]), "iota") {
+						c.Type, c.Values = nil, nil
+					}
 					m = append(m, member{n.Name, strings.Join(strings.Fields(show(&c)), " "), text(vs.Doc)})
 				}
 			}

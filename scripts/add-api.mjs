@@ -57,7 +57,7 @@ try {
     if (item.sig) parts.push("```" + lang + "\n" + item.sig + "\n```");
     parts.push(full ? own(readFileSync(text, "utf8"), item) : item.doc ? comment(item.doc, item) : "_Not described yet._");
     if (item.members.length) {
-      const values = item.members.every((m) => /^[A-Z]/.test(m.name) && / = |^\w+$/.test(m.sig));
+      const values = item.members.every((m) => /^[A-Z]/.test(m.name) && / = |^\w+(\(\w+\))?$/.test(m.sig));
       parts.push(values ? "## Values" : "## Fields");
       for (const m of item.members) {
         if (values && !m.doc) { parts.push(`- \`${m.sig}\``); continue; }

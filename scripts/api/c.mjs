@@ -9,7 +9,9 @@ const start = text.indexOf("/* What an element is.");
 const re = /(\/\*(?:(?!\*\/)[\s\S])*\*\/\n)?((?:enum|struct)(?: \w+)? \{[\s\S]*?\n\};|#define OSC508_BOOL.*|^(?!\t|#|\/|\s|\}|extern)[\w][^;{}]*\([^;{}]*\)[^;{}]*;)/gm;
 re.lastIndex = start;
 for (let m; (m = re.exec(text)); ) {
-  const [, comment = "", decl] = m;
+  const [, comment = "", source] = m;
+  // Fields that only the library sets are in a struct called priv.
+  const decl = source.replace(/\n\s*(?:\/\*(?:(?!\*\/)[\s\S])*\*\/\s*)?struct \{[^{}]*\} priv;/, "");
   const line = text.slice(0, m.index + comment.length).split("\n").length;
   const at = { doc: clean(comment.trim()), file: "osc508.h", line };
   const block = /^(enum|struct)(?: (\w+))? \{([\s\S]*)\};$/.exec(decl);
