@@ -8,7 +8,9 @@ const html = new Map(pages.map((p) => [p, readFileSync(`out${p}index.html`, "utf
 const bad = [];
 let count = 0;
 for (const [page, text] of html) {
-  for (const [, ref] of text.matchAll(/ (?:href|src)="([^"]+)"/g)) {
+  // Next.js puts the page's data in scripts, in pieces. A piece that ends just after an href= looks like a link, so only the scripts' own tags count.
+  const markup = text.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/g, "$1");
+  for (const [, ref] of markup.matchAll(/ (?:href|src)="([^"]+)"/g)) {
     const url = new URL(ref.replace(/&amp;/g, "&"), `https://site${page}`);
     if (url.host !== "site" || elsewhere.test(url.pathname)) continue;
     count++;

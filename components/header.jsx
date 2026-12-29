@@ -1,6 +1,6 @@
 import { latest } from "../lib/versions.mjs";
 
-const links = [["Spec", `/specification/${latest}/`, "/specification/"], ["Patterns", "/patterns/"], ["Libraries", "/libraries/"], ["Blog", "/blog/"]];
+const links = [["Spec", `/specification/${latest}/`, "/specification/"], ["Patterns", "/patterns/"], ["Libraries", "/libraries/"], ["Downloads", "/downloads/"], ["Blog", "/blog/"]];
 
 export function Header({ here = "" }) {
   // "page" for the page itself, and "true" for a page inside that section.

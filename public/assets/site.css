@@ -57,9 +57,10 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 /* The bar covers the header's own line. */
 .top li [aria-current] { color: var(--heading); border-bottom: 3px solid var(--link); margin-bottom: -1px; padding-bottom: calc(1.15rem - 2px); }
 .top :focus-visible { outline-offset: -3px; }
-@media (max-width: 40rem) { .top ul { flex-wrap: wrap; margin-inline: -.6rem; column-gap: 0; } .top .brand { padding-bottom: .2rem; } .top li a { padding: .5rem .6rem .7rem; } .top li [aria-current] { padding-bottom: calc(.7rem - 2px); } }
-/* Keeps the links on one line on the narrowest phones. */
-@media (max-width: 22rem) { .top ul { margin-inline: -.25rem; column-gap: 0; font-size: .95rem; } .top li a { padding-inline: .25rem; } }
+@media (max-width: 48rem) { .top ul { flex-wrap: wrap; margin-inline: -.6rem; column-gap: 0; } .top .brand { padding-bottom: .2rem; } .top li a { padding: .5rem .6rem .7rem; } .top li [aria-current] { padding-bottom: calc(.7rem - 2px); } }
+/* On phones the links have two even rows of their own, so that none is left alone on a line. */
+@media (max-width: 36rem) { .top nav { flex-basis: 100%; } .top ul { display: grid; grid-template-columns: repeat(3, max-content); } }
+@media (max-width: 22rem) { .top ul { margin-inline: -.35rem; } .top li a { padding-inline: .35rem; } }
 
 /* Every page has the same frame: the menu, the page, and its contents. Nothing moves from one page to the next. */
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 1; background: var(--ground); padding: .5rem 1rem; }
