@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00.000 --> 00:05.630
+File explorer. Files. Tree view. src. closed. 1 of 4. To move through or expand items use the Arrow keys
+
+00:05.630 --> 00:08.570
+[Right] level 1. src. open. 3 items
+
+00:08.570 --> 00:11.450
+[Down] level 2. components. closed. 1 of 3
+
+00:11.450 --> 00:13.870
+[Right] components. open. 2 items
+
+00:13.870 --> 00:16.730
+[Down] level 3. button.tsx. 1 of 2
+
+00:16.730 --> 00:19.680
+[Left] level 2. components. open. 2 items
+
+00:19.680 --> 00:22.000
+[Left] components. closed. 1 of 3
+
+00:22.000 --> 00:25.020
+[End] End… level 1. README.md. 4 of 4
+
+00:25.020 --> 00:26.833
+[Enter] Enter… Opened README.md

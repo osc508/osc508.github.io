@@ -1,0 +1,47 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "File Explorer Tree";
+export const description = "A tree of files and folders in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# File Explorer Tree Example
+
+This file explorer follows the [tree pattern](/patterns/tree/).
+This example illustrates folders that open and close, with files and other folders inside them.
+
+## Demo Video
+
+<Demos example="file-explorer-tree" />
+
+## Opening And Closing
+
+Right opens a closed folder, and moves to the first item in an open one. Left closes an open folder, and moves from anything else to the folder that it's in. Enter opens and closes folders too, and opens files.
+
+When a folder opens or closes, the focus stays on it. Its `expanded` property changes, and what's in the folder is added inside its element or taken out.
+
+## Example Code
+
+<Code example="file-explorer-tree" />
+
+## Example OSC 508 Accessibility Tree
+
+In the file explorer example above, when the user has opened "src" and moved down to "components", the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+tree "Files"
+  treeitem "src", level 1, 1 of 4, expanded
+    treeitem "components", level 2, 1 of 3, not expanded, selected, focused
+    treeitem "app.ts", level 2, 2 of 3
+    treeitem "login.ts", level 2, 3 of 3
+  treeitem "tests", level 1, 2 of 4, not expanded
+  treeitem "package.json", level 1, 3 of 4
+  treeitem "README.md", level 1, 4 of 4
+status ""
+```
+
+When the user presses Right, "components" is expanded, with two files inside it.
+
+```tree
+treeitem "components", level 2, 1 of 3, expanded, selected, focused
+  treeitem "button.tsx", level 3, 1 of 2
+  treeitem "menu.tsx", level 3, 2 of 2
+```

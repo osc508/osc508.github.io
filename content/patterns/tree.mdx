@@ -1,0 +1,69 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Tree Pattern";
+export const description = "How to deliver an accessible tree in a terminal program using OSC 508";
+
+# Tree Pattern
+
+A tree is a list whose items can have other items inside them, which the user can show and hide.
+
+File explorers are trees, and so are the lists of changed files in many Git programs. A list where nothing opens or closes is a [listbox](/patterns/listbox/) instead.
+
+<Art alt="A panel titled Files with seven rows. A folder called src is open, marked with a minus sign. The rows below it are indented: a closed folder called components, marked with a plus sign, and two files, app.ts and login.ts. An arrow marks components. Below them, without an indent, are a closed folder called tests, package.json and README.md.">
+
+```
+┌─ Files ────────────────┐
+│   - src                │
+│ >   + components       │
+│       app.ts           │
+│       login.ts         │
+│   + tests              │
+│     package.json       │
+│     README.md          │
+└────────────────────────┘
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [tree view pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) for the web. The roles and the keys are the same.
+
+## Examples
+
+- [File Explorer Tree](/examples/file-explorer-tree/)
+
+## Open And Closed Items
+
+Use the `expanded` property to say whether an item is open. Leave the symbol that shows it on the screen, such as `+` or `▸`, out of the item's label.
+
+An item with nothing inside it, such as a file, shouldn't have the property at all. If it's `false`, screen readers say that the file is collapsed, and the user will try to open it.
+
+```tree
+tree "Files"
+  treeitem "src", level 1, 1 of 4, expanded
+    treeitem "components", level 2, 1 of 3, not expanded, selected, focused
+    treeitem "app.ts", level 2, 2 of 3
+    treeitem "login.ts", level 2, 3 of 3
+  treeitem "tests", level 1, 2 of 4, not expanded
+  treeitem "package.json", level 1, 3 of 4
+  treeitem "README.md", level 1, 4 of 4
+```
+
+When an item opens or closes, keep the focus on it. The items inside it are added to the tree when it opens, and taken out when it closes.
+
+In tests with the [file explorer example](/examples/file-explorer-tree/), NVDA, Narrator and Orca read "collapsed" and "expanded", and JAWS read "closed" and "open". They read it when the user came to a folder, and again when the folder changed.
+
+## Items Inside Items
+
+On the screen, a tree is a list of rows, and the indent shows which folder a file is in. In the OSC 508 tree, put what's in a folder inside the folder's own element. Give each item a `level` too, counting from 1.
+
+The level isn't enough by itself. We also tested a version of the example that listed all the items in a row, with only `level` to tell them apart. JAWS, Narrator and Orca read the right levels, but NVDA read "level 1" for every item. NVDA ignores the level that the terminal gives it, and counts how many items the current one is inside.
+
+## Positions
+
+An item's position is its place among the items in the same folder, not its row on the screen. In the drawing above, "README.md" is on the seventh row, but it's 4 of 4.
+
+NVDA, JAWS and Narrator read the position. For an open folder, JAWS read how many items are in it instead, such as "3 items". Orca doesn't read positions unless the user turns them on in its settings.
+
+## Long Trees
+
+As in a [listbox](/patterns/listbox/#long-lists), send only the items that are on the screen. If the folder they're in has scrolled out of sight, send that too, without `bounds`, so that they still have something to be inside.

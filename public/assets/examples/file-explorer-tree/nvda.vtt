@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00.000 --> 00:07.340
+File explorer, grouping. Files, tree view. level 1, src, collapsed, 1 of 4
+
+00:07.340 --> 00:08.880
+[Right] expanded
+
+00:08.880 --> 00:11.680
+[Down] level 2, components, collapsed, 1 of 3
+
+00:11.680 --> 00:13.220
+[Right] expanded
+
+00:13.220 --> 00:16.220
+[Down] level 3, button.tsx, 1 of 2
+
+00:16.220 --> 00:19.090
+[Left] level 2, components, expanded, 1 of 3
+
+00:19.090 --> 00:20.350
+[Left] collapsed
+
+00:20.350 --> 00:23.170
+[End] level 1, README.md, 4 of 4
+
+00:23.170 --> 00:24.900
+[Enter] Opened README.md

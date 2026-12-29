@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00.000 --> 00:03.100
+Files tree, src, 1 of 4 level 1, collapsed, selected
+
+00:03.100 --> 00:04.390
+[Right] expanded
+
+00:04.390 --> 00:07.220
+[Down] components, 1 of 3 level 2, collapsed, selected
+
+00:07.220 --> 00:08.460
+[Right] expanded
+
+00:08.460 --> 00:11.120
+[Down] button.tsx, 1 of 2 level 3, selected
+
+00:11.120 --> 00:14.080
+[Left] components, 1 of 3 level 2, expanded, selected
+
+00:14.080 --> 00:15.190
+[Left] collapsed
+
+00:15.190 --> 00:17.700
+[End] README.md, 4 of 4 level 1, selected
+
+00:17.700 --> 00:18.900
+[Enter] Opened README.md

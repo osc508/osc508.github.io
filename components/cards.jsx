@@ -77,6 +77,15 @@ const drawings = {
       <path className="stroke dim" d="M20 53H66M20 68H54" />
     </>
   ),
+  // An open folder with the current item inside it, and a closed folder below
+  tree: (
+    <>
+      <path className="stroke" d="M12 16L18 22L24 16M32 19H66" />
+      <rect className="link" x="26" y="29" width="62" height="16" />
+      <path className="stroke on-link" d="M36 37H76" />
+      <path className="stroke dim" d="M36 53H72M36 67H80M15 77L21 83L15 89M32 83H62" />
+    </>
+  ),
 };
 
 export const Cards = ({ children }) => <ul className="cards">{children}</ul>;
