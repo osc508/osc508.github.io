@@ -39,6 +39,7 @@ try {
     typescript: () => run("node", [extract("typescript.mjs"), source, join(here, "node_modules/typescript/lib/typescript.js")]),
     python: () => run("python3", [extract("python.py"), source]),
     dotnet: () => run("dotnet", ["run", extract("dotnet.cs"), source]),
+    java: () => run(process.env.JAVA ?? "java", [extract("javadoc.java"), source]),
     c: () => run("node", [extract("c.mjs"), source]),
   }[lang]());
   for (const i of items) { i.concept = concept(lang, i); i.slug = slug(i); i.members = (i.members ?? []).filter((m) => m.doc !== "private"); }
@@ -59,7 +60,7 @@ try {
     parts.push(full ? own(readFileSync(text, "utf8"), item) : item.doc ? comment(item.doc, item) : "_Not described yet._");
     if (item.members.length) {
       const values = item.members.every((m) => /^[A-Z]/.test(m.name) && / = |^\w+(\(\w+\))?$/.test(m.sig));
-      parts.push(values ? "## Values" : lang === "dotnet" ? "## Properties" : "## Fields");
+      parts.push(values ? "## Values" : ["dotnet", "java"].includes(lang) ? "## Properties" : "## Fields");
       for (const m of item.members) {
         if (values && !m.doc) { parts.push(`- \`${m.sig}\``); continue; }
         if (values) { parts.push(`- \`${m.sig}\`: ${comment(m.doc, item).replace(/\s+/g, " ")}`); continue; }

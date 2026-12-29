@@ -3,7 +3,7 @@ Makes a client and asks the terminal whether it supports OSC 508. It doesn't wai
 
 Call it once the terminal is in raw mode. Otherwise the answer can show up on the screen as if someone had typed it.
 :::
-:::go typescript python dotnet c
+:::go typescript python dotnet java c
 Makes a client. It doesn't write anything to the terminal until you call {start}.
 :::
 
@@ -29,6 +29,10 @@ Makes a client. It doesn't write anything to the terminal until you call {start}
 :::dotnet
 - `name`: Your program's name, as people should hear it.
 - `write`: Writes text to the terminal straight away, such as `Console.Write`. Nothing else can be written in the middle of one call's text, but other output can go between calls.
+:::
+:::java
+- `name`: Your program's name, as people should hear it.
+- `write`: Writes text to the terminal straight away, so flush `System.out` after printing to it. Nothing else can be written in the middle of one call's text, but other output can go between calls.
 :::
 :::c
 - `in`: The file descriptor to read the terminal from. Only {suspend} and {close} read it. Everything else has to come through {feed}.
@@ -58,13 +62,13 @@ A client, which {close} frees. `NULL` if there was no memory for it.
 - It tells the terminal that your program takes actions that carry text, such as filling in a field. Those arrive as OSC sequences, so make sure that your key handling doesn't take them for typing.
 - If your program can't pass on its input, use {probe} instead.
 :::
-:::go typescript python dotnet c
+:::go typescript python dotnet java c
 - Callbacks run while {feed} is running. If your program has an event loop, have them add to it instead of drawing right away.
 :::
-:::dotnet
+:::dotnet java
 - Set the callbacks before you call {start}. They're described on the page for {type.client}.
 :::
-:::go typescript python dotnet c
+:::go typescript python dotnet java c
 - Without a callback for actions, screen reader users can read your program's interface but can't act on it through the tree.
 :::
 

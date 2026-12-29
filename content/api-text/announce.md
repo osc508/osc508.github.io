@@ -17,6 +17,9 @@ If the message is on screen, don't use this. Put it in the tree as an element wi
 :::dotnet
 - `priority`: `Priority.Polite` waits until the screen reader has finished speaking, and is what you get if you leave it out. `Priority.Assertive` interrupts it, so save that for what can't wait. See {type.priority}.
 :::
+:::java
+- `priority`: `Priority.POLITE` waits until the screen reader has finished speaking, and is what you get if you leave it out. `Priority.ASSERTIVE` interrupts it, so save that for what can't wait. See {type.priority}.
+:::
 :::c
 - `priority`: `OSC508_PRIORITY_POLITE` waits until the screen reader has finished speaking. `OSC508_PRIORITY_ASSERTIVE` interrupts it, so save that for what can't wait. See {type.priority}.
 :::

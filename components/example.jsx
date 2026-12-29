@@ -8,9 +8,9 @@ import { latest } from "../lib/versions.mjs";
 import { Copy } from "./copy.jsx";
 import { Tabs } from "./tabs.jsx";
 
-const languages = [["Python", "py"], ["Rust", "rs"], ["Go", "go"], ["TypeScript", "ts"], ["C#", "cs"], ["C", "c"]];
+const languages = [["Python", "py"], ["Rust", "rs"], ["Go", "go"], ["TypeScript", "ts"], ["C#", "cs"], ["Java", "java"], ["C", "c"]];
 
-const names = { sh: "Shell", tree: "Accessibility tree", toml: "TOML", c: "C", json: "JSON", go: "Go", rust: "Rust", typescript: "TypeScript", python: "Python", csharp: "C#" };
+const names = { sh: "Shell", tree: "Accessibility tree", toml: "TOML", c: "C", json: "JSON", go: "Go", rust: "Rust", typescript: "TypeScript", python: "Python", csharp: "C#", java: "Java", kotlin: "Kotlin", xml: "XML" };
 
 const themes = { light: lightstar, dark: darkstar };
 const plain = lightstar.colors["editor.foreground"];
@@ -49,9 +49,9 @@ export async function Program({ example, extension }) {
   return <div className="block"><div className="strip"><span>{example}.{extension}</span><Copy /></div><pre className="code program"><code dangerouslySetInnerHTML={{ __html: await highlight(code, extension) }} /></pre></div>;
 }
 
-// The same in every language.
+// The same in every language that it's been written in.
 export function Code({ example }) {
-  const tabs = languages.map(([name, extension]) => ({ name, panel: <Program example={example} extension={extension} /> }));
+  const tabs = languages.filter(([, extension]) => existsSync(`content/examples/${example}/${example}.${extension}`)).map(([name, extension]) => ({ name, panel: <Program example={example} extension={extension} /> }));
   return <Tabs label="Language" remember="language" tabs={tabs} />;
 }
 

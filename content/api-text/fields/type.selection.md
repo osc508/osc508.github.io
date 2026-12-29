@@ -14,6 +14,9 @@ It's counted in characters from 0, as Python's own string indexes are.
 :::dotnet
 It's counted in Unicode code points from 0, which isn't how .NET strings count. {code-point-offset} converts from indexes in a string.
 :::
+:::java
+It's counted in Unicode code points from 0, which isn't how Java strings count. {code-point-offset} converts from indexes in a string.
+:::
 
 ## focus
 

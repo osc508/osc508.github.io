@@ -1,0 +1,64 @@
+import { Program } from "../../components/example.jsx";
+import { ReferenceLink } from "../../components/reference.jsx";
+
+export const title = "Java Library";
+export const description = "How to install the OSC 508 library for Java and Kotlin and use it to make a terminal program accessible.";
+
+# Java OSC 508 Library
+
+This library adds OSC 508 support to terminal programs written in Java, Kotlin and other JVM languages.
+
+You need Java 8 or later. The library has no dependencies, and works with any TUI framework.
+
+## Installation
+
+With Maven:
+
+```xml
+<dependency>
+  <groupId>io.github.osc508</groupId>
+  <artifactId>osc508</artifactId>
+  <version>0.4.0</version>
+</dependency>
+```
+
+With Gradle:
+
+```kotlin
+implementation("io.github.osc508:osc508:0.4.0")
+```
+
+## Example
+
+This is a whole program with a button that starts and stops a dev server, from the [Button With Changing Label example](/examples/button-changing-label/).
+
+<Program example="button-changing-label" extension="java" />
+
+To run it on Linux or macOS, save it as `button.java`. With Java 11 or later, you don't need a project. Download the library, and run the program with it:
+
+```sh
+curl -O https://repo1.maven.org/maven2/io/github/osc508/osc508/0.4.0/osc508-0.4.0.jar
+java -cp osc508-0.4.0.jar button.java
+```
+
+Press Space or Enter to press the button, and Ctrl+C to leave. To hear it with a screen reader, run it in a terminal that supports OSC 508, such as [Ectoplasm](/downloads/ectoplasm/).
+
+## Kotlin
+
+The library works the same way in Kotlin, which knows what can be `null`:
+
+```kotlin
+val client = Client("myapp") { print(it); System.out.flush() }
+    .onDemand { app.redraw() }
+    .onAction { action -> app.act(action) }
+client.start()
+
+val files = Element(Role.LISTBOX, "files")
+    .label("Files")
+    .children(app.files.map { Element(Role.OPTION, it.path).label(it.name) })
+client.publish(Tree(files).focus(app.current.path))?.let { log(it.message()) }
+```
+
+## API Reference
+
+Every function and type is described in the <ReferenceLink lang="java" />.

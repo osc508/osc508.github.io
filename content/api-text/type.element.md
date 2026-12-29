@@ -6,6 +6,9 @@ Every field is described below. Fill in the ones that apply and leave out the re
 :::dotnet
 Every property is described below. Set the ones that apply and leave out the rest. Most elements need only a key, a role and a label.
 :::
+:::java
+Every property is described below. Each has a method that sets it and returns the element, and one with the same name that reads it. Set the ones that apply and leave out the rest. Most elements need only a key, a role and a label.
+:::
 :::c
 Make one with {add}, then fill in what applies. Every field is described below. Whatever you don't set is left out, and most elements need only a key, a role and a label.
 :::

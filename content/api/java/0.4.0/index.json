@@ -1,0 +1,372 @@
+[
+  {
+    "slug": "actionname",
+    "name": "ActionName",
+    "short": "ActionName",
+    "group": "Types",
+    "concept": "type.actionname",
+    "signature": "public enum ActionName {\n    CLICK,\n    FOCUS,\n    EXPAND,\n    COLLAPSE,\n    INCREMENT,\n    DECREMENT,\n    SCROLL_INTO_VIEW,\n    SCROLL_UP,\n    SCROLL_DOWN,\n    SHOW_CONTEXT_MENU,\n    DISMISS,\n    CUSTOM,\n    SET_VALUE,\n    SET_SELECTION,\n}",
+    "summary": "Something that can be done to an element (§9.1).",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/ActionName.java#L6"
+  },
+  {
+    "slug": "actionrequest",
+    "name": "ActionRequest",
+    "short": "ActionRequest",
+    "group": "Types",
+    "concept": "type.action",
+    "signature": "public final class ActionRequest {\n    public ActionRequest(String key, ActionName name)\n    public String key()\n    public ActionName name()\n    public @Nullable Integer customId()\n    public @Nullable String value()\n    public @Nullable Double num()\n    public @Nullable Selection selection()\n}",
+    "summary": "Something a consumer asked the program to do.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/ActionRequest.java#L7"
+  },
+  {
+    "slug": "actionrequest-custom",
+    "name": "ActionRequest.custom",
+    "short": "ActionRequest.custom",
+    "group": "Types",
+    "concept": "actionrequest.custom",
+    "signature": "public static ActionRequest custom(String key, int id)",
+    "summary": "Creates a request for one of an element's own actions.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/ActionRequest.java#L48"
+  },
+  {
+    "slug": "actionrequest-setvalue",
+    "name": "ActionRequest.setValue",
+    "short": "ActionRequest.setValue",
+    "group": "Types",
+    "concept": "actionrequest.setvalue",
+    "signature": "public static ActionRequest setValue(String key, String value)",
+    "summary": "Creates a request to change an element's text.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/ActionRequest.java#L59"
+  },
+  {
+    "slug": "actionrequest-setnum",
+    "name": "ActionRequest.setNum",
+    "short": "ActionRequest.setNum",
+    "group": "Types",
+    "concept": "actionrequest.setnum",
+    "signature": "public static ActionRequest setNum(String key, double num)",
+    "summary": "Creates a request to change an element's number.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/ActionRequest.java#L70"
+  },
+  {
+    "slug": "actionrequest-setselection",
+    "name": "ActionRequest.setSelection",
+    "short": "ActionRequest.setSelection",
+    "group": "Types",
+    "concept": "actionrequest.setselection",
+    "signature": "public static ActionRequest setSelection(String key, Selection selection)",
+    "summary": "Creates a request to move the caret or the selection in an element's text.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/ActionRequest.java#L81"
+  },
+  {
+    "slug": "bounds",
+    "name": "Bounds",
+    "short": "Bounds",
+    "group": "Types",
+    "concept": "type.bounds",
+    "signature": "public final class Bounds {\n    public Bounds(int col, int row, int cols, int rows)\n    public int col()\n    public int row()\n    public int cols()\n    public int rows()\n}",
+    "summary": "A rectangle of cells, relative to the program's region: the whole screen for a fullscreen program.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Bounds.java#L11"
+  },
+  {
+    "slug": "checked",
+    "name": "Checked",
+    "short": "Checked",
+    "group": "Types",
+    "concept": "type.checked",
+    "signature": "public enum Checked {\n    FALSE,\n    TRUE,\n    MIXED,\n}",
+    "summary": "Whether something is checked.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Checked.java#L6"
+  },
+  {
+    "slug": "checked-of",
+    "name": "Checked.of",
+    "short": "Checked.of",
+    "group": "Types",
+    "concept": "checked.of",
+    "signature": "public static Checked of(boolean checked)",
+    "summary": "Converts a `boolean`.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Checked.java#L24"
+  },
+  {
+    "slug": "client",
+    "name": "Client",
+    "short": "Client",
+    "group": "Client",
+    "concept": "type.client",
+    "signature": "public final class Client implements AutoCloseable",
+    "summary": "Your program's connection to the terminal for OSC 508.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L19"
+  },
+  {
+    "slug": "client-new",
+    "name": "new Client",
+    "short": "new Client",
+    "group": "Client",
+    "concept": "new",
+    "signature": "new Client(String name, Consumer<String> write)",
+    "summary": "Makes a client.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L80"
+  },
+  {
+    "slug": "client-supported",
+    "name": "Client.supported",
+    "short": "supported",
+    "group": "Client",
+    "concept": "supported",
+    "signature": "public @Nullable Boolean supported()",
+    "summary": "Says whether the terminal supports OSC 508.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L142"
+  },
+  {
+    "slug": "client-wanted",
+    "name": "Client.wanted",
+    "short": "wanted",
+    "group": "Client",
+    "concept": "wanted",
+    "signature": "public boolean wanted()",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L156"
+  },
+  {
+    "slug": "client-drained",
+    "name": "Client.drained",
+    "short": "drained",
+    "group": "Client",
+    "concept": "drained",
+    "signature": "public boolean drained()",
+    "summary": "Says whether the terminal has answered everything that the client asked it.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L166"
+  },
+  {
+    "slug": "client-start",
+    "name": "Client.start",
+    "short": "start",
+    "group": "Client",
+    "concept": "start",
+    "signature": "public void start()",
+    "summary": "Asks the terminal whether it supports OSC 508.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L179"
+  },
+  {
+    "slug": "client-feed",
+    "name": "Client.feed",
+    "short": "feed",
+    "group": "Client",
+    "concept": "feed",
+    "signature": "public boolean feed(String input)\npublic boolean feed(byte[] input)\npublic boolean feed(byte[] input, int offset, int length)",
+    "summary": "Looks for the terminal's messages in your program's input.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L198"
+  },
+  {
+    "slug": "client-publish",
+    "name": "Client.publish",
+    "short": "publish",
+    "group": "Client",
+    "concept": "publish",
+    "signature": "public @Nullable TreeError publish(Tree tree)",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L312"
+  },
+  {
+    "slug": "client-clear",
+    "name": "Client.clear",
+    "short": "clear",
+    "group": "Client",
+    "concept": "clear",
+    "signature": "public void clear()",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L347"
+  },
+  {
+    "slug": "client-announce",
+    "name": "Client.announce",
+    "short": "announce",
+    "group": "Client",
+    "concept": "announce",
+    "signature": "public void announce(String text)\npublic void announce(String text, Priority priority)",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L367"
+  },
+  {
+    "slug": "client-suspend",
+    "name": "Client.suspend",
+    "short": "suspend",
+    "group": "Client",
+    "concept": "suspend",
+    "signature": "public boolean suspend()\npublic boolean suspend(Duration timeout)",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L398"
+  },
+  {
+    "slug": "client-resume",
+    "name": "Client.resume",
+    "short": "resume",
+    "group": "Client",
+    "concept": "resume",
+    "signature": "public void resume()",
+    "summary": "Starts the session again after [`Client.suspend`](client-suspend.md).",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L426"
+  },
+  {
+    "slug": "client-close",
+    "name": "Client.close",
+    "short": "close",
+    "group": "Client",
+    "concept": "close",
+    "signature": "public void close()\npublic boolean close(Duration timeout)",
+    "summary": "Ends the session for good.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Client.java#L442"
+  },
+  {
+    "slug": "customaction",
+    "name": "CustomAction",
+    "short": "CustomAction",
+    "group": "Types",
+    "concept": "type.customaction",
+    "signature": "public final class CustomAction {\n    public CustomAction(int id, String label)\n    public int id()\n    public String label()\n}",
+    "summary": "An action of the program's own (§9.2).",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/CustomAction.java#L7"
+  },
+  {
+    "slug": "element",
+    "name": "Element",
+    "short": "Element",
+    "group": "Types",
+    "concept": "type.element",
+    "signature": "public final class Element {\n    public Element(Role role)\n    public Element(Role role, @Nullable String key)\n    public Element role(Role role)\n    public Element key(@Nullable String key)\n    public Element label(@Nullable String label)\n    public Element value(@Nullable String value)\n    public Element description(@Nullable String description)\n    public Element placeholder(@Nullable String placeholder)\n    public Element lang(@Nullable String lang)\n    public Element actions(ActionName... actions)\n    public Element actions(Collection<ActionName> actions)\n    public Element customActions(CustomAction... customActions)\n    public Element customActions(Collection<CustomAction> customActions)\n    public Element selected(@Nullable Boolean selected)\n    public Element checked(boolean checked)\n    public Element checked(@Nullable Checked checked)\n    public Element expanded(@Nullable Boolean expanded)\n    public Element pressed(@Nullable Boolean pressed)\n    public Element busy(boolean busy)\n    public Element disabled(boolean disabled)\n    public Element required(boolean required)\n    public Element invalid(boolean invalid)\n    public Element secret(boolean secret)\n    public Element multiline(boolean multiline)\n    public Element multiselectable(boolean multiselectable)\n    public Element readOnly(boolean readOnly)\n    public Element num(@Nullable Number num)\n    public Element min(@Nullable Number min)\n    public Element max(@Nullable Number max)\n    public Element step(@Nullable Number step)\n    public Element pos(@Nullable Integer pos)\n    public Element size(@Nullable Integer size)\n    public Element level(@Nullable Integer level)\n    public Element rows(@Nullable Integer rows)\n    public Element cols(@Nullable Integer cols)\n    public Element row(@Nullable Integer row)\n    public Element col(@Nullable Integer col)\n    public Element live(@Nullable Live live)\n    public Element selection(@Nullable Selection selection)\n    public Element bounds(@Nullable Bounds bounds)\n    public Element labelledBy(String... labelledBy)\n    public Element labelledBy(Collection<String> labelledBy)\n    public Element describedBy(String... describedBy)\n    public Element describedBy(Collection<String> describedBy)\n    public Element controls(String... controls)\n    public Element controls(Collection<String> controls)\n    public Element activeDescendant(@Nullable String activeDescendant)\n    public Element children(Element... children)\n    public Element children(Collection<Element> children)\n}",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Element.java#L21"
+  },
+  {
+    "slug": "live",
+    "name": "Live",
+    "short": "Live",
+    "group": "Types",
+    "concept": "type.live",
+    "signature": "public enum Live {\n    OFF,\n    POLITE,\n    ASSERTIVE,\n}",
+    "summary": "How changes to an element are announced (§7.4).",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Live.java#L6"
+  },
+  {
+    "slug": "presentation",
+    "name": "Presentation",
+    "short": "Presentation",
+    "group": "Types",
+    "concept": "type.presentation",
+    "signature": "public enum Presentation {\n    REPLACE,\n    SUPPLEMENT,\n}",
+    "summary": "Whether a tree stands in for the terminal's text or adds to it (§11.3).",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Presentation.java#L6"
+  },
+  {
+    "slug": "priority",
+    "name": "Priority",
+    "short": "Priority",
+    "group": "Types",
+    "concept": "type.priority",
+    "signature": "public enum Priority {\n    POLITE,\n    ASSERTIVE,\n}",
+    "summary": "How soon an announcement is spoken.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Priority.java#L6"
+  },
+  {
+    "slug": "region",
+    "name": "Region",
+    "short": "Region",
+    "group": "Types",
+    "concept": "type.region",
+    "signature": "public final class Region {\n    public Region(int rows)\n    public Region(int rows, @Nullable Integer cursor)\n    public int rows()\n    public @Nullable Integer cursor()\n}",
+    "summary": "The part of the screen an inline program draws in (§7.5).",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Region.java#L7"
+  },
+  {
+    "slug": "role",
+    "name": "Role",
+    "short": "Role",
+    "group": "Types",
+    "concept": "type.role",
+    "signature": "public enum Role {\n    GENERIC,\n    GROUP,\n    REGION,\n    HEADING,\n    PARAGRAPH,\n    TEXT,\n    SEPARATOR,\n    TOOLBAR,\n    DOCUMENT,\n    LOG,\n    STATUS,\n    ALERT,\n    TIMER,\n    FIGURE,\n    IMAGE,\n    NOTE,\n    CODE,\n    TERMINAL,\n    BUTTON,\n    LINK,\n    CHECKBOX,\n    RADIO,\n    RADIO_GROUP,\n    SWITCH,\n    TEXTBOX,\n    SEARCHBOX,\n    COMBOBOX,\n    SLIDER,\n    SPIN_BUTTON,\n    PROGRESS_BAR,\n    METER,\n    SCROLLBAR,\n    LIST,\n    LIST_ITEM,\n    LISTBOX,\n    OPTION,\n    MENU,\n    MENU_BAR,\n    MENU_ITEM,\n    MENU_ITEM_CHECKBOX,\n    MENU_ITEM_RADIO,\n    TAB_LIST,\n    TAB,\n    TAB_PANEL,\n    TREE,\n    TREE_ITEM,\n    TABLE,\n    GRID,\n    ROW,\n    ROW_GROUP,\n    CELL,\n    GRID_CELL,\n    COLUMN_HEADER,\n    ROW_HEADER,\n    DIALOG,\n    ALERT_DIALOG,\n    TOOLTIP,\n}",
+    "summary": "What an element is.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Role.java#L6"
+  },
+  {
+    "slug": "selection",
+    "name": "Selection",
+    "short": "Selection",
+    "group": "Types",
+    "concept": "type.selection",
+    "signature": "public final class Selection {\n    public Selection(int anchor, int focus)\n    public int anchor()\n    public int focus()\n}",
+    "summary": "A caret, when both ends are equal, or a selection in an element's value.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Selection.java#L13"
+  },
+  {
+    "slug": "selection-fromindexes",
+    "name": "Selection.fromIndexes",
+    "short": "Selection.fromIndexes",
+    "group": "Types",
+    "concept": "code-point-offset",
+    "signature": "public static Selection fromIndexes(String value, int anchor, int focus)",
+    "summary": "Converts indexes into a Java string.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Selection.java#L36"
+  },
+  {
+    "slug": "selection-anchorindex",
+    "name": "Selection.anchorIndex",
+    "short": "Selection.anchorIndex",
+    "group": "Types",
+    "concept": "string-index",
+    "signature": "public int anchorIndex(String value)",
+    "summary": "Converts where the selection started to an index into a Java string.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Selection.java#L46"
+  },
+  {
+    "slug": "selection-focusindex",
+    "name": "Selection.focusIndex",
+    "short": "Selection.focusIndex",
+    "group": "Types",
+    "concept": "selection.focusindex",
+    "signature": "public int focusIndex(String value)",
+    "summary": "Converts where the caret is to an index into a Java string.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Selection.java#L56"
+  },
+  {
+    "slug": "tree",
+    "name": "Tree",
+    "short": "Tree",
+    "group": "Types",
+    "concept": "type.tree",
+    "signature": "public final class Tree {\n    public Tree(Element root)\n    public Tree root(Element root)\n    public Tree focus(@Nullable String focus)\n    public Tree presentation(Presentation presentation)\n    public Tree region(@Nullable Region region)\n}",
+    "summary": "A program's whole interface, as it is on screen now.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Tree.java#L7"
+  },
+  {
+    "slug": "tree-format",
+    "name": "Tree.format",
+    "short": "Tree.format",
+    "group": "Types",
+    "concept": "format",
+    "signature": "public String format()",
+    "summary": "Writes the tree out as it would be sent, for a test to compare, one element to a line, without a terminal (§11.5).",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/Tree.java#L118"
+  },
+  {
+    "slug": "treeerror",
+    "name": "TreeError",
+    "short": "TreeError",
+    "group": "Types",
+    "concept": "type.error",
+    "signature": "public enum TreeError {\n    TOO_DEEP,\n    TOO_MANY_CHILDREN,\n    TOO_MANY_NODES,\n    TOO_LARGE,\n}",
+    "summary": "Why a tree couldn't be sent.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/TreeError.java#L7"
+  },
+  {
+    "slug": "treeerror-message",
+    "name": "TreeError.message",
+    "short": "TreeError.message",
+    "group": "Types",
+    "concept": "treeerror.message",
+    "signature": "public String message()",
+    "summary": "What's wrong, in words.",
+    "source": "https://github.com/osc508/java/blob/v0.4.0/src/main/java/io/github/osc508/TreeError.java#L31"
+  }
+]

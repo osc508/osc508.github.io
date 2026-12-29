@@ -7,6 +7,11 @@ The terminal's messages arrive mixed in with key presses. They tell the client w
 :::rust go typescript dotnet
 - `input`: What your program read. It can be split anywhere, even in the middle of a message.
 :::
+:::java
+- `input`: What your program read, as text or as bytes. It can be split anywhere, even in the middle of a message.
+- `offset`: Where in `input` the bytes that your program read start.
+- `length`: How many bytes that is.
+:::
 :::python
 - `data`: What your program read. It can be split anywhere, even in the middle of a message.
 :::
@@ -17,7 +22,7 @@ The terminal's messages arrive mixed in with key presses. They tell the client w
 
 ## Returns
 
-:::rust go typescript dotnet
+:::rust go typescript dotnet java
 `true` if the input was nothing but whole messages for the client, so you can skip it. Otherwise `false`, and you handle the input as usual.
 :::
 :::python
@@ -51,11 +56,15 @@ An {type.input}:
 - `Console.ReadKey` gives you the terminal's messages one character at a time, starting with Escape. Collect a whole message before you pass it on. Otherwise, your program takes its characters for key presses. The `Read` function in the [button example](/examples/button-changing-label/) does that.
 - If your program reads bytes from standard input, pass them on as they are.
 :::
+:::java
+- The callbacks you set on the {type.client} are called before this returns.
+- If your program uses Lanterna, Lanterna reads the terminal itself. The [library's README](https://github.com/osc508/java#with-lanterna) explains how to get the terminal's messages from it.
+:::
 - When a message and a key press arrive in the same read, it counts as something to handle. Your own input handling then sees the message too, so it has to ignore escape sequences that it doesn't know.
 :::rust
 - crossterm drops the terminal's messages before your program sees them. Our [patched version](https://github.com/osc508/crossterm/tree/osc508) passes them on as `Event::Sequence`.
 :::
-:::go typescript python dotnet
+:::go typescript python dotnet java
 - Keep calling it while {suspend} or {close} is waiting, because that's how they find out that the terminal has finished.
 :::
 

@@ -6,6 +6,9 @@ You need it if your program reads its input on the same thread that calls {suspe
 :::dotnet
 You need it if your program reads its input on the same thread that calls {suspend} or {close}. Call those with `TimeSpan.Zero`, and then keep passing input to {feed} until this is true. After that, none of the terminal's messages can end up in the program that uses the terminal next.
 :::
+:::java
+You need it if your program reads its input on the same thread that calls {suspend} or {close}. Call those with `Duration.ZERO`, and then keep passing input to {feed} until this is true. After that, none of the terminal's messages can end up in the program that uses the terminal next.
+:::
 
 ## Example
 

@@ -24,14 +24,14 @@ Leave out what the other fields say. With "Save button", people hear "button" tw
 
 What the element holds: the text that's in a text field, or the text of a document.
 
-:::rust go typescript python dotnet
+:::rust go typescript python dotnet java
 For a number, such as a slider's, use `{.num}` instead.
 :::
 :::c
 For a number, such as a slider's, use {set-number} instead.
 :::
 
-:::rust typescript python dotnet
+:::rust typescript python dotnet java
 Give a text field a value even when it's empty. That's how the terminal can tell an empty field from an element that has no value. It matters most for a `combobox`, because one with no value and no `{.selection}` is taken for a menu that people can't type in.
 :::
 :::go
@@ -63,6 +63,9 @@ Actions of your own go in `{.custom-actions}`. `custom` is ignored here.
 :::dotnet
 Actions of your own go in `{.custom-actions}`. `ActionName.Custom` is ignored here.
 :::
+:::java
+Actions of your own go in `{.custom-actions}`. `ActionName.CUSTOM` is ignored here.
+:::
 :::typescript
 Actions of your own go in `{.custom-actions}`.
 :::
@@ -81,6 +84,9 @@ Combine them with `|`, as in `OSC508_ACTION_CLICK | OSC508_ACTION_FOCUS`. Action
 :::
 :::dotnet
 `ActionName.SetValue` and `ActionName.SetSelection` work only if you turn on `TextActions` on the {type.client}.
+:::
+:::java
+`ActionName.SET_VALUE` and `ActionName.SET_SELECTION` work only if you turn on `textActions` on the {type.client}.
 :::
 :::c
 `OSC508_ACTION_SET_VALUE` and `OSC508_ACTION_SET_SELECTION` work only if you turn on `text_actions` in the {type.options}.
@@ -105,7 +111,7 @@ Whether it's selected, in a list, a grid, a tree or a set of tabs.
 :::rust python
 For something that can be selected but isn't, say so with a false value. `None` means that it can't be selected at all.
 :::
-:::dotnet
+:::dotnet java
 For something that can be selected but isn't, use `false`. `null` means that it can't be selected at all.
 :::
 :::go
@@ -128,6 +134,9 @@ Whether a checkbox, a switch, a radio button or a menu item is checked. It can a
 :::dotnet
 `null` means that it can't be checked at all. A `bool` works here, and `Checked.Mixed` is for the third state. See {type.checked}.
 :::
+:::java
+`null` means that it can't be checked at all. A `boolean` works here, and `Checked.MIXED` is for the third state. See {type.checked}.
+:::
 :::go
 `Unset` means that it can't be checked at all. This is the only field that takes `Mixed`.
 :::
@@ -145,7 +154,7 @@ Whether it's open, for something that opens and closes, such as a folder in a tr
 :::rust python
 `None` means that it doesn't open or close.
 :::
-:::dotnet
+:::dotnet java
 `null` means that it doesn't open or close.
 :::
 :::go
@@ -165,7 +174,7 @@ Whether a toggle button is on, such as one for bold text.
 :::rust python
 `None` means that it's an ordinary button.
 :::
-:::dotnet
+:::dotnet java
 `null` means that it's an ordinary button.
 :::
 :::go
@@ -217,7 +226,7 @@ The value of something that's a number, such as a slider, a progress bar or a sp
 :::rust python
 `None` leaves it out, for progress that can't be measured.
 :::
-:::dotnet
+:::dotnet java
 `null` leaves it out, for progress that can't be measured.
 :::
 :::go

@@ -14,6 +14,12 @@ The terminal stops showing your program's tree. Without this, a screen reader co
 `timeout`
 : How long to wait for the terminal's last messages. A second if you leave it out. With `TimeSpan.Zero`, it doesn't wait.
 :::
+:::java
+## Parameters
+
+`timeout`
+: How long to wait for the terminal's last messages. A second if you leave it out. With `Duration.ZERO`, it doesn't wait.
+:::
 
 ## Returns
 
@@ -26,7 +32,7 @@ A promise that resolves once the terminal has sent its last messages, or after a
 :::python
 `True` if the terminal has sent its last messages, or `False` if the time ran out first.
 :::
-:::dotnet
+:::dotnet java
 `true` if the terminal has sent its last messages, or `false` if the time ran out first.
 :::
 
@@ -53,6 +59,9 @@ The messages still arrive through {feed}, so keep passing input to it from anoth
 :::dotnet
 The messages still arrive through {feed}, so keep passing input to it from another thread. If your program reads its input on the same thread, pass `TimeSpan.Zero`, and then keep reading input until {drained} is true.
 :::
+:::java
+The messages still arrive through {feed}, so keep passing input to it from another thread. If your program reads its input on the same thread, pass `Duration.ZERO`, and then keep reading input until {drained} is true.
+:::
 
 ## Things to know
 
@@ -65,7 +74,7 @@ The messages still arrive through {feed}, so keep passing input to it from anoth
 :::rust
 - Before your program exits, let the client be dropped, which does the same cleanup. `std::process::exit` doesn't drop anything, so call this first.
 :::
-:::go typescript python dotnet c
+:::go typescript python dotnet java c
 - Before your program exits, call {close} instead.
 :::
 

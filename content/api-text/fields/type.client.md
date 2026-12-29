@@ -12,6 +12,11 @@ Set it before you call {start}.
 
 ## text-actions
 
+:::dotnet
 Whether your program can take actions that carry text, such as filling in a field. Only turn it on if OSC sequences in your program's input reach {feed}, and your own key handling doesn't take them for typing. Leave it off if you read keys with `Console.ReadKey`, which loses part of them.
+:::
+:::java
+Whether your program can take actions that carry text, such as filling in a field. Only turn it on if OSC sequences in your program's input reach {feed}, and your own key handling doesn't take them for typing.
+:::
 
 Set it before you call {start}.

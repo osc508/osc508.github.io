@@ -1,6 +1,6 @@
 // What each language calls the same thing, so that switching language stays on it.
-export const LANGS = { rust: "Rust", go: "Go", typescript: "TypeScript", python: "Python", dotnet: ".NET", c: "C" };
-export const EXT = { rust: "rs", go: "go", typescript: "ts", python: "py", dotnet: "cs", c: "c" };
+export const LANGS = { rust: "Rust", go: "Go", typescript: "TypeScript", python: "Python", dotnet: ".NET", java: "Java", c: "C" };
+export const EXT = { rust: "rs", go: "go", typescript: "ts", python: "py", dotnet: "cs", java: "java", c: "c" };
 // What the code is marked as, if it isn't the same.
 export const code = (lang) => (lang === "dotnet" ? "csharp" : lang);
 const SAME = {
@@ -11,6 +11,7 @@ const SAME = {
   typescript: { "new Client": "new", "new TreeError": "error.new", TreeError: "type.error" },
   python: { "Client()": "new", "TreeError()": "error.new", TreeError: "type.error" },
   dotnet: { "new Client": "new", "Tree.Format": "format", "Selection.FromIndexes": "code-point-offset", "Selection.ToIndexes": "string-index", TreeError: "type.error", ActionRequest: "type.action" },
+  java: { "new Client": "new", "Tree.format": "format", "Selection.fromIndexes": "code-point-offset", "Selection.anchorIndex": "string-index", TreeError: "type.error", ActionRequest: "type.action" },
 };
 export function concept(lang, item) {
   const known = SAME[lang][item.name];

@@ -12,7 +12,7 @@ The terminal has forgotten your program's tree by then. If something still wants
 :::rust
 - If you made the client with {probe}, this waits for the terminal's answer, for up to half a second. Call it before anything else reads the terminal's input.
 :::
-:::go typescript python dotnet
+:::go typescript python dotnet java
 - A client that's been closed can't be resumed. Make a new one.
 :::
 
