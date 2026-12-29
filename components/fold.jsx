@@ -8,7 +8,7 @@ export function Fold({ className, label, summary, menu, children }) {
   const nav = useRef(null);
   useEffect(() => {
     const current = nav.current.querySelector("[aria-current]");
-    if (current && current.offsetTop > nav.current.clientHeight - 60) nav.current.scrollTop = current.offsetTop - nav.current.clientHeight / 2;
+    if (current && current.offsetTop > nav.current.clientHeight - 100) nav.current.scrollTop = current.offsetTop - nav.current.clientHeight / 2;
   }, []);
   return (
     <>
