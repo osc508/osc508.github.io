@@ -1,10 +1,11 @@
 import { Frame } from "../../../components/frame.jsx";
 import { changesIn } from "../../../lib/version-changes.mjs";
 import { dateOf, latest, versions } from "../../../lib/versions.mjs";
+import { alternates } from "../../../lib/alternates.mjs";
 
 const title = "OSC 508 spec: version history";
 const description = "Every version of the OSC 508 draft specification, and what changed in each.";
-export const metadata = { title, description, openGraph: { title, description, type: "website", url: "/specification/history/" } };
+export const metadata = { title, description, alternates: alternates("/specification/history/"), openGraph: { title, description, type: "website", url: "/specification/history/" } };
 
 export default function Page() {
   return (

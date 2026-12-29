@@ -9,7 +9,7 @@
     "update-spec": "node scripts/update-spec.mjs",
     "prepare-files": "node scripts/prepare-files.mjs",
     "dev": "npm run prepare-files && next dev",
-    "build": "npm run prepare-files && next build && node scripts/check-links.mjs",
+    "build": "npm run prepare-files && next build && node scripts/write-sitemap.mjs && node scripts/check-links.mjs",
     "add-api": "node scripts/add-api.mjs"
   },
   "dependencies": {

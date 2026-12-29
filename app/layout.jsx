@@ -1,3 +1,5 @@
+import { alternates } from "../lib/alternates.mjs";
+
 // A link rather than an import, because the library docs at /rust/, /go/ and /typescript/ use this file too.
 // Browsers keep it for a while, so raise the number when it changes.
 const stylesheet = "/assets/site.css?v=41";
@@ -11,7 +13,7 @@ export const metadata = {
     ],
     apple: "/assets/touch-icon.png",
   },
-  alternates: { types: { "application/rss+xml": [{ url: "/blog/feed.xml", title: "OSC 508 blog" }] } },
+  alternates: alternates(),
 };
 
 export default function Layout({ children }) {

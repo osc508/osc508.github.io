@@ -1,7 +1,8 @@
 import { Frame } from "../../components/frame.jsx";
 import Article, { title, description } from "../../content/patterns.mdx";
+import { alternates } from "../../lib/alternates.mjs";
 
-export const metadata = { title: `${title}: OSC 508`, description, openGraph: { title, description, type: "website", url: "/patterns/" } };
+export const metadata = { title: `${title}: OSC 508`, description, alternates: alternates("/patterns/"), openGraph: { title, description, type: "website", url: "/patterns/" } };
 
 export default function Page() {
   return (
