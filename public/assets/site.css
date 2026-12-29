@@ -261,7 +261,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .demo .screen { container-type: inline-size; padding: 1rem; }
 .demo .screen:focus-within { outline: 3px solid var(--link); outline-offset: -3px; border-radius: 0 0 7px 7px; }
 /* The cells shrink to fit the screen, because a terminal's rows can't wrap. */
-.demo .cells { position: relative; width: calc(var(--cols) * 1ch); margin-inline: auto; font: min(1rem, 100cqw / var(--cols) / .61)/1.2 var(--cells); }
+.demo .cells { position: relative; width: calc(var(--cols) * 1ch); margin-inline: auto; font: min(1.125rem, 100cqw / var(--cols) / .61)/1.2 var(--cells); }
 .demo .cells pre { font: inherit; padding: 0; white-space: pre; background: none; border-radius: 0; }
 .demo .cells pre div { position: relative; height: 1lh; }
 /* Stays in place after an emoji, which isn't always as wide as its cells. */
@@ -291,11 +291,13 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 }
 
 /* The same program on the landing page, with its tree in words and what a screen reader says. */
-.home > .landing { grid-template-columns: minmax(0, 1fr); margin-block: 1.6rem; }
+.home > .landing { container: landing / inline-size; margin-block: 1.6rem; }
+.landing .demo { grid-template-columns: minmax(0, 1fr); margin: 0; }
 .landing .strip { min-height: 2.8rem; }
 .landing .screen { padding: .8rem .6rem; }
-/* There's always room for one line that wraps, so the page doesn't move. */
-.landing .tree { flex: 1; min-height: calc(16.5em + 1.6rem); padding: .8rem 0; font-size: min(.78rem, 3vw); line-height: 1.65; }
+/* There's always room for the most lines that the tree wraps to, so the page doesn't move: 17 in a narrow panel, and 11 in a wider one. */
+.landing .tree { flex: 1; min-height: calc(17 * 1.65em + 1.6rem); padding: .8rem 0; font-size: .875rem; line-height: 1.65; }
+@container landing (min-width: 21.75rem) { .landing .tree { min-height: calc(11 * 1.65em + 1.6rem); } }
 .landing .tree div { padding: 0 .6rem 0 calc(.6rem + var(--depth) * 2ch + 2ch); text-indent: -2ch; border-left: 3px solid transparent; }
 .landing .tree .sent { border-left-color: var(--link); }
 .landing .tree .focus { background: var(--link); color: var(--ground); }
@@ -306,7 +308,18 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .landing .sent-key { font-size: .85rem; }
 .landing .sent-key::before { content: ""; display: inline-block; height: 1em; border-left: 3px solid var(--link); margin-right: .5em; vertical-align: -.15em; }
 .landing .said { padding: .8rem 1.1rem; font-size: 1.05rem; line-height: 1.5; min-height: calc(4.5em + 1.6rem); color: var(--heading); }
-@media (min-width: 44rem) { .home > .landing { grid-template: auto auto / minmax(0, 1fr) minmax(0, 1.08fr); } .landing .speech { grid-column: 1 / 3; } .landing .said { min-height: 0; } }
+/* The program and its tree are side by side where that leaves the program's text at about 14px or more. The tree's text is
+   smaller until there's room for it, because more lines would wrap and leave a gap under the program. */
+@container landing (min-width: 39rem) {
+  .landing .demo { grid-template: auto auto / minmax(0, 1fr) minmax(0, 1.08fr); }
+  .landing .speech { grid-column: 1 / 3; }
+  .landing .tree { font-size: .78rem; }
+  .landing .said { min-height: calc(3em + 1.6rem); }
+}
+@container landing (min-width: 42.5rem) {
+  .landing .tree { font-size: .875rem; }
+  .landing .said { min-height: 0; }
+}
 
 /* The messages in a session. The program, the terminal and the user each have a line, and messages are arrows between them. */
 .stage h2 { margin-top: 3rem; }
