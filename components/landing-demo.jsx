@@ -34,7 +34,7 @@ export function LandingDemo() {
       </section>
       {/* This isn't a live region: a real screen reader already reads the program itself. */}
       <section className="block speech" aria-labelledby="speech">
-        <div className="strip"><p id="speech">What a screen reader can say</p></div>
+        <div className="strip"><p id="speech">Screen reader announcement</p></div>
         <p className="said">“{said}”</p>
       </section>
     </div>
