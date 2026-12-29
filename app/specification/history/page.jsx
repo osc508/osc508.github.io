@@ -1,8 +1,9 @@
 import { Frame } from "../../../components/frame.jsx";
+import { changesIn } from "../../../lib/version-changes.mjs";
 import { dateOf, latest, versions } from "../../../lib/versions.mjs";
 
 const title = "OSC 508 spec: version history";
-const description = "Every version of the OSC 508 draft specification.";
+const description = "Every version of the OSC 508 draft specification, and what changed in each.";
 export const metadata = { title, description, openGraph: { title, description, type: "website", url: "/specification/history/" } };
 
 export default function Page() {
@@ -10,9 +11,13 @@ export default function Page() {
     <Frame here="/specification/history/">
       <main id="main" tabIndex={-1} className="home">
         <h1>{title}</h1>
+        <p><a href={`/specification/${latest}/#appendix-c-changes`}>Appendix C of the latest version</a> lists the changes in full.</p>
         <ul>
           {versions.map((version) => (
-            <li key={version}><a href={`/specification/${version}/`}>{version}</a>, {dateOf(version)}{version === latest && " (latest)"}</li>
+            <li key={version}>
+              <a href={`/specification/${version}/`}>{version}</a>, {dateOf(version)}{version === latest && " (latest)"}<br />
+              {changesIn(version)}
+            </li>
           ))}
         </ul>
       </main>

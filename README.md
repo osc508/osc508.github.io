@@ -11,7 +11,7 @@ npm run build    # writes out/, and checks every link
 ```
 
 - `content/landing.md` is the landing page. `{latest}` in it becomes the latest version of the spec, and `{latest post}` a card for the newest post on the blog. `{demo}` is where `components/landing-demo.jsx` goes: the program of the interactive demo, with its tree and a screen reader's words from `lib/demo-words.mjs`.
-- `content/spec` has a copy of every version of the specification, which is written in [osc508/spec](https://github.com/osc508/spec). Don't edit them here. `/specification/` redirects to the latest, and `/specification/history/` lists them all. The pages were under `/spec/` before, and those addresses redirect.
+- `content/spec` has a copy of every version of the specification, which is written in [osc508/spec](https://github.com/osc508/spec). Don't edit them here. `/specification/` redirects to the latest, and `/specification/history/` lists them all, with a line about each from `lib/version-changes.mjs`. The pages were under `/spec/` before, and those addresses redirect.
 - `components/interactive-demo.jsx` is the demo at `/specification/interactive-demo/`. The part that people use is in `components/demo-program.jsx`, because the landing page has it too. Its program is `lib/demo-program.mjs`, which uses the `osc508` package from npm, and its terminal is `lib/demo-terminal.mjs`. To move it to a newer version of the spec, update that package.
 - `app/specification/sequence-diagram` draws the messages of a whole session. `lib/message-sequence.mjs` records them from the demo's program and terminal during the build, and has the text for each. The build fails if the program sends something else than the text expects.
 - `content/patterns` and `content/examples` have the pages under `/patterns/` and `/examples/`, in MDX. `content/patterns.mdx` is the list of patterns, and the drawings on it are in `components/cards.jsx`. A pattern explains how something should work, and links to its examples. An example has a folder of the same name with its program in every language. The page shows those files, so they can be compiled and run as they are. Its demo videos are in `public/assets/examples`. A code block marked `tree` gets the colours for our way of writing down a tree, from `lib/tree-grammar.json`.
@@ -32,7 +32,7 @@ Tag it in osc508/spec, and with that repository checked out beside this one, run
 npm run update-spec 0.3.18
 ```
 
-That adds the version and makes it the latest, so the ones before it get a notice that they're outdated. Then commit and push.
+That adds the version and makes it the latest, so the ones before it get a notice that they're outdated. Add a line about what changed to `lib/version-changes.mjs`, which the build needs, then commit and push.
 
 ## Publishing a new version of a library
 

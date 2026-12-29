@@ -4,6 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { renderSpec } from "../lib/render-spec.mjs";
+import { changes } from "../lib/version-changes.mjs";
 
 const version = process.argv[2];
 if (!/^\d+(\.\d+)+$/.test(version ?? "")) {
@@ -16,3 +17,4 @@ const { title } = renderSpec(source, { isNew: true }); // stops at a broken refe
 if (!title.endsWith(` v${version}`)) throw new Error(`The title of v${version} names another version: ${title}`);
 writeFileSync(`content/spec/${version}.md`, source);
 console.log(`Added content/spec/${version}.md`);
+if (!changes[version]) console.log(`Now add a line about what changed in ${version} to lib/version-changes.mjs`);
