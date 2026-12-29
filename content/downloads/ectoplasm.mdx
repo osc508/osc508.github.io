@@ -18,11 +18,17 @@ Ectoplasm needs macOS 13 or later, and works on both Apple silicon and Intel.
 
 ### With Homebrew
 
+If you already have fzf from Homebrew, take it out of the way first:
+
+```sh
+brew unlink fzf
+```
+
+Then install Ectoplasm, and a version of the search tool fzf that supports OSC 508, so that there's something to try in it:
+
 ```sh
 brew install --cask osc508/tap/ectoplasm osc508/tap/fzf
 ```
-
-This also installs a version of the search tool fzf that supports OSC 508, so that there's something to try in it. If you already have fzf from Homebrew, run `brew unlink fzf` first.
 
 To update both later:
 
