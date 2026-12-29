@@ -26,9 +26,10 @@ export function LandingDemo() {
         <section className="block" aria-labelledby="tree">
           <div className="strip"><p id="tree">Accessibility tree</p>{sent.size > 0 && <span className="sent-key">Just sent</span>}</div>
           <pre className="tree">
-            {lines(terminal).map(({ id, depth, role, label, states }) => (
+            {lines(terminal).map(({ id, depth, role, label, states, description }) => (
               <div key={id} style={{ "--depth": depth }} className={[id === terminal.focus && "focus", sent.has(id) && "sent"].filter(Boolean).join(" ") || undefined}>
                 <span className="role">{role}</span>{label && <> <span className="string">"{label}"</span></>}{states.length > 0 && `${label ? "," : ""} ${states.join(", ")}`}
+                {description && <span className="description">description <span className="string">"{description}"</span></span>}
               </div>
             ))}
           </pre>
