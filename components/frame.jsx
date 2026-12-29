@@ -4,6 +4,7 @@ import { groups } from "../lib/site-map.mjs";
 import { Contents } from "./contents.jsx";
 import { Header } from "./header.jsx";
 import { Fold } from "./fold.jsx";
+import { Group } from "./group.jsx";
 
 const Item = ({ name, href, here, children }) => <li><a href={href} aria-current={href === here ? "page" : undefined}>{name}</a>{children}</li>;
 
@@ -16,10 +17,9 @@ function Api({ lang, here }) {
     <ul>
       <Item name={`API reference (${versionAt(lang, at)})`} href={url(lang, at)} here={here}>
         {inside && apiGroups(lang, at).map(({ name, pages }) => (
-          <section key={name}>
-            <h3>{name}</h3>
-            <ul>{pages.map((page) => <Item key={page.slug} name={page.short.replace(/^osc508_/, "")} href={url(lang, at, page.slug)} here={here} />)}</ul>
-          </section>
+          <Group key={name} name={name}>
+            {pages.map((page) => <Item key={page.slug} name={page.short.replace(/^osc508_/, "")} href={url(lang, at, page.slug)} here={here} />)}
+          </Group>
         ))}
       </Item>
     </ul>
@@ -33,19 +33,16 @@ function Menu({ here }) {
   return (
     <Fold className="side" label="Pages" summary="All pages">
       {groups.map(({ name, pages }) => (
-        <section key={name}>
-          <h2>{name}</h2>
-          <ul>
-            {pages.map((page) => (
-              <Item key={page.href} {...page} here={here}>
-                {page.pages?.length > 0 && [page, ...page.pages].some(({ href }) => href === here) && (
-                  <ul>{page.pages.map((example) => <Item key={example.href} {...example} here={here} />)}</ul>
-                )}
-                {library(page.href) && here.startsWith(page.href) && <Api lang={library(page.href)} here={here} />}
-              </Item>
-            ))}
-          </ul>
-        </section>
+        <Group key={name} name={name}>
+          {pages.map((page) => (
+            <Item key={page.href} {...page} here={here}>
+              {page.pages?.length > 0 && [page, ...page.pages].some(({ href }) => href === here) && (
+                <ul>{page.pages.map((example) => <Item key={example.href} {...example} here={here} />)}</ul>
+              )}
+              {library(page.href) && here.startsWith(page.href) && <Api lang={library(page.href)} here={here} />}
+            </Item>
+          ))}
+        </Group>
       ))}
     </Fold>
   );

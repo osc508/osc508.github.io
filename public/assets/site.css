@@ -78,7 +78,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 /* The menu. The names line up with the logo, so the current page's background sticks out to the left. */
 .side { grid-area: 1 / 1; top: calc(1.5rem - var(--room)); margin-left: -.7rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .side section + section { margin-top: 1.4rem; }
-.side h2 { font-size: .95rem; font-weight: 600; padding: .3rem .7rem; }
+.side section > p { color: var(--heading); font-size: .95rem; font-weight: 600; line-height: 1.25; padding: .3rem .7rem; }
 .side a { padding: .3rem .7rem; border-radius: 6px; }
 .side [aria-current] { border-radius: 0 6px 6px 0; box-shadow: inset 3px 0 var(--link); }
 .side ul ul { margin: .2rem 0 .4rem .9rem; border-left: 1px solid var(--line); padding-left: .4rem; }
@@ -219,7 +219,7 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 
 /* API reference */
 .side section section { margin: .5rem 0 0 .9rem; }
-.side h3 { font-size: .85rem; font-weight: 600; color: var(--dim); padding: .2rem .7rem; }
+.side section section > p { color: var(--dim); font-size: .85rem; padding: .2rem .7rem; }
 .side section section ul { margin-top: 0; margin-left: 0; }
 .side section section a { overflow-wrap: anywhere; }
 .api h1 { overflow-wrap: anywhere; }
