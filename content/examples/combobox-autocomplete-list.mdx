@@ -12,6 +12,16 @@ This example illustrates the autocomplete behavior known as list autocomplete wi
 
 <Demos example="combobox-autocomplete-list" />
 
+## Moving Between The Field And The List
+
+Typing opens the list and narrows it down, while the focus stays in the field. The first match is the combobox's active option, so screen readers read it out as the user types, and Enter chooses it.
+
+The arrow keys move the focus into the list, onto the option itself. The text in the field stays as the user typed it until they press Enter. Any other key moves the focus back to the field, so the user can keep typing at any time. The [combobox pattern](/patterns/combobox/) explains why the focus moves here, when it wouldn't on the web.
+
+## Announcing The Number Of Matches
+
+The line below the field is a `status`, so screen readers read out "3 matches" without the focus moving there. When nothing matches, there's no list in the tree, and the status says "No matches".
+
 ## Example Code
 
 <Code example="combobox-autocomplete-list" />
