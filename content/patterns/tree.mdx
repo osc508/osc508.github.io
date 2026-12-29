@@ -56,7 +56,9 @@ In tests with the [file explorer example](/examples/file-explorer-tree/), NVDA, 
 
 On the screen, a tree is a list of rows, and the indent shows which folder a file is in. In the OSC 508 tree, put what's in a folder inside the folder's own element. Give each item a `level` too, counting from 1.
 
-The level isn't enough by itself. We also tested a version of the example that listed all the items in a row, with only `level` to tell them apart. JAWS, Narrator and Orca read the right levels, but NVDA read "level 1" for every item. NVDA ignores the level that the terminal gives it, and counts how many items the current one is inside.
+The level isn't enough by itself. We also tested a version of the example where no item was inside another, and only `level` said which ones belonged in a folder. JAWS, Narrator and Orca read the right levels, but NVDA read "level 1" for every item.
+
+That's because NVDA doesn't use `level`. It works the level out from which items are inside which. When "components" is inside "src" in the OSC 508 tree, NVDA reads "level 2". When it isn't inside another item, NVDA reads "level 1".
 
 ## Positions
 
