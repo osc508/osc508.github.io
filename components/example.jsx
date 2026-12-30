@@ -82,8 +82,13 @@ export function Demos({ example }) {
   return <Tabs label="Screen reader" remember="screen-reader" tabs={tabs} open="NVDA" />;
 }
 
-// A drawing of a program, which is a code block inside this, with a description of it.
-export const Art = ({ alt, children }) => <div role="img" aria-label={alt}>{children}</div>;
+// A drawing of a program, which is a code block inside this, with a description of it. The CSS makes the text
+// smaller on a narrow screen, so that the drawing's longest line fits without wrapping.
+export function Art({ alt, children }) {
+  const lines = children.props.children.props.children.trimEnd().split("\n");
+  const cols = Math.max(...lines.map((line) => [...line].length));
+  return <div className="drawing" role="img" aria-label={alt} style={{ "--cols": cols }}>{children}</div>;
+}
 
 // A link to a section of the latest spec.
 export const Spec = ({ id, children }) => <a href={`/specification/${latest}/#${id}`}>{children}</a>;
