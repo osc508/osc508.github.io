@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00.000 --> 00:02.120
+Coding agent grouping. Ran npm test collapsed button
+
+00:02.120 --> 00:03.160
+[Enter] return. expanded
+
+00:03.160 --> 00:06.020
+[Orca+Ctrl+Right] Output 24 tests passed 1 test failed: login redirect grouping
+
+00:06.020 --> 00:07.240
+[Orca+Ctrl+Down] 24 tests passed label
+
+00:07.240 --> 00:09.070
+[Orca+Ctrl+Right] 1 test failed: login redirect label
+
+00:09.070 --> 00:10.533
+[Space] space. collapsed

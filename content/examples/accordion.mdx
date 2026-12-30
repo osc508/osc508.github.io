@@ -1,0 +1,45 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Accordion";
+export const description = "A settings screen with sections that open and close in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Accordion Example
+
+This settings screen follows the [disclosure pattern](/patterns/disclosure/).
+This example illustrates three headings that each open a section. Any number of them can be open at the same time.
+
+## Demo Video
+
+<Demos example="accordion" />
+
+## Accordion Vs Single Disclosure
+
+An accordion is a set of disclosures whose buttons are also the headings of the screen. A single disclosure isn't a heading.
+
+An [example of a single disclosure](/examples/single-disclosure/) is also available.
+
+## Moving Around
+
+Tab and Shift+Tab move through the headings and the settings in open sections, from the top of the screen to the bottom. The settings in a closed section aren't in the tree, and Tab skips them.
+
+Enter and Space open and close a section. Space also turns a setting on and off.
+
+## Example Code
+
+<Code example="accordion" />
+
+## Example OSC 508 Accessibility Tree
+
+In the accordion example above, when the user has moved to "Editor" and opened it, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+heading, level 1
+  button "Appearance", not expanded
+heading, level 1
+  button "Editor", expanded, focused, controls "Editor"
+region "Editor"
+  checkbox "Word wrap", checked
+  checkbox "Line numbers", not checked
+heading, level 1
+  button "Privacy", not expanded
+```

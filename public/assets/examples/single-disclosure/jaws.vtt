@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.000 --> 00:03.620
+Coding agent. Ran npm test. Button. collapsed. To activate press spacebar
+
+00:03.620 --> 00:04.720
+[Enter] Enter… expanded
+
+00:04.720 --> 00:05.780
+[Shift+Numpad Plus] touch cursor
+
+00:05.780 --> 00:06.820
+[Right] Output. group
+
+00:06.820 --> 00:08.480
+[Right] 24 tests passed
+
+00:08.480 --> 00:10.590
+[Right] 1 test failed: login redirect
+
+00:10.590 --> 00:11.920
+[Numpad Plus twice] … PC Cursor
+
+00:11.920 --> 00:13.067
+[Space] Space… collapsed

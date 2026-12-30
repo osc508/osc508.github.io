@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00.000 --> 00:02.090
+Coding agent group, Ran npm test, button, collapsed
+
+00:02.090 --> 00:03.860
+[Enter] Ran npm test, button, expanded
+
+00:03.860 --> 00:05.460
+[Narrator+Right] Output group, 24 tests passed
+
+00:05.460 --> 00:06.860
+[Narrator+Right] 1 test failed: login redirect
+
+00:06.860 --> 00:07.860
+[Narrator+Left] 24 tests passed
+
+00:07.860 --> 00:09.710
+[Narrator+Left] Ran npm test, button, expanded
+
+00:09.710 --> 00:11.700
+[Space] Space. Ran npm test, button, collapsed

@@ -31,6 +31,15 @@ const drawings = {
       <rect className="dimmed" x="61" y="67" width="17" height="9" />
     </>
   ),
+  // An open button with an arrow, over what it shows, and a closed one below
+  disclosure: (
+    <>
+      <rect className="link" x="12" y="14" width="76" height="16" />
+      <path className="stroke on-link" d="M19 19L25 25L31 19M40 22H78" />
+      <path className="stroke dim" d="M32 42H78M32 56H64" />
+      <path className="stroke" d="M22 71L28 77L22 83M40 77H72" />
+    </>
+  ),
   // Three boxes in brackets, with the middle one checked
   checkbox: (
     <>

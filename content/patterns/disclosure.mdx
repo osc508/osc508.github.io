@@ -1,0 +1,70 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Disclosure Pattern";
+export const description = "How to deliver an accessible disclosure or accordion in a terminal program using OSC 508";
+
+# Disclosure Pattern
+
+A disclosure is a button that shows and hides the content below it. Several of them under each other, each with a section of its own, are called an accordion.
+
+Coding agents use disclosures to keep long output out of the way. In [Claude Code's fullscreen mode](https://code.claude.com/docs/en/fullscreen) and in OpenCode, clicking on a tool call shows the rest of it. The MCP and Todo lists in OpenCode's sidebar are an accordion.
+
+<Art alt="Two lines, each with an arrow in front of it. The first says “Searched for session timeout” and its arrow points down. Two file names are indented below it, auth.ts and login.ts. The second says “Read auth.ts” and its arrow points right, with nothing below it.">
+
+```
+▾ Searched for "session timeout"
+    auth.ts
+    login.ts
+▸ Read auth.ts
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) and [accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) for the web. The roles are the same.
+
+## Examples
+
+- [Single Disclosure](/examples/single-disclosure/)
+- [Accordion](/examples/accordion/)
+
+## Disclosure, Tree Or Menu
+
+These all open and close, but they aren't the same:
+
+- A disclosure is a `button`. What it opens can be anything, such as text or a form, and stays there until the user closes it.
+- In a [tree](/patterns/tree/), the items are all the same kind of thing, inside each other, and the arrow keys move between them.
+- A menu button opens a list of commands on top of the program. The focus moves into the menu, and the menu closes when the user picks something.
+
+## Open And Closed
+
+Use the `expanded` property on the button to say whether it's open. Send it when it's closed too, as `false`. Without it, the button sounds like any other, and nothing says that there's more to read.
+
+Leave the arrow out of the label, and keep the label the same in both states. A label that changes from "Show details" to "Hide details" says the same thing as `expanded`, so the user would hear it twice.
+
+The program doesn't need to announce that something opened or closed. The new state says so.
+
+We tested the examples with five screen readers. All of them say "collapsed" for a closed button and "expanded" for an open one. When the user opens or closes it, Orca, NVDA, JAWS and VoiceOver say just the new state, such as "expanded". Narrator says the whole button again: "Ran npm test, button, expanded".
+
+## What It Opens
+
+Add the content to the tree when it opens, right after the button, and take it out when it closes. Keep the focus on the button both times. If the program closes something that the focus is inside, move the focus to its button.
+
+While it's open, name the content in the button's `controls`. Leave `controls` out while it's closed, because there's nothing in the tree for it to point to.
+
+If the content is only text, it doesn't need the focus. The user can read it with the screen reader's own keys.
+
+This works in all five screen readers, and the focus stays on the button meanwhile. Give each line a `text` of its own, in a `group`, as in the [single disclosure example](/examples/single-disclosure/). Then the user can read the output line by line.
+
+## Using The Keyboard
+
+Some programs only open a disclosure with a mouse click, or have one key that opens all of them. Neither lets someone who uses the keyboard open just the one they want to read. Make each one a stop for the Tab key, or for whatever key moves through the program.
+
+Give the button the `click` action too, along with `expand` while it's closed and `collapse` while it's open. Then screen readers and AI agents can use it without the keyboard.
+
+## Headings In An Accordion
+
+In an accordion, put each button inside a `heading` with a `level`. The heading doesn't need a label of its own, because the button has one. The section that it opens can be a `region` with the same name as the button.
+
+When the focus moves to one of these buttons, Orca says "heading 1" before its name. VoiceOver only mentions the heading in the hint that follows after a pause, and NVDA, JAWS and Narrator don't say it. All five read the button's name once.
+
+The name of the region tells the user which section they have moved into. NVDA, JAWS, Narrator and VoiceOver say it when the focus moves to the first setting, and Orca doesn't.

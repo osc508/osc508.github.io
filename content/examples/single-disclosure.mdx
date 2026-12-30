@@ -1,0 +1,44 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Single Disclosure";
+export const description = "A line in a coding agent that opens to show the output of a tool call in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Single Disclosure Example
+
+This tool call in a coding agent follows the [disclosure pattern](/patterns/disclosure/).
+This example illustrates one line that opens to show more. Enter and Space open and close it.
+
+## Demo Video
+
+<Demos example="single-disclosure" />
+
+## Single Disclosure Vs Accordion
+
+A single disclosure stands on its own, between whatever else is on the screen. It's a button without a heading around it.
+
+An [example of an accordion](/examples/accordion/) is also available.
+
+## Reading The Output
+
+The output is a `group` with a `text` for each line, so that it can be read one line at a time instead of all at once.
+
+## Example Code
+
+<Code example="single-disclosure" />
+
+## Example OSC 508 Accessibility Tree
+
+In the single disclosure example above, before the user has opened it, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+button "Ran npm test", not expanded, focused
+```
+
+When the user presses Enter, the button is expanded and the output is in the tree.
+
+```tree
+button "Ran npm test", expanded, focused, controls "Output"
+group "Output"
+  text "24 tests passed"
+  text "1 test failed: login redirect"
+```
