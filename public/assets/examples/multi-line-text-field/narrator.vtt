@@ -1,22 +1,22 @@
 WEBVTT
 
-00:00.000 --> 00:01.870
-New commit group. Description. edit. Optional
+00:00.000 --> 00:02.010
+New commit group. Description. multi-line edit. Optional
 
-00:01.870 --> 00:05.320
+00:02.010 --> 00:05.430
 [The session ended] cap… h. e. space. s. e. s. s. i. o. n. space. e. n. d. e. d. new line
 
-00:05.320 --> 00:05.830
+00:05.430 --> 00:06.180
 [Enter] ended
 
-00:05.830 --> 00:07.620
+00:06.180 --> 00:07.890
 [too early] t. o. o. space. e. a. r. l. y
 
-00:07.620 --> 00:08.330
+00:07.890 --> 00:08.690
 [Up] The session ended
 
-00:08.330 --> 00:09.360
+00:08.690 --> 00:09.670
 [Tab] Commit. button
 
-00:09.360 --> 00:10.667
+00:09.670 --> 00:10.833
 [Space] space. Committed with a description

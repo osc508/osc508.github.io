@@ -47,7 +47,12 @@ In the same way as in any other program, the arrow keys read out one letter to t
 
 Set `multiline` on a field that accepts line breaks. Its `value` should only contain the line breaks that the user typed, each as a `\n`. If the program wraps a long line to fit the screen, leave that out.
 
-We tested a form with both kinds of field: a summary with one line, and an optional description with several. NVDA, JAWS, Narrator, Orca and VoiceOver all read "Description" and "Optional" when the user moved to the empty description. Only VoiceOver told the two kinds of field apart, in the hint that it reads after a pause: it called the summary a "text field" and the description a "text area". When the user came back to the description after writing two lines, NVDA and Orca read only the line with the cursor on it. JAWS said "Contains text", and Narrator and VoiceOver read both lines.
+We tested a form with both kinds of field: a summary with one line, and an optional description with several. NVDA, JAWS, Narrator, Orca and VoiceOver all read "Description" and "Optional" when the user moved to the empty description. NVDA, JAWS and Orca used the same word for both kinds of field, but two screen readers told them apart:
+
+- Narrator called the summary an "edit" and the description a "multi-line edit". It only does that when Windows Terminal is in English.
+- VoiceOver called the summary a "text field" and the description a "text area", in the hint that it reads after a pause.
+
+When the user came back to the description after writing two lines, NVDA and Orca read only the line with the cursor on it. JAWS said "Contains text", and Narrator and VoiceOver read both lines.
 
 ## Passwords
 
