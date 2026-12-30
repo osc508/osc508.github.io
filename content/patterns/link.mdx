@@ -48,11 +48,13 @@ Keep the spaces around the link in the text before and after it, so that the wor
 
 Put the page itself in a `region`. When it was a `group`, Orca read loose pieces of the sentences as part of the group's name, before the heading.
 
-We tested the [example](/examples/links-in-text/) with NVDA, JAWS, Narrator and Orca. All four say the link's words and "link" when the user moves to it with Tab. With the screen reader's own keys, all four read the whole sentence, and say that the link is one.
+We tested the [example](/examples/links-in-text/) with five screen readers. All of them say the link's words and "link" when the user moves to it with Tab.
+
+The user can also read the whole sentence with the screen reader's own keys, such as VO+Right in VoiceOver. All five stop at the text before the link, then at the link, and then at the text after it, and say that the link is one. Orca can read the whole line at once too.
 
 ## Following A Link
 
-When a link opens another page in the same program, move the focus to the heading of that page. All four screen readers then say the name of the page, so the program doesn't need to send an <Spec id="4-messages-from-the-program">announcement</Spec>. When the user goes back, put the focus on the link that they came from.
+When a link opens another page in the same program, move the focus to the heading of that page. All five screen readers then say the name of the page, so the program doesn't need to send an <Spec id="4-messages-from-the-program">announcement</Spec>. When the user goes back, put the focus on the link that they came from.
 
 Give the link the `click` action too, so that screen readers and AI agents can follow it without the keyboard.
 
