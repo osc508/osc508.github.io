@@ -2,29 +2,36 @@ import sys
 
 from osc508 import Bounds, Client, Element, Selection, Tree
 
-FIELDS = {"summary": "Summary", "description": "Description"}
-TAB_ORDER = [*FIELDS, "commit"]
-ROWS = {"summary": 0, "description": 2, "commit": 7}
-HEIGHTS = {"summary": 1, "description": 4}
-COL = 13  # where the fields start
-WIDTH = 40  # of a field
+COL = 13  # where the field starts
+WIDTH = 40  # of the field
+HEIGHT = 4
 
-focus = "summary"
-values = dict.fromkeys(FIELDS, "")
-caret = 0  # in the field that has the focus
+focus = "description"
+value = ""
+caret = 0  # in the field
 status = ""
 
 
 # Describes the screen to screen readers. Runs after every frame.
 def describe():
     children = [
-        *[field(key) for key in FIELDS],
+        Element(
+            "textbox",
+            key="description",
+            label="Description",
+            multiline=True,
+            placeholder="Optional",
+            value=value,
+            selection=Selection(caret, caret) if focus == "description" else None,
+            actions=["focus"],
+            bounds=Bounds(COL, 0, WIDTH, HEIGHT),
+        ),
         Element(
             "button",
             key="commit",
             label="Commit",
             actions=["click"],
-            bounds=Bounds(COL, ROWS["commit"], 10, 1),
+            bounds=Bounds(COL, 5, 10, 1),
         ),
         Element("status", key="status", value=status),
     ]
@@ -34,36 +41,21 @@ def describe():
     )
 
 
-def field(key):
-    return Element(
-        "textbox",
-        key=key,
-        label=FIELDS[key],
-        multiline=key == "description",
-        placeholder="Optional" if key == "description" else None,
-        value=values[key],
-        selection=Selection(caret, caret) if key == focus else None,
-        actions=["focus"],
-        bounds=Bounds(COL, ROWS[key], WIDTH, HEIGHTS[key]),
-    )
-
-
 def draw():
     write("\x1b[?25l\x1b[H\x1b[J")
-    for key, label in FIELDS.items():
-        draw_at(0, ROWS[key], f"{label}:")
-        lines = values[key].split("\n")
-        for i in range(HEIGHTS[key]):
-            line = lines[i] if i < len(lines) else ""
-            draw_at(COL, ROWS[key] + i, f"\x1b[4m{line:<{WIDTH}}\x1b[0m")
-    if not values["description"]:
-        draw_at(COL, ROWS["description"], "\x1b[2;4mOptional\x1b[0m")
+    draw_at(0, 0, "Description:")
+    lines = value.split("\n")
+    for i in range(HEIGHT):
+        line = lines[i] if i < len(lines) else ""
+        draw_at(COL, i, f"\x1b[4m{line:<{WIDTH}}\x1b[0m")
+    if not value:
+        draw_at(COL, 0, "\x1b[2;4mOptional\x1b[0m")
     style = "\x1b[7m" if focus == "commit" else ""
-    draw_at(COL, ROWS["commit"], f"{style}[ Commit ]\x1b[0m")
-    draw_at(COL, 9, status)
-    if focus in FIELDS:
+    draw_at(COL, 5, f"{style}[ Commit ]\x1b[0m")
+    draw_at(COL, 7, status)
+    if focus == "description":
         line, col = position()
-        draw_at(COL + col, ROWS[focus] + line, "\x1b[?25h")  # shows the cursor
+        draw_at(COL + col, line, "\x1b[?25h")  # shows the cursor
     if client.wanted:
         client.publish(describe())
 
@@ -74,19 +66,19 @@ def draw_at(col, row, text):
 
 # The line that the caret is on, and how far along it.
 def position():
-    before = values[focus][:caret].split("\n")
+    before = value[:caret].split("\n")
     return len(before) - 1, len(before[-1])
 
 
 def move_to(key):
     global focus, caret
     focus = key
-    caret = len(values.get(key, ""))
+    caret = len(value)
 
 
 def move_line(step):
     global caret
-    lines = values[focus].split("\n")
+    lines = value.split("\n")
     line, col = position()
     line += step
     if 0 <= line < len(lines):
@@ -95,50 +87,41 @@ def move_line(step):
 
 
 def edit(text, new_caret):
-    global caret, status
+    global value, caret, status
     lines = text.split("\n")
-    if len(lines) <= HEIGHTS[focus] and max(map(len, lines)) < WIDTH:
-        values[focus], caret, status = text, new_caret, ""
+    if len(lines) <= HEIGHT and max(map(len, lines)) < WIDTH:
+        value, caret, status = text, new_caret, ""
 
 
 def commit():
-    global values, caret, status
-    if values["summary"]:
-        # A real program would run Git.
-        status = f"Committed: {values['summary']}"
-        values = dict.fromkeys(FIELDS, "")
-        caret = 0
-    else:
-        status = "Enter a summary first"
+    global value, caret, status
+    # A real program would run Git.
+    status = f"Committed {'with' if value else 'without'} a description"
+    value = ""
+    caret = 0
 
 
 def press(key):
     global caret
     if key in ("\t", "\x1b[Z"):  # Tab and Shift+Tab
-        step = 1 if key == "\t" else -1
-        i = TAB_ORDER.index(focus) + step
-        move_to(TAB_ORDER[i % len(TAB_ORDER)])
+        move_to("commit" if focus == "description" else "description")
     elif focus == "commit":
         if key in (" ", "\r"):  # Space and Enter
             commit()
-    else:
-        text = values[focus]
-        if key == "\x1b[D":  # Left
-            caret = max(caret - 1, 0)
-        elif key == "\x1b[C":  # Right
-            caret = min(caret + 1, len(text))
-        elif key == "\x1b[A":  # Up
-            move_line(-1)
-        elif key == "\x1b[B":  # Down
-            move_line(1)
-        elif key == "\r" and focus == "summary":  # Enter
-            commit()
-        elif key == "\r":
-            edit(text[:caret] + "\n" + text[caret:], caret + 1)
-        elif key == "\x7f" and caret > 0:  # Backspace
-            edit(text[: caret - 1] + text[caret:], caret - 1)
-        elif len(key) == 1 and " " <= key <= "~":
-            edit(text[:caret] + key + text[caret:], caret + 1)
+    elif key == "\x1b[D":  # Left
+        caret = max(caret - 1, 0)
+    elif key == "\x1b[C":  # Right
+        caret = min(caret + 1, len(value))
+    elif key == "\x1b[A":  # Up
+        move_line(-1)
+    elif key == "\x1b[B":  # Down
+        move_line(1)
+    elif key == "\r":  # Enter
+        edit(value[:caret] + "\n" + value[caret:], caret + 1)
+    elif key == "\x7f" and caret > 0:  # Backspace
+        edit(value[: caret - 1] + value[caret:], caret - 1)
+    elif len(key) == 1 and " " <= key <= "~":
+        edit(value[:caret] + key + value[caret:], caret + 1)
 
 
 def on_action(action):

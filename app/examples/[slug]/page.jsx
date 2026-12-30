@@ -2,13 +2,18 @@ import { articles } from "../../../components/articles.jsx";
 import { Redirect, redirectMetadata } from "../../../components/redirect.jsx";
 import { moved } from "../../../lib/moved-examples.mjs";
 
-const load = (slug) => import(`../../../content/examples/${slug}.mdx`);
-const pages = articles("examples", load, { contents: true });
+const load = {
+  examples: (slug) => import(`../../../content/examples/${slug}.mdx`),
+  patterns: (slug) => import(`../../../content/patterns/${slug}.mdx`),
+};
+const pages = articles("examples", load.examples, { contents: true });
 
 // Where an example that has moved is now. Nothing for the others.
 async function target(params) {
-  const slug = moved[(await params).slug];
-  return slug && { title: (await load(slug)).title, url: `/examples/${slug}/` };
+  const url = moved[(await params).slug];
+  if (!url) return undefined;
+  const [, folder, slug] = url.split("/");
+  return { title: (await load[folder](slug)).title, url };
 }
 
 export const dynamicParams = false;

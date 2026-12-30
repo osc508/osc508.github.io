@@ -1,0 +1,47 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Single-Line Text Field";
+export const description = "A text field for the summary of a commit in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Single-Line Text Field Example
+
+This field for the summary of a commit follows the [text field pattern](/patterns/text-field/).
+This example illustrates a text field with one line.
+
+## Demo Video
+
+<Demos example="single-line-text-field" />
+
+## Single-Line Vs Multi-Line Text Fields
+
+A single-line text field doesn't accept line breaks, so Enter can do something else. In this example it commits, the same as the button. The program leaves the `multiline` property out.
+
+An [example of a multi-line text field](/examples/multi-line-text-field/) is also available.
+
+## Announcing The Result
+
+The line at the bottom is a `status`, so screen readers read out "Committed: Fix login redirect" without the focus moving there. If the summary is empty, it says "Enter a summary first".
+
+## Example Code
+
+<Code example="single-line-text-field" />
+
+## Example OSC 508 Accessibility Tree
+
+In the single-line text field example above, when the user has typed a summary, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+textbox "Summary", focused
+  value "Fix login redirect", caret at 18
+button "Commit"
+status ""
+```
+
+When the user presses Enter, the field is emptied and the status changes, which announces it.
+
+```tree
+textbox "Summary", focused
+  value "", caret at 0
+button "Commit"
+status "Committed: Fix login redirect"
+```

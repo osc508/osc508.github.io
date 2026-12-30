@@ -5,50 +5,37 @@
 
 #include "osc508.h"
 
-/* The fields and then the button, in the order that Tab moves through them. */
-enum { SUMMARY, DESCRIPTION, COMMIT, STOPS };
-enum { FIELDS = COMMIT };
-enum { LEFT = 13 /* where the fields start */, WIDTH = 40 /* of a field */ };
-static const struct { const char *key, *label; int row, rows; } stops[STOPS] = {
-	{ "summary", "Summary", 0, 1 },
-	{ "description", "Description", 2, 4 },
-	{ "commit", "Commit", 7, 1 },
-};
+enum { FIELD, COMMIT };
+enum { LEFT = 13 /* where the field starts */, WIDTH = 40 /* of the field */, HEIGHT = 4 };
 
 static struct osc508_client *client;
-static int focus = SUMMARY;
-static char values[FIELDS][4 * WIDTH];
-static int caret; /* in the field that has the focus */
+static int focus = FIELD;
+static char value[HEIGHT * WIDTH];
+static int caret; /* in the field */
 static char status[64];
 
 /* Describes the screen to screen readers. Runs after every frame. */
 static void describe(struct osc508_tree *tree)
 {
-	struct osc508_element *root, *element;
-	int i;
+	struct osc508_element *root, *field, *button;
 
 	root = osc508_add(tree, NULL, OSC508_ROLE_GROUP, "root");
 	root->label = "New commit";
-
-	for (i = 0; i < FIELDS; i++) {
-		element = osc508_add(tree, root, OSC508_ROLE_TEXTBOX, stops[i].key);
-		element->label = stops[i].label;
-		element->value = values[i];
-		element->actions = OSC508_ACTION_FOCUS;
-		osc508_set_bounds(element, LEFT, stops[i].row, WIDTH, stops[i].rows);
-		if (i == DESCRIPTION) {
-			element->multiline = 1;
-			element->placeholder = "Optional";
-		}
-		if (i == focus)
-			osc508_set_selection(element, caret, caret);
-	}
-	element = osc508_add(tree, root, OSC508_ROLE_BUTTON, stops[COMMIT].key);
-	element->label = stops[COMMIT].label;
-	element->actions = OSC508_ACTION_CLICK;
-	osc508_set_bounds(element, LEFT, stops[COMMIT].row, 10, 1);
+	field = osc508_add(tree, root, OSC508_ROLE_TEXTBOX, "description");
+	field->label = "Description";
+	field->multiline = 1;
+	field->placeholder = "Optional";
+	field->value = value;
+	field->actions = OSC508_ACTION_FOCUS;
+	osc508_set_bounds(field, LEFT, 0, WIDTH, HEIGHT);
+	if (focus == FIELD)
+		osc508_set_selection(field, caret, caret);
+	button = osc508_add(tree, root, OSC508_ROLE_BUTTON, "commit");
+	button->label = "Commit";
+	button->actions = OSC508_ACTION_CLICK;
+	osc508_set_bounds(button, LEFT, 5, 10, 1);
 	osc508_add(tree, root, OSC508_ROLE_STATUS, "status")->value = status;
-	tree->focus = stops[focus].key;
+	tree->focus = focus == FIELD ? "description" : "commit";
 }
 
 /* Finds the line that the caret is on, and how far along it. */
@@ -59,7 +46,7 @@ static void position(int *line, int *col)
 	*line = *col = 0;
 	for (i = 0; i < caret; i++) {
 		(*col)++;
-		if (values[focus][i] == '\n') {
+		if (value[i] == '\n') {
 			(*line)++;
 			*col = 0;
 		}
@@ -73,32 +60,28 @@ static void draw_at(int col, int row, const char *text)
 
 static void draw(void)
 {
-	int i, row, line, col;
+	const char *text = value;
+	int row, line, col;
 
 	fputs("\033[?25l\033[H\033[J", stdout);
-	for (i = 0; i < FIELDS; i++) {
-		const char *text = values[i];
+	draw_at(0, 0, "Description:");
+	for (row = 0; row < HEIGHT; row++) {
+		int length = (int)strcspn(text, "\n");
 
-		draw_at(0, stops[i].row, stops[i].label);
-		fputs(":", stdout);
-		for (row = 0; row < stops[i].rows; row++) {
-			int length = (int)strcspn(text, "\n");
-
-			draw_at(LEFT, stops[i].row + row, "\033[4m");
-			printf("%-*.*s\033[0m", WIDTH, length, text);
-			text += length;
-			if (*text)
-				text++;
-		}
+		draw_at(LEFT, row, "\033[4m");
+		printf("%-*.*s\033[0m", WIDTH, length, text);
+		text += length;
+		if (*text)
+			text++;
 	}
-	if (!*values[DESCRIPTION])
-		draw_at(LEFT, stops[DESCRIPTION].row, "\033[2;4mOptional\033[0m");
-	draw_at(LEFT, stops[COMMIT].row, focus == COMMIT ? "\033[7m" : "");
+	if (!*value)
+		draw_at(LEFT, 0, "\033[2;4mOptional\033[0m");
+	draw_at(LEFT, 5, focus == COMMIT ? "\033[7m" : "");
 	fputs("[ Commit ]\033[0m", stdout);
-	draw_at(LEFT, 9, status);
-	if (focus < FIELDS) {
+	draw_at(LEFT, 7, status);
+	if (focus == FIELD) {
 		position(&line, &col);
-		draw_at(LEFT + col, stops[focus].row + line, "\033[?25h"); /* shows the cursor */
+		draw_at(LEFT + col, line, "\033[?25h"); /* shows the cursor */
 	}
 	fflush(stdout);
 
@@ -115,12 +98,11 @@ static void draw(void)
 static void move_to(int i)
 {
 	focus = i;
-	caret = i < FIELDS ? (int)strlen(values[i]) : 0;
+	caret = (int)strlen(value);
 }
 
 static void move_line(int step)
 {
-	const char *text = values[focus];
 	int line, col, start = 0;
 
 	position(&line, &col);
@@ -128,16 +110,16 @@ static void move_line(int step)
 	if (line < 0)
 		return;
 	for (; line > 0; line--) {
-		start += (int)strcspn(text + start, "\n");
-		if (!text[start])
+		start += (int)strcspn(value + start, "\n");
+		if (!value[start])
 			return; /* there's no such line */
 		start++;
 	}
-	line = (int)strcspn(text + start, "\n");
+	line = (int)strcspn(value + start, "\n");
 	caret = start + (col < line ? col : line);
 }
 
-/* Whether a field's text still fits in it. */
+/* Whether the text still fits in the field. */
 static int fits(const char *text, int rows)
 {
 	size_t length = strcspn(text, "\n");
@@ -150,41 +132,34 @@ static int fits(const char *text, int rows)
 /* Puts a character in at the caret, or removes the one before it if it's 0. */
 static void edit(char character)
 {
-	char text[sizeof values[0] + 1];
-	const char *old = values[focus];
+	char text[sizeof value + 1];
 	int kept = character ? caret : caret - 1;
 
 	if (kept < 0)
 		return;
-	memcpy(text, old, (size_t)kept);
+	memcpy(text, value, (size_t)kept);
 	if (character)
 		text[kept++] = character;
-	strcpy(text + kept, old + caret);
-	if (!fits(text, stops[focus].rows))
+	strcpy(text + kept, value + caret);
+	if (!fits(text, HEIGHT))
 		return;
-	strcpy(values[focus], text);
+	strcpy(value, text);
 	caret = kept;
 	*status = '\0';
 }
 
 static void commit(void)
 {
-	if (!*values[SUMMARY]) {
-		strcpy(status, "Enter a summary first");
-		return;
-	}
 	/* A real program would run Git. */
-	snprintf(status, sizeof status, "Committed: %.*s", WIDTH, values[SUMMARY]);
-	memset(values, 0, sizeof values);
+	snprintf(status, sizeof status, "Committed %s a description", *value ? "with" : "without");
+	*value = '\0';
 	caret = 0;
 }
 
 static void press(const char *key)
 {
-	if (strcmp(key, "\t") == 0) { /* Tab */
-		move_to((focus + 1) % STOPS);
-	} else if (strcmp(key, "\033[Z") == 0) { /* Shift+Tab */
-		move_to((focus + STOPS - 1) % STOPS);
+	if (strcmp(key, "\t") == 0 || strcmp(key, "\033[Z") == 0) { /* Tab and Shift+Tab */
+		move_to(focus == FIELD ? COMMIT : FIELD);
 	} else if (focus == COMMIT) {
 		if (strcmp(key, " ") == 0 || strcmp(key, "\r") == 0) /* Space and Enter */
 			commit();
@@ -192,17 +167,14 @@ static void press(const char *key)
 		if (caret > 0)
 			caret--;
 	} else if (strcmp(key, "\033[C") == 0) { /* Right */
-		if (values[focus][caret])
+		if (value[caret])
 			caret++;
 	} else if (strcmp(key, "\033[A") == 0) { /* Up */
 		move_line(-1);
 	} else if (strcmp(key, "\033[B") == 0) { /* Down */
 		move_line(1);
 	} else if (strcmp(key, "\r") == 0) { /* Enter */
-		if (focus == SUMMARY)
-			commit();
-		else
-			edit('\n');
+		edit('\n');
 	} else if (strcmp(key, "\177") == 0) { /* Backspace */
 		edit('\0');
 	} else if (key[0] >= ' ' && key[0] <= '~') {
@@ -212,16 +184,11 @@ static void press(const char *key)
 
 static void on_action(void *user, const struct osc508_action *action)
 {
-	int i;
-
 	(void)user;
-	if (action->name != OSC508_ACTION_FOCUS) {
+	if (action->name == OSC508_ACTION_FOCUS)
+		move_to(FIELD);
+	else
 		commit();
-		return;
-	}
-	for (i = 0; i < FIELDS; i++)
-		if (strcmp(action->key, stops[i].key) == 0)
-			move_to(i);
 }
 
 int main(void)

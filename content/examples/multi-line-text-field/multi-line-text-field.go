@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"slices"
 	"strings"
 
 	osc508 "github.com/osc508/go"
@@ -11,81 +10,68 @@ import (
 )
 
 const (
-	left  = 13 // where the fields start
-	width = 40 // of a field
+	left   = 13 // where the field starts
+	width  = 40 // of the field
+	height = 4
 )
 
 var (
-	fields = []struct {
-		key, label string
-		row, rows  int
-	}{
-		{"summary", "Summary", 0, 1},
-		{"description", "Description", 2, 4},
-	}
-	tabOrder = []string{"summary", "description", "commit"}
-
 	client *osc508.Client
-	focus  = "summary"
-	values = map[string]string{}
-	caret  int // in the field that has the focus
+	focus  = "description"
+	value  string
+	caret  int // in the field
 	status string
 )
 
 // Describes the screen to screen readers. Runs after every frame.
 func describe() osc508.Tree {
-	root := &osc508.Element{Key: "root", Role: osc508.RoleGroup, Label: "New commit"}
-	for _, f := range fields {
-		element := &osc508.Element{
-			Key: f.key, Role: osc508.RoleTextbox, Label: f.label, Value: values[f.key],
-			Actions: []osc508.ActionName{osc508.ActionFocus},
-			Bounds:  &osc508.Bounds{Col: left, Row: f.row, Cols: width, Rows: f.rows},
-		}
-		if f.key == "description" {
-			element.Multiline = true
-			element.Placeholder = "Optional"
-		}
-		if f.key == focus {
-			element.Selection = &osc508.Selection{Anchor: caret, Focus: caret}
-		}
-		root.Children = append(root.Children, element)
+	field := &osc508.Element{
+		Key: "description", Role: osc508.RoleTextbox, Label: "Description", Value: value,
+		Multiline: true, Placeholder: "Optional",
+		Actions: []osc508.ActionName{osc508.ActionFocus},
+		Bounds:  &osc508.Bounds{Col: left, Row: 0, Cols: width, Rows: height},
 	}
-	root.Children = append(root.Children, &osc508.Element{
+	if focus == "description" {
+		field.Selection = &osc508.Selection{Anchor: caret, Focus: caret}
+	}
+	button := &osc508.Element{
 		Key: "commit", Role: osc508.RoleButton, Label: "Commit",
 		Actions: []osc508.ActionName{osc508.ActionClick},
-		Bounds:  &osc508.Bounds{Col: left, Row: 7, Cols: 10, Rows: 1},
-	}, &osc508.Element{
-		Key: "status", Role: osc508.RoleStatus, Value: status,
-	})
-	return osc508.Tree{Root: root, Focus: focus}
+		Bounds:  &osc508.Bounds{Col: left, Row: 5, Cols: 10, Rows: 1},
+	}
+	result := &osc508.Element{Key: "status", Role: osc508.RoleStatus, Value: status}
+	return osc508.Tree{
+		Root: &osc508.Element{
+			Key: "root", Role: osc508.RoleGroup, Label: "New commit",
+			Children: []*osc508.Element{field, button, result},
+		},
+		Focus: focus,
+	}
 }
 
 func draw() {
 	fmt.Print("\x1b[?25l\x1b[H\x1b[J")
-	for _, f := range fields {
-		drawAt(0, f.row, f.label+":")
-		lines := strings.Split(values[f.key], "\n")
-		for i := range f.rows {
-			line := ""
-			if i < len(lines) {
-				line = lines[i]
-			}
-			drawAt(left, f.row+i, fmt.Sprintf("\x1b[4m%-*s\x1b[0m", width, line))
+	drawAt(0, 0, "Description:")
+	lines := strings.Split(value, "\n")
+	for i := range height {
+		line := ""
+		if i < len(lines) {
+			line = lines[i]
 		}
+		drawAt(left, i, fmt.Sprintf("\x1b[4m%-*s\x1b[0m", width, line))
 	}
-	if values["description"] == "" {
-		drawAt(left, fields[1].row, "\x1b[2;4mOptional\x1b[0m")
+	if value == "" {
+		drawAt(left, 0, "\x1b[2;4mOptional\x1b[0m")
 	}
 	style := ""
 	if focus == "commit" {
 		style = "\x1b[7m"
 	}
-	drawAt(left, 7, style+"[ Commit ]\x1b[0m")
-	drawAt(left, 9, status)
-	if focus != "commit" {
+	drawAt(left, 5, style+"[ Commit ]\x1b[0m")
+	drawAt(left, 7, status)
+	if focus == "description" {
 		line, col := position()
-		row := fields[slices.Index(tabOrder, focus)].row
-		drawAt(left+col, row+line, "\x1b[?25h") // shows the cursor
+		drawAt(left+col, line, "\x1b[?25h") // shows the cursor
 	}
 	if client.Wanted() {
 		client.Publish(describe())
@@ -98,18 +84,18 @@ func drawAt(col, row int, text string) {
 
 // The line that the caret is on, and how far along it.
 func position() (line, col int) {
-	before := strings.Split(values[focus][:caret], "\n")
+	before := strings.Split(value[:caret], "\n")
 	line = len(before) - 1
 	return line, len(before[line])
 }
 
 func moveTo(key string) {
 	focus = key
-	caret = len(values[key])
+	caret = len(value)
 }
 
 func moveLine(step int) {
-	lines := strings.Split(values[focus], "\n")
+	lines := strings.Split(value, "\n")
 	line, col := position()
 	line += step
 	if line < 0 || line >= len(lines) {
@@ -123,7 +109,7 @@ func moveLine(step int) {
 
 func edit(text string, newCaret int) {
 	lines := strings.Split(text, "\n")
-	if len(lines) > fields[slices.Index(tabOrder, focus)].rows {
+	if len(lines) > height {
 		return
 	}
 	for _, line := range lines {
@@ -131,31 +117,29 @@ func edit(text string, newCaret int) {
 			return
 		}
 	}
-	values[focus] = text
+	value = text
 	caret = newCaret
 	status = ""
 }
 
 func commit() {
-	if values["summary"] == "" {
-		status = "Enter a summary first"
-		return
-	}
 	// A real program would run Git.
-	status = "Committed: " + values["summary"]
-	clear(values)
+	status = "Committed with a description"
+	if value == "" {
+		status = "Committed without a description"
+	}
+	value = ""
 	caret = 0
 }
 
 func press(key string) {
-	text := values[focus]
 	switch {
 	case key == "\t" || key == "\x1b[Z": // Tab and Shift+Tab
-		step := 1
-		if key != "\t" {
-			step = len(tabOrder) - 1
+		if focus == "commit" {
+			moveTo("description")
+		} else {
+			moveTo("commit")
 		}
-		moveTo(tabOrder[(slices.Index(tabOrder, focus)+step)%len(tabOrder)])
 	case focus == "commit":
 		if key == " " || key == "\r" { // Space and Enter
 			commit()
@@ -163,19 +147,17 @@ func press(key string) {
 	case key == "\x1b[D": // Left
 		caret = max(caret-1, 0)
 	case key == "\x1b[C": // Right
-		caret = min(caret+1, len(text))
+		caret = min(caret+1, len(value))
 	case key == "\x1b[A": // Up
 		moveLine(-1)
 	case key == "\x1b[B": // Down
 		moveLine(1)
-	case key == "\r" && focus == "summary": // Enter
-		commit()
-	case key == "\r":
-		edit(text[:caret]+"\n"+text[caret:], caret+1)
+	case key == "\r": // Enter
+		edit(value[:caret]+"\n"+value[caret:], caret+1)
 	case key == "\x7f" && caret > 0: // Backspace
-		edit(text[:caret-1]+text[caret:], caret-1)
+		edit(value[:caret-1]+value[caret:], caret-1)
 	case len(key) == 1 && key >= " " && key <= "~":
-		edit(text[:caret]+key+text[caret:], caret+1)
+		edit(value[:caret]+key+value[caret:], caret+1)
 	}
 }
 

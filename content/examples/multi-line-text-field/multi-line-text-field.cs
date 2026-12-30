@@ -2,18 +2,13 @@
 
 using Osc508;
 
-(string Key, string Label, int Row, int Rows)[] fields =
-[
-    ("summary", "Summary", 0, 1),
-    ("description", "Description", 2, 4),
-];
-string[] tabOrder = ["summary", "description", "commit"];
-const int Left = 13; // where the fields start
-const int Width = 40; // of a field
+const int Left = 13; // where the field starts
+const int Width = 40; // of the field
+const int Height = 4;
 
-var focus = "summary";
-var values = fields.ToDictionary(field => field.Key, _ => "");
-var caret = 0; // in the field that has the focus
+var focus = "description";
+var value = "";
+var caret = 0; // in the field
 var status = "";
 
 var client = new Client("commit", Console.Out.Write) { OnAction = Act };
@@ -47,12 +42,21 @@ Tree Describe() => new(new Element(Role.Group, "root")
     Label = "New commit",
     Children =
     [
-        .. fields.Select(field => Field(field.Key, field.Label, field.Row, field.Rows)),
+        new Element(Role.Textbox, "description")
+        {
+            Label = "Description",
+            Multiline = true,
+            Placeholder = "Optional",
+            Value = value,
+            Selection = focus == "description" ? new Selection(caret, caret) : null,
+            Actions = [ActionName.Focus],
+            Bounds = new Bounds(Left, 0, Width, Height),
+        },
         new Element(Role.Button, "commit")
         {
             Label = "Commit",
             Actions = [ActionName.Click],
-            Bounds = new Bounds(Left, 7, 10, 1),
+            Bounds = new Bounds(Left, 5, 10, 1),
         },
         new Element(Role.Status, "status") { Value = status },
     ],
@@ -61,35 +65,21 @@ Tree Describe() => new(new Element(Role.Group, "root")
     Focus = focus,
 };
 
-Element Field(string key, string label, int row, int rows) => new(Role.Textbox, key)
-{
-    Label = label,
-    Multiline = key == "description",
-    Placeholder = key == "description" ? "Optional" : null,
-    Value = values[key],
-    Selection = key == focus ? new Selection(caret, caret) : null,
-    Actions = [ActionName.Focus],
-    Bounds = new Bounds(Left, row, Width, rows),
-};
-
 void Draw()
 {
     Console.Write("\x1b[?25l\x1b[H\x1b[J");
-    foreach (var (key, label, row, rows) in fields)
-    {
-        DrawAt(0, row, $"{label}:");
-        var lines = values[key].Split('\n');
-        for (var i = 0; i < rows; i++)
-            DrawAt(Left, row + i, $"\x1b[4m{lines.ElementAtOrDefault(i),-Width}\x1b[0m");
-    }
-    if (values["description"] == "")
-        DrawAt(Left, fields[1].Row, "\x1b[2;4mOptional\x1b[0m");
-    DrawAt(Left, 7, $"{(focus == "commit" ? "\x1b[7m" : "")}[ Commit ]\x1b[0m");
-    DrawAt(Left, 9, status);
-    if (values.ContainsKey(focus))
+    DrawAt(0, 0, "Description:");
+    var lines = value.Split('\n');
+    for (var i = 0; i < Height; i++)
+        DrawAt(Left, i, $"\x1b[4m{lines.ElementAtOrDefault(i),-Width}\x1b[0m");
+    if (value == "")
+        DrawAt(Left, 0, "\x1b[2;4mOptional\x1b[0m");
+    DrawAt(Left, 5, $"{(focus == "commit" ? "\x1b[7m" : "")}[ Commit ]\x1b[0m");
+    DrawAt(Left, 7, status);
+    if (focus == "description")
     {
         var (line, col) = Position();
-        DrawAt(Left + col, fields[Array.IndexOf(tabOrder, focus)].Row + line, "\x1b[?25h"); // shows the cursor
+        DrawAt(Left + col, line, "\x1b[?25h"); // shows the cursor
     }
     if (client.Wanted)
         client.Publish(Describe());
@@ -100,19 +90,19 @@ void DrawAt(int col, int row, string text) => Console.Write($"\x1b[{row + 1};{co
 // The line that the caret is on, and how far along it.
 (int Line, int Col) Position()
 {
-    var before = values[focus][..caret].Split('\n');
+    var before = value[..caret].Split('\n');
     return (before.Length - 1, before[^1].Length);
 }
 
 void MoveTo(string key)
 {
     focus = key;
-    caret = values.GetValueOrDefault(key, "").Length;
+    caret = value.Length;
 }
 
 void MoveLine(int step)
 {
-    var lines = values[focus].Split('\n');
+    var lines = value.Split('\n');
     var (line, col) = Position();
     line += step;
     if (line >= 0 && line < lines.Length)
@@ -122,34 +112,26 @@ void MoveLine(int step)
 void Edit(string text, int newCaret)
 {
     var lines = text.Split('\n');
-    if (lines.Length > fields[Array.IndexOf(tabOrder, focus)].Rows || lines.Any(line => line.Length >= Width))
+    if (lines.Length > Height || lines.Any(line => line.Length >= Width))
         return;
-    values[focus] = text;
+    value = text;
     caret = newCaret;
     status = "";
 }
 
 void Commit()
 {
-    if (values["summary"] == "")
-    {
-        status = "Enter a summary first";
-        return;
-    }
     // A real program would run Git.
-    status = $"Committed: {values["summary"]}";
-    values = fields.ToDictionary(field => field.Key, _ => "");
+    status = $"Committed {(value == "" ? "without" : "with")} a description";
+    value = "";
     caret = 0;
 }
 
 void Press(ConsoleKeyInfo key)
 {
-    if (key.Key is ConsoleKey.Tab)
-    {
-        var step = key.Modifiers.HasFlag(ConsoleModifiers.Shift) ? -1 : 1;
-        MoveTo(tabOrder[(Array.IndexOf(tabOrder, focus) + step + tabOrder.Length) % tabOrder.Length]);
-    }
-    else if (!values.TryGetValue(focus, out var text))
+    if (key.Key is ConsoleKey.Tab) // with or without Shift
+        MoveTo(focus == "commit" ? "description" : "commit");
+    else if (focus == "commit")
     {
         if (key.Key is ConsoleKey.Spacebar or ConsoleKey.Enter)
             Commit();
@@ -157,19 +139,17 @@ void Press(ConsoleKeyInfo key)
     else if (key.Key is ConsoleKey.LeftArrow)
         caret = Math.Max(caret - 1, 0);
     else if (key.Key is ConsoleKey.RightArrow)
-        caret = Math.Min(caret + 1, text.Length);
+        caret = Math.Min(caret + 1, value.Length);
     else if (key.Key is ConsoleKey.UpArrow)
         MoveLine(-1);
     else if (key.Key is ConsoleKey.DownArrow)
         MoveLine(1);
-    else if (key.Key is ConsoleKey.Enter && focus == "summary")
-        Commit();
     else if (key.Key is ConsoleKey.Enter)
-        Edit(text.Insert(caret, "\n"), caret + 1);
+        Edit(value.Insert(caret, "\n"), caret + 1);
     else if (key.Key is ConsoleKey.Backspace && caret > 0)
-        Edit(text.Remove(caret - 1, 1), caret - 1);
+        Edit(value.Remove(caret - 1, 1), caret - 1);
     else if (key.KeyChar is >= ' ' and <= '~')
-        Edit(text.Insert(caret, key.KeyChar.ToString()), caret + 1);
+        Edit(value.Insert(caret, key.KeyChar.ToString()), caret + 1);
 }
 
 void Act(ActionRequest action)

@@ -1,0 +1,49 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Multi-Line Text Field";
+export const description = "A text field for the description of a commit in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Multi-Line Text Field Example
+
+This field for the description of a commit follows the [text field pattern](/patterns/text-field/).
+This example illustrates a text field with several lines, and a hint that shows while it's empty.
+
+## Demo Video
+
+<Demos example="multi-line-text-field" />
+
+## Single-Line Vs Multi-Line Text Fields
+
+A multi-line text field accepts line breaks, and the program says so with the `multiline` property. Enter adds a line, so the user moves to the button with Tab to commit. The up and down arrow keys move the cursor from line to line.
+
+An [example of a single-line text field](/examples/single-line-text-field/) is also available.
+
+## Announcing The Result
+
+The line at the bottom is a `status`, so screen readers read out "Committed with a description" without the focus moving there. The description is optional, so if it's empty, the status says "Committed without a description".
+
+## Example Code
+
+<Code example="multi-line-text-field" />
+
+## Example OSC 508 Accessibility Tree
+
+In the multi-line text field example above, before the user has typed anything, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+textbox "Description", multiline, focused
+  value "", caret at 0, placeholder "Optional"
+button "Commit"
+status ""
+```
+
+When the user has typed two lines, the value has both. The cursor's position counts from the start of the first line, and the line break counts too.
+
+```tree
+textbox "Description", multiline, focused
+  value "The session ended"
+        "too early"
+  caret at 27, placeholder "Optional"
+button "Commit"
+status ""
+```
