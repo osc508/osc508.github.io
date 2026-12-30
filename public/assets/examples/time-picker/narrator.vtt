@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00.000 --> 00:02.660
+Alarm group, Hours, spinner, 7, minimum 0 and maximum 23
+
+00:02.660 --> 00:03.160
+[Up] 8
+
+00:03.160 --> 00:03.780
+[Up] 9
+
+00:03.780 --> 00:06.300
+[Tab] Minutes, spinner, 30, minimum 0 and maximum 59
+
+00:06.300 --> 00:06.960
+[Page Up] 35
+
+00:06.960 --> 00:07.660
+[Up] 36
+
+00:07.660 --> 00:08.267
+[Down] 35
