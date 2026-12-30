@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.000 --> 00:03.560
+Process viewer group, Enter Table Processes, 9 by 4, node, selected, 1 of 8
+
+00:03.560 --> 00:05.890
+[Down] postgres, selected, 2 of 8
+
+00:05.890 --> 00:08.220
+[Down] redis-server, selected, 3 of 8
+
+00:08.220 --> 00:10.340
+[Down] nginx, selected, 4 of 8
+
+00:10.340 --> 00:12.740
+[Down] python3, selected, 5 of 8
+
+00:12.740 --> 00:14.920
+[Down] sshd, selected, 6 of 8
+
+00:14.920 --> 00:16.950
+[Down] cron, selected, 7 of 8
+
+00:16.950 --> 00:18.567
+[End] bash, selected, 8 of 8

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00.000 --> 00:10.760
+Process viewer, grouping. Processes, data grid. node, data item, selected, PID 4812, CPU 38.2%, memory 512 MB, 1 of 8
+
+00:10.760 --> 00:19.440
+[Down] postgres, data item, selected, PID 917, CPU 12.5%, memory 264 MB, 2 of 8
+
+00:19.440 --> 00:27.250
+[Down] redis-server, data item, selected, PID 933, CPU 4.1%, memory 38 MB, 3 of 8
+
+00:27.250 --> 00:34.367
+[End] bash, data item, selected, PID 5127, CPU 0.0%, memory 6 MB, 8 of 8

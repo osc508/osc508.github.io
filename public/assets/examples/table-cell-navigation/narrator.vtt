@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00.000 --> 00:04.060
+Database viewer group, Ada Berg, selected, Row Header, Column Name, Row 2 of 6 Column 1 of 4
+
+00:04.060 --> 00:07.280
+[Right] ada@example.com, selected, Column Email, Column 2 of 4
+
+00:07.280 --> 00:10.040
+[Right] Oslo, selected, Column City, Column 3 of 4
+
+00:10.040 --> 00:12.900
+[Down] Seoul, selected, Row Kim Lee, Row 3 of 6
+
+00:12.900 --> 00:15.780
+[Down] Lahore, selected, Row Noor Khan, Row 4 of 6
+
+00:15.780 --> 00:19.160
+[Left] noor@example.com, selected, Column Email, Column 2 of 4
+
+00:19.160 --> 00:22.000
+[Home] Noor Khan, selected, Row Header, Column Name, Column 1 of 4

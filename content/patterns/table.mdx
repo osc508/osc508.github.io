@@ -49,6 +49,7 @@ The label should be the value that tells the rows apart, and the rest can go in 
 In tests with the [row navigation example](/examples/table-row-navigation/), moving down to "postgres" gave these results:
 
 - NVDA read "postgres, data item, selected, PID 917, CPU 12.5%, memory 264 MB, 2 of 8".
+- JAWS read "postgres, row, 2 of 8, PID 917, CPU 12.5%, memory 264 MB".
 - Orca read "postgres, PID 917, CPU 12.5%, memory 264 MB", without the position.
 - Narrator read "postgres, selected, 2 of 8", without the description.
 
@@ -60,9 +61,14 @@ If a table has many columns, the description only needs the ones that matter whi
 
 In a database table or a spreadsheet, all four arrow keys move, and the focus should be on the current cell. Each cell's label is only its value. The column's name belongs in a `columnheader` in the first row, and the value that names the row in a `rowheader` at its start. The [cell navigation example's tree](/examples/table-cell-navigation/#example-osc-508-accessibility-tree) shows where they go.
 
-Screen readers don't say these headers yet. In tests with the [cell navigation example](/examples/table-cell-navigation/), moving right to the city gave "Oslo" in NVDA, Orca and Narrator, without "City". Moving down gave the next customer's city, without saying whose it was. The program sends the headers, but the terminals we've made don't tell screen readers which cells they belong to.
+The label doesn't need the column's name as well, because screen readers can get that from the header. In tests with the [cell navigation example](/examples/table-cell-navigation/), moving right to the city gave these results:
 
-Until that's fixed, a table that the user moves through by row gives screen reader users more to go on.
+- NVDA read "Oslo, data item, selected, City, column 3".
+- Narrator read "Oslo, selected, Column City, Column 3 of 4".
+- JAWS read "City, Oslo".
+- Orca read only "Oslo", because our version of GNOME Terminal doesn't pass the headers on yet.
+
+Moving down to the next customer's city, NVDA, Narrator and JAWS read the customer's name instead of the column's. JAWS read "Kim Lee, Seoul", for example.
 
 ## Long Tables
 
@@ -72,4 +78,4 @@ Send only the rows that are on the screen, along with the row of headers. `rows`
 
 ## What Hasn't Been Tested
 
-The tests didn't include VoiceOver or JAWS, so how those two read a table isn't known yet.
+The tests didn't include VoiceOver, so how it reads a table isn't known yet.

@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00.000 --> 00:07.760
+Database viewer, grouping. Customers, data grid. Ada Berg, data item, selected, row 2, Name, column 1
+
+00:07.760 --> 00:11.590
+[Right] ada@example.com, data item, selected, Email, column 2
+
+00:11.590 --> 00:14.660
+[Right] Oslo, data item, selected, City, column 3
+
+00:14.660 --> 00:17.620
+[Down] Seoul, data item, selected, Kim Lee, row 3
+
+00:17.620 --> 00:20.670
+[Down] Lahore, data item, selected, Noor Khan, row 4
+
+00:20.670 --> 00:24.470
+[Left] noor@example.com, data item, selected, Email, column 2
+
+00:24.470 --> 00:27.100
+[Home] Noor Khan, data item, selected, Name, column 1
