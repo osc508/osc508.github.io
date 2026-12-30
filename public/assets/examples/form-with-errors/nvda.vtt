@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00.000 --> 00:02.840
+New connection, grouping. Server, edit, required, blank
+
+00:02.840 --> 00:05.740
+[Enter] Enter a server. Not connected: 2 to fix
+
+00:05.740 --> 00:06.280
+[d] d
+
+00:06.280 --> 00:06.900
+[b] b
+
+00:06.900 --> 00:10.190
+[Tab] Password, edit, protected, required, invalid entry, Enter a password
+
+00:10.190 --> 00:10.940
+[p] star
+
+00:10.940 --> 00:11.820
+[w] star
+
+00:11.820 --> 00:13.870
+[Tab] Proxy server, check box, not checked
+
+00:13.870 --> 00:14.650
+[Space] checked
+
+00:14.650 --> 00:16.300
+[Tab] Proxy server, edit, blank
+
+00:16.300 --> 00:19.530
+[Enter] Enter a proxy server. Not connected: 1 to fix
+
+00:19.530 --> 00:20.170
+[g] g
+
+00:20.170 --> 00:21.130
+[w] w
+
+00:21.130 --> 00:22.233
+[Enter] Connected to db

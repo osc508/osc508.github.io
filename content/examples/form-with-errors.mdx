@@ -1,7 +1,7 @@
 import { Code, Demos } from "../../components/example.jsx";
 
 export const title = "Form With Errors";
-export const description = "A form for connecting to a server from the terminal, with required fields, a password and error messages, and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+export const description = "A form for connecting to a server from the terminal, with required fields, a password and error messages, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
 
 # Form With Errors Example
 
@@ -29,6 +29,14 @@ An error goes away as soon as the user edits its field.
 On the screen, the text "Proxy server" is there only once, and belongs to both the check box and the field after it. The field has no `label` of its own. Its `labelled_by` names the check box, which gives it the same name.
 
 While the box isn't checked, the field is `disabled`. It accepts no actions, and Tab skips it.
+
+## What Screen Readers Say
+
+When the user presses Enter in the empty "Server" field, the focus stays there. All four screen readers we tried, NVDA, JAWS, Narrator and Orca, say "Not connected: 2 to fix". NVDA and Orca also say "Enter a server", and Orca adds "invalid entry". That's why the status has to say that something is wrong.
+
+When the focus moves to the password, NVDA, Narrator and Orca say that it's required and invalid, and read "Enter a password". JAWS only says that it's required.
+
+None of them should say the letters of the password. NVDA says "star" for each one and Narrator says "Hidden". JAWS makes the same sound for both letters we typed, and Orca says nothing. Orca did read the letters out in the OSC 508 version of GNOME Terminal, because it passed the password on as an ordinary text field, and so did the one of Ghostty for Linux. The demo was filmed with a fix that isn't in a released version yet.
 
 ## Example Code
 
