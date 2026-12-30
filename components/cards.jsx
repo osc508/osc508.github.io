@@ -138,6 +138,17 @@ const drawings = {
       <path className="stroke dim" d="M36 53H72M36 67H80M15 77L21 83L15 89M32 83H62" />
     </>
   ),
+  // Three sliders under each other, with the focus on the middle one
+  slider: (
+    <>
+      <path className="stroke dim" d="M12 22H88" />
+      <rect className="dimmed" x="62" y="14" width="10" height="16" />
+      <path className="stroke" d="M12 50H88" />
+      <rect className="link" x="40" y="40" width="12" height="20" />
+      <path className="stroke dim" d="M12 78H88" />
+      <rect className="dimmed" x="52" y="70" width="10" height="16" />
+    </>
+  ),
   // Three settings with a switch after each, and the middle one turned on
   switch: (
     <>

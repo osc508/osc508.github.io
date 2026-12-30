@@ -1,0 +1,54 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Slider Pattern";
+export const description = "How to deliver an accessible slider in a terminal program using OSC 508";
+
+# Slider Pattern
+
+A slider is a widget for choosing a number between a lowest and a highest one, such as a volume or a brightness.
+
+<Art alt="A slider for the volume of music. It's a line with a handle halfway along it, and 50% after it.">
+
+```
+Music  ==========O----------  50%
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) for the web. The role and the keys are the same. The fields for its number are `num`, `min`, `max` and `step`. The first three are `aria-valuenow`, `aria-valuemin` and `aria-valuemax` there.
+
+```tree
+slider "Music", 50, from 0 to 100
+```
+
+In the terminal, sliders are mostly found in volume mixers, such as [pulsemixer](https://github.com/GeorgeFilipkin/pulsemixer) and [wiremix](https://docs.rs/crate/wiremix/latest).
+
+## Examples
+
+- [Slider](/examples/slider/)
+
+## Slider Or Progress Bar
+
+They can look the same on the screen, and both have a number with a lowest and a highest one. The user can change a slider. A [progress bar](/patterns/progress-bar/) only shows how far along something is.
+
+## Labels
+
+The label names what the slider controls, such as "Music". Leave the number out of it, because the screen reader already reads that from `num`. The characters that the line is drawn with stay out of the tree too.
+
+If there are several sliders, put them in a `group` with a name, such as "Volume".
+
+## Changing The Number
+
+When the user moves the slider, send the new `num` and keep the focus where it is. The screen reader says the new number, so don't send an <Spec id="4-messages-from-the-program">announcement</Spec> as well.
+
+It's different if a shortcut changes the number while the focus is somewhere else. Then the screen reader doesn't say anything about the slider, so send an announcement such as "Music 55%".
+
+## Using The Keyboard
+
+On the web, Right and Up make the number higher by one step, and Left and Down make it lower. Home goes to the lowest number and End to the highest. Page Up and Page Down can take bigger steps.
+
+In mixers with a slider on each line, Up and Down usually move between the sliders instead, and only Left and Right change the number. That's fine as long as the focus in the tree moves with them.
+
+A step of one makes a slider from 0 to 100 slow to use, and the screen reader says every number on the way. Take bigger steps, or have keys for them.
+
+Give the slider the `increment` and `decrement` actions too, and make each of them do the same as an arrow key. Then screen readers and AI agents can change the number without the keyboard. Put the size of a step in `step`.

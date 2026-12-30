@@ -1,0 +1,28 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Slider";
+export const description = "A volume mixer in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Slider Example
+
+This volume mixer follows the [slider pattern](/patterns/slider/).
+This example illustrates sliders in a group. Tab moves between them, and the arrow keys change the volume by 5. Home and End go to 0 and 100.
+
+## Demo Video
+
+<Demos example="slider" />
+
+## Example Code
+
+<Code example="slider" />
+
+## Example OSC 508 Accessibility Tree
+
+In the slider example above, when the user has moved to the second slider and pressed Right once, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Volume"
+  slider "Master", 80, from 0 to 100
+  slider "Music", 55, from 0 to 100, focused
+  slider "Effects", 65, from 0 to 100
+```
