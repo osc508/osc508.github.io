@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.000 --> 00:01.430
+Ran npm test collapsed button
+
+00:01.430 --> 00:02.390
+[Enter] expanded
+
+00:02.390 --> 00:03.390
+[VO+Right] Output group
+
+00:03.390 --> 00:05.990
+[VO+Shift+Down] In Output group 2 items 24 tests passed
+
+00:05.990 --> 00:07.490
+[VO+Right] 1 test failed: login redirect
+
+00:07.490 --> 00:08.590
+[VO+Shift+Up] Out of Output group
+
+00:08.590 --> 00:10.050
+[VO+Left] Ran npm test expanded button
+
+00:10.050 --> 00:10.900
+[Space] collapsed
