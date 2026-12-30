@@ -106,6 +106,17 @@ const drawings = {
       <path className="stroke dim" d="M36 53H72M36 67H80M15 77L21 83L15 89M32 83H62" />
     </>
   ),
+  // Three settings with a switch after each, and the middle one turned on
+  switch: (
+    <>
+      <path className="stroke dim" d="M12 22H42M58 14H88V30H58Z" />
+      <rect className="dimmed" x="60" y="16" width="12" height="12" />
+      <path className="stroke" d="M12 50H46M58 42H88V58H58Z" />
+      <rect className="link" x="74" y="44" width="12" height="12" />
+      <path className="stroke dim" d="M12 78H38M58 70H88V86H58Z" />
+      <rect className="dimmed" x="60" y="72" width="12" height="12" />
+    </>
+  ),
   // Two lines of text in a box, with a cursor at the end of the second
   field: (
     <>

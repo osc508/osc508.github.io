@@ -1,0 +1,32 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Switch";
+export const description = "Settings that turn on and off in the terminal, with demos in different screen readers and their code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Switch Example
+
+These settings follow the [switch pattern](/patterns/switch/).
+This example illustrates switches in a group. Tab moves between them, and Space or Enter turns them on and off.
+
+## Demo Video
+
+<Demos example="switch" />
+
+## Switches Vs Checkboxes
+
+Each setting changes as soon as the user presses Space, so these are switches. The options in the [checkbox group example](/examples/checkbox-group/) are for a request that's sent later, so those are checkboxes. In the code, the only difference between the two is the role.
+
+## Example Code
+
+<Code example="switch" />
+
+## Example OSC 508 Accessibility Tree
+
+In the switch example above, when the user has moved to the second switch and turned it on, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Settings"
+  switch "Line numbers", checked
+  switch "Word wrap", checked, focused
+  switch "Autosave", not checked
+```
