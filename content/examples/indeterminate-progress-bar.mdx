@@ -1,0 +1,44 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Indeterminate Progress Bar";
+export const description = "An updater that shows that an install is running in the terminal, without saying how far along it is, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Indeterminate Progress Bar Example
+
+This updater follows the [progress bar pattern](/patterns/progress-bar/).
+This example illustrates an install that can't say how long it takes.
+
+## Demo Video
+
+<Demos example="indeterminate-progress-bar" />
+
+## Determinate Vs Indeterminate Progress Bars
+
+An indeterminate progress bar shows that something is happening, but not how far along it is. The program leaves out `num`, `min` and `max`. On the screen, a block moves along the bar, and in the tree nothing changes until the install has finished.
+
+An [example of a determinate progress bar](/examples/determinate-progress-bar/) is also available.
+
+## Starting And Finishing
+
+Above the bar is a `status` that says "Installing" when the install starts and "Update installed" when it ends. Without a number in the bar, that's the only way to tell that the install has finished.
+
+## Example Code
+
+<Code example="indeterminate-progress-bar" />
+
+## Example OSC 508 Accessibility Tree
+
+In the indeterminate progress bar example above, during the install, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+button "Update", focused
+status "Installing"
+progressbar "Install"
+```
+
+When the install has finished, the bar is gone and the status has changed, which announces it.
+
+```tree
+button "Update", focused
+status "Update installed"
+```

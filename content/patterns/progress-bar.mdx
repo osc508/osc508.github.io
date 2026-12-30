@@ -24,7 +24,8 @@ progressbar "Tests", 12, from 0 to 48
 
 ## Examples
 
-- [Download Progress Bar](/examples/download-progress-bar/)
+- [Determinate Progress Bar](/examples/determinate-progress-bar/)
+- [Indeterminate Progress Bar](/examples/indeterminate-progress-bar/)
 
 ## Labels
 
@@ -34,7 +35,7 @@ The label says what the progress is for, such as "Tests". The number goes in `nu
 
 Don't send the percentage as an <Spec id="4-messages-from-the-program">announcement</Spec> or put it in a [live region](/patterns/live-region/). The user would hear it all the time, and in some screen readers twice.
 
-Leave it to the screen reader, where users can choose how they want to hear progress. In tests with the default settings, this is what each one did when a progress bar moved:
+Leave it to the screen reader, where users can choose how they want to hear progress. We tested an updater that had one bar with a number, for the download, and then one without, for the install. With the default settings, this is what each screen reader did when the bar with the number moved:
 
 - NVDA beeped at every percent, a little higher each time.
 - Orca read the label and the percentage about every 10 seconds.
@@ -50,4 +51,6 @@ Send the last number before you take the bar away. Orca reads it as soon as it a
 
 If the program can't tell how far along it is, leave `num`, `min` and `max` out, as on the web. Don't send 0, because that says that nothing has been done yet.
 
-No screen reader said anything by itself about a bar without a number, so the `status` matters even more here. When the user goes to the bar, NVDA and VoiceOver read only its label and role. Narrator read "0%" and JAWS read "0" in Windows Terminal, although the program sent no number.
+If a program has several steps and only some of them have a number, give each step its own progress bar with its own label. The `status` can say which step is running.
+
+In the tests, no screen reader said anything by itself about the bar without a number, so the `status` matters even more here. When the user goes to the bar, NVDA and VoiceOver read only its label and role. Narrator read "0%" and JAWS read "0" in Windows Terminal, although the program sent no number.

@@ -15,11 +15,10 @@ import java.util.concurrent.TimeUnit;
 
 class Updater {
     static final int WIDTH = 40; // of the bar on the screen
-    static final int SIZE = 5; // of the part that moves while the length isn't known
+    static final int SIZE = 5; // of the part that moves
     static final long GAP = 250; // milliseconds between two frames
 
     static String status = "";
-    static int percent = 0;
     static int frames = 0; // since the install started
 
     static final BlockingQueue<String> inputs = new LinkedBlockingQueue<>();
@@ -35,7 +34,8 @@ class Updater {
         try {
             while (true) {
                 draw();
-                var data = inputs.poll(isBusy() ? GAP : Long.MAX_VALUE, TimeUnit.MILLISECONDS);
+                var wait = status.equals("Installing") ? GAP : Long.MAX_VALUE;
+                var data = inputs.poll(wait, TimeUnit.MILLISECONDS);
                 if (data == null) {
                     tick();
                     continue;
@@ -65,15 +65,6 @@ class Updater {
                 new Element(Role.STATUS, "status")
                         .value(status)
                         .bounds(new Bounds(0, 2, WIDTH, 1)));
-        if (status.equals("Downloading")) {
-            children.add(
-                    new Element(Role.PROGRESS_BAR, "download")
-                            .label("Download")
-                            .num(percent)
-                            .min(0)
-                            .max(100)
-                            .bounds(new Bounds(0, 3, WIDTH, 1)));
-        }
         if (status.equals("Installing")) {
             // Without a number, because nobody knows how long it takes.
             children.add(
@@ -87,15 +78,9 @@ class Updater {
 
     // The bar on the screen.
     static String bar() {
-        if (status.equals("Downloading")) {
-            int full = percent * WIDTH / 100;
-            return "#".repeat(full) + "-".repeat(WIDTH - full) + " " + percent + "%";
-        }
-        if (status.equals("Installing")) {
-            int start = frames % (WIDTH - SIZE + 1);
-            return "-".repeat(start) + "#".repeat(SIZE) + "-".repeat(WIDTH - SIZE - start);
-        }
-        return "";
+        if (!status.equals("Installing")) return "";
+        int start = frames % (WIDTH - SIZE + 1);
+        return "-".repeat(start) + "#".repeat(SIZE) + "-".repeat(WIDTH - SIZE - start);
     }
 
     static void draw() {
@@ -103,28 +88,16 @@ class Updater {
         if (client.wanted()) client.publish(describe());
     }
 
-    static boolean isBusy() {
-        return status.equals("Downloading") || status.equals("Installing");
-    }
-
     static void update() {
-        if (isBusy()) return;
-        status = "Downloading";
-        percent = 0;
+        if (status.equals("Installing")) return;
+        status = "Installing";
         frames = 0;
     }
 
     // Runs several times a second while there's something to wait for.
     static void tick() {
-        if (percent < 100) {
-            percent += 2;
-        } else if (status.equals("Downloading")) {
-            // Shows 100% for one frame first, so that it's read out.
-            status = "Installing";
-        } else {
-            frames++;
-            if (frames == 20) status = "Update installed";
-        }
+        frames++;
+        if (frames == 20) status = "Update installed";
     }
 
     static void write(String text) {

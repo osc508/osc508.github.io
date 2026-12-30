@@ -1,0 +1,44 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Determinate Progress Bar";
+export const description = "An updater that shows how far along a download is in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Determinate Progress Bar Example
+
+This updater follows the [progress bar pattern](/patterns/progress-bar/).
+This example illustrates a download that shows how far along it is.
+
+## Demo Video
+
+<Demos example="determinate-progress-bar" />
+
+## Determinate Vs Indeterminate Progress Bars
+
+A determinate progress bar has a number that says how far along the work is. The program sends it as `num`, with `min` and `max` for where it starts and ends.
+
+An [example of an indeterminate progress bar](/examples/indeterminate-progress-bar/) is also available.
+
+## Starting And Finishing
+
+Above the bar is a `status` that says "Downloading" when the download starts and "Update downloaded" when it ends. When the download reaches 100%, the program shows that for one frame before it takes the bar away.
+
+## Example Code
+
+<Code example="determinate-progress-bar" />
+
+## Example OSC 508 Accessibility Tree
+
+In the determinate progress bar example above, halfway through the download, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+button "Update", focused
+status "Downloading"
+progressbar "Download", 50, from 0 to 100
+```
+
+When the download has finished, the bar is gone and the status has changed, which announces it.
+
+```tree
+button "Update", focused
+status "Update downloaded"
+```

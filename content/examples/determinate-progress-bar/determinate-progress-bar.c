@@ -7,19 +7,15 @@
 #include "osc508.h"
 
 #define WIDTH 40 /* of the bar on the screen */
-#define SIZE 5   /* of the part that moves while the length isn't known */
 #define GAP 250  /* milliseconds between two frames */
 
-enum stage { WAITING, DOWNLOADING, INSTALLING, INSTALLED };
+enum stage { WAITING, DOWNLOADING, DOWNLOADED };
 
-static const char *const statuses[] = {
-	"", "Downloading", "Installing", "Update installed",
-};
+static const char *const statuses[] = { "", "Downloading", "Update downloaded" };
 
 static struct osc508_client *client;
 static enum stage stage;
 static int percent;
-static int frames; /* since the install started */
 
 /* Describes the screen to screen readers. Runs after every frame. */
 static void describe(struct osc508_tree *tree)
@@ -42,39 +38,23 @@ static void describe(struct osc508_tree *tree)
 		osc508_set_number(bar, percent, 0, 100);
 		osc508_set_bounds(bar, 0, 3, WIDTH, 1);
 	}
-	if (stage == INSTALLING) {
-		/* Without a number, because nobody knows how long it takes. */
-		bar = osc508_add(tree, root, OSC508_ROLE_PROGRESSBAR, "install");
-		bar->label = "Install";
-		osc508_set_bounds(bar, 0, 3, WIDTH, 1);
-	}
 	tree->focus = "update";
 }
 
 /* The bar on the screen. */
 static void draw_bar(void)
 {
-	int start = 0, end = percent * WIDTH / 100, i;
+	int full = percent * WIDTH / 100, i;
 
-	if (stage == INSTALLING) {
-		start = frames % (WIDTH - SIZE + 1);
-		end = start + SIZE;
-	}
 	for (i = 0; i < WIDTH; i++)
-		putchar(i >= start && i < end ? '#' : '-');
-	if (stage == DOWNLOADING)
-		printf(" %d%%", percent);
-}
-
-static int is_busy(void)
-{
-	return stage == DOWNLOADING || stage == INSTALLING;
+		putchar(i < full ? '#' : '-');
+	printf(" %d%%", percent);
 }
 
 static void draw(void)
 {
 	printf("\033[H\033[J\033[7m[ Update ]\033[0m\r\n\r\n%s\r\n", statuses[stage]);
-	if (is_busy())
+	if (stage == DOWNLOADING)
 		draw_bar();
 	fflush(stdout);
 
@@ -90,10 +70,9 @@ static void draw(void)
 
 static void update(void)
 {
-	if (!is_busy()) {
+	if (stage != DOWNLOADING) {
 		stage = DOWNLOADING;
 		percent = 0;
-		frames = 0;
 	}
 }
 
@@ -102,13 +81,9 @@ static void tick(void)
 {
 	if (percent < 100) {
 		percent += 2;
-	} else if (stage == DOWNLOADING) {
-		/* Shows 100% for one frame first, so that it's read out. */
-		stage = INSTALLING;
 	} else {
-		frames++;
-		if (frames == 20)
-			stage = INSTALLED;
+		/* 100% has been shown for one frame by now, so that it's read out. */
+		stage = DOWNLOADED;
 	}
 }
 
@@ -141,7 +116,7 @@ int main(void)
 
 	for (;;) {
 		draw();
-		if (poll(&keyboard, 1, is_busy() ? GAP : -1) == 0) {
+		if (poll(&keyboard, 1, stage == DOWNLOADING ? GAP : -1) == 0) {
 			tick();
 			continue;
 		}

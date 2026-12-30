@@ -2,12 +2,10 @@ require "io/console"
 require "osc508"
 
 WIDTH = 40 # of the bar on the screen
-SIZE = 5 # of the part that moves while the length isn't known
 GAP = 0.25 # seconds between two frames
 
 @status = ""
 @percent = 0
-@frames = 0 # since the install started
 
 # Describes the screen to screen readers. Runs after every frame.
 def describe
@@ -38,29 +36,16 @@ def describe
       bounds: OSC508::Bounds.new(0, 3, WIDTH, 1)
     )
   end
-  if @status == "Installing"
-    # Without a number, because nobody knows how long it takes.
-    children << OSC508::Element.new(
-      :progressbar,
-      key: "install",
-      label: "Install",
-      bounds: OSC508::Bounds.new(0, 3, WIDTH, 1)
-    )
-  end
   root = OSC508::Element.new(:group, key: "root", label: "Updater", children: children)
   OSC508::Tree.new(root, focus: "update")
 end
 
 # The bar on the screen.
 def bar
-  case @status
-  when "Downloading"
-    full = @percent * WIDTH / 100
-    "#{"#" * full}#{"-" * (WIDTH - full)} #{@percent}%"
-  when "Installing"
-    start = @frames % (WIDTH - SIZE + 1)
-    "#{"-" * start}#{"#" * SIZE}#{"-" * (WIDTH - SIZE - start)}"
-  end
+  return unless @status == "Downloading"
+
+  full = @percent * WIDTH / 100
+  "#{"#" * full}#{"-" * (WIDTH - full)} #{@percent}%"
 end
 
 def draw
@@ -68,28 +53,20 @@ def draw
   @client.publish(describe) if @client.wanted?
 end
 
-def busy?
-  ["Downloading", "Installing"].include?(@status)
-end
-
 def update
-  return if busy?
+  return if @status == "Downloading"
 
   @status = "Downloading"
   @percent = 0
-  @frames = 0
 end
 
 # Runs several times a second while there's something to wait for.
 def tick
   if @percent < 100
     @percent += 2
-  elsif @status == "Downloading"
-    # Shows 100% for one frame first, so that it's read out.
-    @status = "Installing"
   else
-    @frames += 1
-    @status = "Update installed" if @frames == 20
+    # 100% has been shown for one frame by now, so that it's read out.
+    @status = "Update downloaded"
   end
 end
 
@@ -113,7 +90,7 @@ $stdin.raw do # passes on each key as soon as it's pressed
   Thread.new { read_input(inputs) }
   loop do
     draw
-    data = inputs.pop(timeout: busy? ? GAP : nil)
+    data = inputs.pop(timeout: @status == "Downloading" ? GAP : nil)
     next tick unless data # nothing was typed in that time
     next if @client.feed(data) # a message from the terminal
 

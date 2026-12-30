@@ -12,7 +12,6 @@ import (
 
 const (
 	width = 40                     // of the bar on the screen
-	size  = 5                      // of the part that moves while the length isn't known
 	gap   = 250 * time.Millisecond // between two frames
 )
 
@@ -20,7 +19,6 @@ var (
 	client  *osc508.Client
 	status  string
 	percent int
-	frames  int // since the install started
 )
 
 // Everything that changes the program runs here, one at a time.
@@ -48,13 +46,6 @@ func describe() osc508.Tree {
 			Bounds: &osc508.Bounds{Col: 0, Row: 3, Cols: width, Rows: 1},
 		})
 	}
-	if status == "Installing" {
-		// Without a number, because nobody knows how long it takes.
-		children = append(children, &osc508.Element{
-			Key: "install", Role: osc508.RoleProgressBar, Label: "Install",
-			Bounds: &osc508.Bounds{Col: 0, Row: 3, Cols: width, Rows: 1},
-		})
-	}
 	return osc508.Tree{
 		Root: &osc508.Element{
 			Key: "root", Role: osc508.RoleGroup, Label: "Updater",
@@ -66,15 +57,11 @@ func describe() osc508.Tree {
 
 // The bar on the screen.
 func bar() string {
-	switch status {
-	case "Downloading":
-		full := percent * width / 100
-		return strings.Repeat("#", full) + strings.Repeat("-", width-full) + fmt.Sprintf(" %d%%", percent)
-	case "Installing":
-		start := frames % (width - size + 1)
-		return strings.Repeat("-", start) + strings.Repeat("#", size) + strings.Repeat("-", width-size-start)
+	if status != "Downloading" {
+		return ""
 	}
-	return ""
+	full := percent * width / 100
+	return strings.Repeat("#", full) + strings.Repeat("-", width-full) + fmt.Sprintf(" %d%%", percent)
 }
 
 func draw() {
@@ -84,35 +71,24 @@ func draw() {
 	}
 }
 
-func isBusy() bool {
-	return status == "Downloading" || status == "Installing"
-}
-
 func update() {
-	if isBusy() {
+	if status == "Downloading" {
 		return
 	}
 	status = "Downloading"
 	percent = 0
-	frames = 0
 	time.AfterFunc(gap, func() { events <- tick })
 }
 
 // Runs several times a second while there's something to wait for.
 func tick() {
-	switch {
-	case percent < 100:
+	if percent < 100 {
 		percent += 2
-	case status == "Downloading":
-		// Shows 100% for one frame first, so that it's read out.
-		status = "Installing"
-	default:
-		frames++
-		if frames == 20 {
-			status = "Update installed"
-		}
+	} else {
+		// 100% has been shown for one frame by now, so that it's read out.
+		status = "Update downloaded"
 	}
-	if isBusy() {
+	if status == "Downloading" {
 		time.AfterFunc(gap, func() { events <- tick })
 	}
 }

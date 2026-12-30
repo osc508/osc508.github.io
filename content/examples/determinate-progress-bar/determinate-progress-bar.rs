@@ -6,14 +6,12 @@ use std::thread;
 use std::time::Duration;
 
 const WIDTH: usize = 40; // of the bar on the screen
-const SIZE: usize = 5; // of the part that moves while the length isn't known
 const GAP: Duration = Duration::from_millis(250); // between two frames
 
 #[derive(Default)]
 struct App {
     status: &'static str,
     percent: usize,
-    frames: usize, // since the install started
 }
 
 impl App {
@@ -44,14 +42,6 @@ impl App {
                 ..Element::new(Role::ProgressBar, "download")
             });
         }
-        if self.status == "Installing" {
-            // Without a number, because nobody knows how long it takes.
-            children.push(Element {
-                label: Some("Install".into()),
-                bounds: row(3),
-                ..Element::new(Role::ProgressBar, "install")
-            });
-        }
         Tree {
             root: Element {
                 label: Some("Updater".into()),
@@ -65,18 +55,11 @@ impl App {
 
     /// The bar on the screen.
     fn bar(&self) -> String {
-        match self.status {
-            "Downloading" => {
-                let full = self.percent * WIDTH / 100;
-                format!("{}{} {}%", "#".repeat(full), "-".repeat(WIDTH - full), self.percent)
-            }
-            "Installing" => {
-                let start = self.frames % (WIDTH - SIZE + 1);
-                let after = WIDTH - SIZE - start;
-                format!("{}{}{}", "-".repeat(start), "#".repeat(SIZE), "-".repeat(after))
-            }
-            _ => String::new(),
+        if self.status != "Downloading" {
+            return String::new();
         }
+        let full = self.percent * WIDTH / 100;
+        format!("{}{} {}%", "#".repeat(full), "-".repeat(WIDTH - full), self.percent)
     }
 
     fn draw(&self, client: &Client) -> io::Result<()> {
@@ -88,13 +71,9 @@ impl App {
         Ok(())
     }
 
-    fn is_busy(&self) -> bool {
-        matches!(self.status, "Downloading" | "Installing")
-    }
-
     fn update(&mut self) {
-        if !self.is_busy() {
-            *self = App { status: "Downloading", ..App::default() };
+        if self.status != "Downloading" {
+            *self = App { status: "Downloading", percent: 0 };
         }
     }
 
@@ -102,14 +81,9 @@ impl App {
     fn tick(&mut self) {
         if self.percent < 100 {
             self.percent += 2;
-        } else if self.status == "Downloading" {
-            // Shows 100% for one frame first, so that it's read out.
-            self.status = "Installing";
         } else {
-            self.frames += 1;
-            if self.frames == 20 {
-                self.status = "Update installed";
-            }
+            // 100% has been shown for one frame by now, so that it's read out.
+            self.status = "Update downloaded";
         }
     }
 }
@@ -140,7 +114,7 @@ fn main() -> io::Result<()> {
     let receiver = read_input();
     loop {
         app.draw(&client)?;
-        let wait = if app.is_busy() { GAP } else { Duration::MAX };
+        let wait = if app.status == "Downloading" { GAP } else { Duration::MAX };
         let input = match receiver.recv_timeout(wait) {
             Ok(input) => input,
             Err(RecvTimeoutError::Timeout) => {

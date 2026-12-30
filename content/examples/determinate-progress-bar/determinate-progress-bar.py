@@ -5,12 +5,10 @@ import threading
 from osc508 import Bounds, Client, Element, Tree
 
 WIDTH = 40  # of the bar on the screen
-SIZE = 5  # of the part that moves while the length isn't known
 GAP = 0.25  # seconds between two frames
 
 status = ""
 percent = 0
-frames = 0  # since the install started
 
 
 # Describes the screen to screen readers. Runs after every frame.
@@ -38,16 +36,6 @@ def describe():
                 bounds=Bounds(0, 3, WIDTH, 1),
             )
         )
-    if status == "Installing":
-        # Without a number, because nobody knows how long it takes.
-        children.append(
-            Element(
-                "progressbar",
-                key="install",
-                label="Install",
-                bounds=Bounds(0, 3, WIDTH, 1),
-            )
-        )
     return Tree(
         Element("group", key="root", label="Updater", children=children),
         focus="update",
@@ -59,9 +47,6 @@ def bar():
     if status == "Downloading":
         full = percent * WIDTH // 100
         return "#" * full + "-" * (WIDTH - full) + f" {percent}%"
-    if status == "Installing":
-        start = frames % (WIDTH - SIZE + 1)
-        return "-" * start + "#" * SIZE + "-" * (WIDTH - SIZE - start)
     return ""
 
 
@@ -71,30 +56,21 @@ def draw():
         client.publish(describe())
 
 
-def is_busy():
-    return status in ("Downloading", "Installing")
-
-
 def update():
-    global status, percent, frames
-    if not is_busy():
+    global status, percent
+    if status != "Downloading":
         status = "Downloading"
         percent = 0
-        frames = 0
 
 
 # Runs several times a second while there's something to wait for.
 def tick():
-    global status, percent, frames
+    global status, percent
     if percent < 100:
         percent += 2
-    elif status == "Downloading":
-        # Shows 100% for one frame first, so that it's read out.
-        status = "Installing"
     else:
-        frames += 1
-        if frames == 20:
-            status = "Update installed"
+        # 100% has been shown for one frame by now, so that it's read out.
+        status = "Update downloaded"
 
 
 def write(data):
@@ -149,7 +125,7 @@ try:
     while True:
         draw()
         try:
-            data = inputs.get(timeout=GAP if is_busy() else None)
+            data = inputs.get(timeout=GAP if status == "Downloading" else None)
         except queue.Empty:
             tick()
             continue

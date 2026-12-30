@@ -3,11 +3,10 @@
 using Osc508;
 
 const int Width = 40; // of the bar on the screen
-const int Size = 5; // of the part that moves while the length isn't known
+const int Size = 5; // of the part that moves
 var gap = TimeSpan.FromMilliseconds(250); // between two frames
 
 var status = "";
-var percent = 0;
 var frames = 0; // since the install started
 var next = DateTime.MaxValue; // when the next frame is
 
@@ -58,15 +57,6 @@ Tree Describe()
         // Says what's happening, but not how far along it is.
         new(Role.Status, "status") { Value = status, Bounds = new Bounds(0, 2, Width, 1) },
     };
-    if (status == "Downloading")
-        children.Add(new Element(Role.ProgressBar, "download")
-        {
-            Label = "Download",
-            Num = percent,
-            Min = 0,
-            Max = 100,
-            Bounds = new Bounds(0, 3, Width, 1),
-        });
     if (status == "Installing")
         // Without a number, because nobody knows how long it takes.
         children.Add(new Element(Role.ProgressBar, "install")
@@ -81,17 +71,10 @@ Tree Describe()
 // The bar on the screen.
 string Bar()
 {
-    if (status == "Downloading")
-    {
-        var full = percent * Width / 100;
-        return new string('#', full) + new string('-', Width - full) + $" {percent}%";
-    }
-    if (status == "Installing")
-    {
-        var start = frames % (Width - Size + 1);
-        return new string('-', start) + new string('#', Size) + new string('-', Width - Size - start);
-    }
-    return "";
+    if (status != "Installing")
+        return "";
+    var start = frames % (Width - Size + 1);
+    return new string('-', start) + new string('#', Size) + new string('-', Width - Size - start);
 }
 
 void Draw()
@@ -101,14 +84,11 @@ void Draw()
         client.Publish(Describe());
 }
 
-bool IsBusy() => status is "Downloading" or "Installing";
-
 void Update()
 {
-    if (IsBusy())
+    if (status == "Installing")
         return;
-    status = "Downloading";
-    percent = 0;
+    status = "Installing";
     frames = 0;
     next = DateTime.UtcNow + gap;
 }
@@ -116,22 +96,10 @@ void Update()
 // Runs several times a second while there's something to wait for.
 void Tick()
 {
-    if (percent < 100)
-    {
-        percent += 2;
-    }
-    else if (status == "Downloading")
-    {
-        // Shows 100% for one frame first, so that it's read out.
-        status = "Installing";
-    }
-    else
-    {
-        frames++;
-        if (frames == 20)
-            status = "Update installed";
-    }
-    next = IsBusy() ? DateTime.UtcNow + gap : DateTime.MaxValue;
+    frames++;
+    if (frames == 20)
+        status = "Update installed";
+    next = status == "Installing" ? DateTime.UtcNow + gap : DateTime.MaxValue;
 }
 
 // Reads a key, or passes a message from the terminal to the client and returns null.
