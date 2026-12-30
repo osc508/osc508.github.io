@@ -1,13 +1,13 @@
 WEBVTT
 
-00:00.000 --> 00:01.690
-Settings group. Line numbers. button. on
+00:00.000 --> 00:02.080
+Settings group. Line numbers. toggle switch. on
 
-00:01.690 --> 00:03.080
-[Tab] Word wrap. button. off
+00:02.080 --> 00:03.850
+[Tab] Word wrap. toggle switch. off
 
-00:03.080 --> 00:04.740
-[Space] space. Word wrap. button. on
+00:03.850 --> 00:05.730
+[Space] space. Word wrap. toggle switch. on
 
-00:04.740 --> 00:06.367
-[Space] space. Word wrap. button. off
+00:05.730 --> 00:07.433
+[Space] space. Word wrap. toggle switch. off
