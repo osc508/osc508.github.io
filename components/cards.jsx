@@ -158,6 +158,16 @@ const drawings = {
       <path className="stroke" d="M40 76L50 86L60 76" />
     </>
   ),
+  // Lines of text with an underlined link in the middle of one
+  link: (
+    <>
+      <path className="stroke dim" d="M12 24H88" />
+      <path className="stroke dim" d="M12 48H28M76 48H88" />
+      <rect className="link" x="34" y="40" width="36" height="16" />
+      <path className="stroke" d="M34 63H70" />
+      <path className="stroke dim" d="M12 80H64" />
+    </>
+  ),
   // Three settings with a switch after each, and the middle one turned on
   switch: (
     <>

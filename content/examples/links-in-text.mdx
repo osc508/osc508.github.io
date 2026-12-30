@@ -1,0 +1,49 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Links In Text";
+export const description = "A help page with links in its text in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Links In Text Example
+
+This help page follows the [link pattern](/patterns/link/).
+This example illustrates links in the middle of a sentence. Tab moves between the links, and Enter follows one to another page.
+
+## Demo Video
+
+<Demos example="links-in-text" />
+
+## Where The Focus Goes
+
+The focus starts on the heading, and it moves to the heading of the new page when the user follows a link. Tab goes from there to the page's first link. The heading isn't a stop for the Tab key itself, because there's nothing to do on it.
+
+## Example Code
+
+<Code example="links-in-text" />
+
+## Example OSC 508 Accessibility Tree
+
+In the links in text example above, when the user has moved to the first link, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+region "Help"
+  heading "Syncing Notes", level 1
+  paragraph
+    text "Notes sync every hour, and you can "
+    link "work offline", focused
+    text " in between."
+  paragraph
+    text "If two devices changed a note, "
+    link "choose a version"
+    text " to keep."
+```
+
+When the user presses Enter, the tree is for the other page, and the focus is on its heading.
+
+```tree
+region "Help"
+  heading "Working Offline", level 1, focused
+  paragraph
+    text "Once you're online, "
+    link "sync your notes"
+    text " to send your changes."
+```

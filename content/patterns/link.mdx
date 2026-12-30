@@ -1,0 +1,63 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Link Pattern";
+export const description = "How to deliver an accessible link in a terminal program using OSC 508";
+
+# Link Pattern
+
+A link is a piece of text that takes the user somewhere else, such as another page of a program's help or a website.
+
+<Art alt="A page with the heading “Syncing Notes”. Below it is a sentence, “Notes sync every hour, and you can work offline in between.” The words “work offline” are underlined.">
+
+```
+Syncing Notes
+
+Notes sync every hour, and you
+can work offline in between.
+    ────────────
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [link pattern](https://www.w3.org/WAI/ARIA/apg/patterns/link/) for the web. The role is the same, and so is the key: Enter follows the link.
+
+[GNU Info](https://www.gnu.org/software/texinfo/manual/info-stnd/html_node/Selecting-Xrefs.html) has links between the pages of its manuals. Tab moves to the next one, and Enter follows it. [Textual](https://textual.textualize.io/widgets/link/) has a link widget that opens a website.
+
+## Examples
+
+- [Links In Text](/examples/links-in-text/)
+
+## Link Or Button
+
+The role depends on what happens, and not on how it looks:
+
+- Use a `link` when it takes the user to something, such as another page or a website.
+- Use a [button](/patterns/button/) when it does something, such as saving a file, even if the program draws it as underlined text.
+
+## Labels
+
+When the user moves to a link with Tab, most screen readers say the link and not the sentence around it. So the link's own words have to say where it goes. "Choose a version" does, and "here" or "read more" doesn't.
+
+Use the name of the page instead of its address. A long address takes a long time to listen to.
+
+## Links In Text
+
+Put the sentence in a `paragraph`, with the text before the link, the link and the text after it as its children, in that order. Then the user can read the whole sentence, and still move to the link and follow it.
+
+Keep the spaces around the link in the text before and after it, so that the words don't run together.
+
+Put the page itself in a `region`. When it was a `group`, Orca read loose pieces of the sentences as part of the group's name, before the heading.
+
+We tested the [example](/examples/links-in-text/) with NVDA, JAWS, Narrator and Orca. All four say the link's words and "link" when the user moves to it with Tab. JAWS reads the rest of the sentence first, without the link. With the screen reader's own keys, NVDA, JAWS and Orca read the whole sentence, and say that the link is one. In Windows Terminal, Narrator's keys skip the text around the link.
+
+## Following A Link
+
+When a link opens another page in the same program, move the focus to the heading of that page. All four screen readers then say the name of the page, so the program doesn't need to send an <Spec id="4-messages-from-the-program">announcement</Spec>. When the user goes back, put the focus on the link that they came from.
+
+Give the link the `click` action too, so that screen readers and AI agents can follow it without the keyboard.
+
+## Links To Websites
+
+Some programs use the OSC 8 escape code to turn text into a hyperlink that opens with the mouse. It doesn't replace the `link` in the tree, and the two can be used together.
+
+The tree has no field for the link's address, so the program opens the website itself, when the user presses Enter or a `click` arrives.
