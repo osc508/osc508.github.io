@@ -149,6 +149,15 @@ const drawings = {
       <rect className="dimmed" x="52" y="70" width="10" height="16" />
     </>
   ),
+  // A number in a box, with an arrow up above it and an arrow down below
+  spin: (
+    <>
+      <path className="stroke" d="M40 24L50 14L60 24" />
+      <rect className="link" x="26" y="34" width="48" height="32" />
+      <path className="stroke on-link" d="M36 44L42 41V59M55 41H64V50H55V59H64" />
+      <path className="stroke" d="M40 76L50 86L60 76" />
+    </>
+  ),
   // Three settings with a switch after each, and the middle one turned on
   switch: (
     <>

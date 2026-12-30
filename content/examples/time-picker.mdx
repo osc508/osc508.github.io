@@ -1,0 +1,47 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Time Picker";
+export const description = "Spin buttons for the hours and minutes of an alarm in the terminal, with demos in different screen readers and their code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Time Picker Example
+
+This alarm follows the [spin button pattern](/patterns/spin-button/).
+This example illustrates two spin buttons in a group. Tab moves between them, and these keys change the number:
+
+- Up and Down change it by 1.
+- Page Up and Page Down change it by 5.
+- Home and End go to the lowest and the highest number.
+
+## Demo Video
+
+<Demos example="time-picker" />
+
+## Going Around
+
+The numbers go around at both ends, as on a clock. Up at 59 minutes goes to 0, and Page Down at 2 minutes goes to 57. The hours don't change when the minutes go around.
+
+## Numbers On The Screen And In The Tree
+
+The screen always shows two digits, such as "07". The program sends the number as `num`, which is 7.
+
+## Example Code
+
+<Code example="time-picker" />
+
+## Example OSC 508 Accessibility Tree
+
+In the time picker example above, when the program has just started, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Alarm"
+  spinbutton "Hours", 7, from 0 to 23, focused
+  spinbutton "Minutes", 30, from 0 to 59
+```
+
+When the user presses Up, only the number changes.
+
+```tree
+group "Alarm"
+  spinbutton "Hours", 8, from 0 to 23, focused
+  spinbutton "Minutes", 30, from 0 to 59
+```

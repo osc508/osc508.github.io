@@ -1,0 +1,73 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Spin Button Pattern";
+export const description = "How to deliver an accessible spin button in a terminal program using OSC 508";
+
+# Spin Button Pattern
+
+A spin button is a widget for picking a number by stepping up and down, such as an hour, a number of copies or a font size.
+
+<Art alt="A form titled Alarm with two numbers in square brackets: Hours is 07 and Minutes is 30.">
+
+```
+Alarm
+  Hours    [07]
+  Minutes  [30]
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [spinbutton pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) for the web. In the terminal, [dialog](https://invisible-island.net/dialog/)'s `--timebox` has one for the hour, one for the minute and one for the second.
+
+## Examples
+
+- [Time Picker](/examples/time-picker/)
+
+## When To Use Something Else
+
+A spin button is for a number that has to be exact, and that's usually a few steps away from where it starts.
+
+- If the exact number doesn't matter much, such as a volume, use a [slider](/patterns/slider/).
+- If the number can be anything, such as a port or an amount of money, use a [text field](/patterns/text-field/). Typing it is quicker than stepping to it.
+- If there are only a few choices, use a [radio group](/patterns/radio-group/).
+
+## The Number
+
+The role is `spinbutton`. The number goes in `num`, and the lowest and highest that it can be go in `min` and `max`. On the web, those are `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. The size of one step goes in `step`.
+
+```tree
+spinbutton "Minutes", 30, from 0 to 59
+```
+
+If there's no lowest or highest number, leave `min` or `max` out.
+
+Send the number itself, even if the screen shows it in another way. A clock shows "07", and `num` is 7.
+
+## Labels
+
+The label says what the number is for, such as "Minutes". Leave the number out of it, and the brackets or arrows that are drawn around it.
+
+If several spin buttons belong together, put them in a `group` with a label, such as "Alarm".
+
+## Using The Keyboard
+
+Each spin button is one stop for the Tab key. If the program draws arrows or a plus and a minus beside the number, those aren't stops of their own.
+
+- Up makes the number higher, and Down makes it lower. In `dialog --timebox` it's the other way around, so don't copy that.
+- Home goes to the lowest number, and End to the highest.
+- Page Up and Page Down are optional, and take a larger step than Up and Down.
+
+Give the spin button the `increment` and `decrement` actions too. Then screen readers and AI agents can change it without the keyboard.
+
+## At The Ends
+
+Decide what Up does at the highest number:
+
+- If the numbers go around, such as the minutes on a clock, go on from the lowest one. After 59 comes 0.
+- If they don't, such as a number of copies, stay at the highest one.
+
+When the number stays the same, there's no change for the screen reader to read, so the key seems to do nothing. `min` and `max` are how the user can find out why.
+
+## Changing The Number
+
+When the number changes, send the new `num` and keep the focus where it is. Don't send an <Spec id="4-messages-from-the-program">announcement</Spec> as well, or the user could hear the number twice.
