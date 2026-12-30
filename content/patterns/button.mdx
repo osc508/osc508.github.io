@@ -40,6 +40,8 @@ A toggle button stays pressed until the user presses it again, such as a button 
 
 Send `pressed` with a toggle button, also as `false` when it isn't pressed. Leave it out for every other button, because `pressed` is what makes a button a toggle button.
 
+We tested the [example](/examples/toggle-button/) with JAWS, NVDA, Narrator and Orca. All of them said the state when the user moved to a toggle button, and the new state after Space. NVDA and Orca called it a "toggle button" that's "pressed" or "not pressed". JAWS and Narrator called it a "button" that's "on" or "off".
+
 Keep the label the same when the button is pressed. If the label says what the next press does, such as "Start server" and then "Stop server", it's a [button with a changing label](/examples/button-changing-label/), and that one doesn't need `pressed`. Doing both would tell the user that "Stop server" is pressed, which could mean that the server is running or that it has stopped.
 
 ### Toggle Button Or Switch
