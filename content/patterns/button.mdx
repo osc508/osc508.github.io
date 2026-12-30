@@ -20,7 +20,31 @@ This page is a terminal-specific version of W3C's [button pattern](https://www.w
 ## Examples
 
 - [Button With Changing Label](/examples/button-changing-label/)
+- [Toggle Button](/examples/toggle-button/)
 
 ## Labels
 
 Terminal programs often draw a button's edges with characters, such as the brackets above. Those characters are decoration, and so is any icon next to the text. Leave them out of the button's label, so that the screen reader says "Start server" and nothing else.
+
+## Toggle Buttons
+
+A toggle button stays pressed until the user presses it again, such as a button for bold text.
+
+<Art alt="Three buttons next to each other: Bold, Italic and Underline. Bold has an asterisk on each side of its label, because it's pressed.">
+
+```
+[*Bold*] [ Italic ] [ Underline ]
+```
+
+</Art>
+
+Send `pressed` with a toggle button, also as `false` when it isn't pressed. Leave it out for every other button, because `pressed` is what makes a button a toggle button.
+
+Keep the label the same when the button is pressed. If the label says what the next press does, such as "Start server" and then "Stop server", it's a [button with a changing label](/examples/button-changing-label/), and that one doesn't need `pressed`. Doing both would tell the user that "Stop server" is pressed, which could mean that the server is running or that it has stopped.
+
+### Toggle Button Or Switch
+
+Both turn something on and off right away. Go by what the program draws:
+
+- Use a toggle button when it looks like the buttons around it, such as the ones in a toolbar.
+- Use a [switch](/patterns/switch/) when the program shows "On" and "Off" next to a name, such as in a list of settings.

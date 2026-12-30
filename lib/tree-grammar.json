@@ -3,7 +3,7 @@
   "scopeName": "source.osc508-tree",
   "patterns": [
     { "match": "\"[^\"]*\"", "name": "string.quoted.double" },
-    { "match": "\\b(not checked|not expanded|level|description|described by|labelled by|value|caret|placeholder|multiline|controls|active|focused|expanded|selected|checked|required|invalid|disabled|secret)\\b", "name": "entity.other.attribute-name" },
+    { "match": "\\b(not checked|not expanded|not pressed|level|description|described by|labelled by|value|caret|placeholder|multiline|controls|active|focused|expanded|selected|checked|required|invalid|disabled|secret|pressed)\\b", "name": "entity.other.attribute-name" },
     { "match": "\\b[a-z]+(?= \")|^ *(row|heading|textbox)\\b", "name": "entity.name.tag" },
     { "match": "\\b\\d+\\b", "name": "constant.numeric" }
   ]

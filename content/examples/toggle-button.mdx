@@ -1,0 +1,32 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Toggle Button";
+export const description = "Buttons for bold, italic and underlined text in the terminal, with demos in different screen readers and their code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Toggle Button Example
+
+These buttons for formatting text follow the [button pattern](/patterns/button/).
+This example illustrates toggle buttons in a group. Tab moves between them, and Space or Enter presses them.
+
+## Demo Video
+
+<Demos example="toggle-button" />
+
+## Showing That A Button Is Pressed
+
+On the screen, a pressed button has an asterisk on each side of its label. The asterisks aren't in the label that the program sends to the terminal. It sends `pressed` instead, and the label stays the same.
+
+## Example Code
+
+<Code example="toggle-button" />
+
+## Example OSC 508 Accessibility Tree
+
+In the toggle button example above, when the user has moved to the second button and pressed it, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Formatting"
+  button "Bold", pressed
+  button "Italic", pressed, focused
+  button "Underline", not pressed
+```
