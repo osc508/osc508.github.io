@@ -51,6 +51,7 @@ In tests with the [row navigation example](/examples/table-row-navigation/), mov
 - NVDA read "postgres, data item, selected, PID 917, CPU 12.5%, memory 264 MB, 2 of 8".
 - JAWS read "postgres, row, 2 of 8, PID 917, CPU 12.5%, memory 264 MB".
 - Orca read "postgres, PID 917, CPU 12.5%, memory 264 MB", without the position.
+- VoiceOver read "postgres, PID 917, CPU 12.5%, memory 264 MB, table row", also without the position.
 - Narrator read "postgres, selected, 2 of 8", without the description.
 
 Values that change while the user is on the row, such as how much of the CPU a process uses, belong in the description too. A terminal reads out a focused element's label again <Spec id="112-focus">when it changes</Spec>, so a label with the CPU in it would keep interrupting.
@@ -66,16 +67,13 @@ The label doesn't need the column's name as well, because screen readers can get
 - NVDA read "Oslo, data item, selected, City, column 3".
 - Narrator read "Oslo, selected, Column City, Column 3 of 4".
 - JAWS read "City, Oslo".
+- VoiceOver read "Oslo, City, cell".
 - Orca read only "Oslo", because our version of GNOME Terminal doesn't pass the headers on yet.
 
-Moving down to the next customer's city, NVDA, Narrator and JAWS read the customer's name instead of the column's. JAWS read "Kim Lee, Seoul", for example.
+Moving down to the next customer's city, all of them except Orca read the customer's name instead of the column's. JAWS read "Kim Lee, Seoul", for example.
 
 ## Long Tables
 
 Send only the rows that are on the screen, along with the row of headers. `rows` and `cols` on the grid say how big the whole table is, and `row` and `col` say where each row and cell is in it.
 
 `row` and `col` count from 0, and the headers count as a row. So in a table of 214 processes, `rows` is 215, the headers are row 0 and the first process is row 1. `pos` and `size` count from 1 and are about the processes only, so that process is 1 of 214.
-
-## What Hasn't Been Tested
-
-The tests didn't include VoiceOver, so how it reads a table isn't known yet.

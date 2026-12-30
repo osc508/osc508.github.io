@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00.000 --> 00:04.970
+node PID 4812, CPU 38.2%, memory 512 MB table row. Processes
+
+00:04.970 --> 00:09.870
+[Down] postgres PID 917, CPU 12.5%, memory 264 MB table row
+
+00:09.870 --> 00:14.260
+[Down] redis-server PID 933, CPU 4.1%, memory 38 MB table row
+
+00:14.260 --> 00:18.800
+[End] bash PID 5127, CPU 0.0%, memory 6 MB table row
