@@ -1,34 +1,34 @@
 WEBVTT
 
-00:00.000 --> 00:01.640
-config.ini text theme = dark. editor = vim
+00:00.000 --> 00:04.880
+config.ini edit text Insertion at beginning of text. theme = dark. editor = vim. diff = vim. pager = less
 
-00:01.640 --> 00:03.520
-[Ctrl+F] Find text. Find and Replace, dialog
+00:04.880 --> 00:07.410
+[Ctrl+F] You are… Find edit text. Find and Replace, dialog
 
-00:03.520 --> 00:05.060
-[vim] selection… i. m
+00:07.410 --> 00:08.950
+[vim] v. i. m
 
-00:05.060 --> 00:06.400
-[Tab] You are… vim. Replace with text
+00:08.950 --> 00:10.580
+[Tab] Replace with edit text
 
-00:06.400 --> 00:08.430
-[helix] selection… e. l. i. x
+00:10.580 --> 00:12.710
+[helix] h. e. l. i. x
 
-00:08.430 --> 00:09.460
-[Tab] You are… Find Next button
+00:12.710 --> 00:13.980
+[Tab] helix. Find Next button
 
-00:09.460 --> 00:10.670
+00:13.980 --> 00:15.710
 [Space] Line 2: editor = vim
 
-00:10.670 --> 00:11.660
-[Tab] Replace button
+00:15.710 --> 00:16.810
+[Tab] You are… Replace button
 
-00:11.660 --> 00:13.140
+00:16.810 --> 00:18.680
 [Space] Replaced. Line 3: diff = vim
 
-00:13.140 --> 00:14.340
+00:18.680 --> 00:20.240
 [Space] Replaced. No matches
 
-00:14.340 --> 00:18.817
-[Escape] config.ini text theme = dark. editor = helix. diff = helix. pager = less
+00:20.240 --> 00:25.650
+[Escape] config.ini edit text Insertion at end of word: helix theme = dark. editor = helix. diff = helix. pager = less

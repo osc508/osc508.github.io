@@ -1,19 +1,22 @@
 WEBVTT
 
-00:00.000 --> 00:03.300
+00:00.000 --> 00:03.360
 Fix login redirect Ada, 4e0e2c1 (1 of 10). Commits
 
-00:03.300 --> 00:06.290
+00:03.360 --> 00:06.720
 [Down] You are… Add dark mode Sam, c5ff174 (2 of 10)
 
-00:06.290 --> 00:09.380
-[Down] Speed up search Ada, 91b3d07 (3 of 10)
+00:06.720 --> 00:09.820
+[Down] You are… Speed up search Ada, 91b3d07 (3 of 10)
 
-00:09.380 --> 00:12.490
+00:09.820 --> 00:12.970
 [End] Create the project Ada, 5b71e0c (10 of 10)
 
-00:12.490 --> 00:15.760
+00:12.970 --> 00:16.140
 [Up] Cache profile pictures Kim, a8d2f16 (9 of 10)
 
-00:15.760 --> 00:20.983
-[Enter] You are currently on a text element, inside of a list. Press Control-Option-Command-Slash to bring up the more content menu. Checked out a8d2f16
+00:16.140 --> 00:20.090
+[Enter] You are currently on a text element, inside of a list. Press Control-Option-Command-Slash to bring up the more content menu.
+
+00:20.090 --> 00:21.940
+Checked out a8d2f16
