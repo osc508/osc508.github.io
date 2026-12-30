@@ -31,6 +31,12 @@ In the terminal, sliders are mostly found in volume mixers, such as [pulsemixer]
 
 They can look the same on the screen, and both have a number with a lowest and a highest one. The user can change a slider. A [progress bar](/patterns/progress-bar/) only shows how far along something is.
 
+## What Screen Readers Say
+
+We tested the [example](/examples/slider/) with Orca, NVDA, JAWS and Narrator. When the user moves to a slider, all four say its label, that it's a slider, and its number. After each arrow key they say only the new number.
+
+NVDA says the number as it is, such as "50". JAWS and Narrator say it as a percentage, "50%", and Orca says both when the user moves to the slider. None of them said the lowest or the highest number.
+
 ## Labels
 
 The label names what the slider controls, such as "Music". Leave the number out of it, because the screen reader already reads that from `num`. The characters that the line is drawn with stay out of the tree too.
@@ -47,7 +53,7 @@ It's different if a shortcut changes the number while the focus is somewhere els
 
 On the web, Right and Up make the number higher by one step, and Left and Down make it lower. Home goes to the lowest number and End to the highest. Page Up and Page Down can take bigger steps.
 
-In mixers with a slider on each line, Up and Down usually move between the sliders instead, and only Left and Right change the number. That's fine as long as the focus in the tree moves with them.
+In mixers with a slider on each line, Up and Down usually move between the sliders instead, and only Left and Right change the number. That's fine as long as the focus in the tree moves with them. JAWS tells the user to use the arrow keys, but not which ones.
 
 A step of one makes a slider from 0 to 100 slow to use, and the screen reader says every number on the way. Take bigger steps, or have keys for them.
 
