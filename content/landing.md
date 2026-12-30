@@ -8,16 +8,6 @@ For example, this program for making a commit sends its tree to the terminal eac
 
 A terminal emulator with OSC 508 support in turn makes that accessibility tree available to assistive technologies and forwards actions, such as clicks, back to the program. The [interactive demo](/specification/interactive-demo/) shows the messages themselves, and the [sequence diagram](/specification/sequence-diagram/) follows a whole session.
 
-## Demo
-
-<iframe class="video" src="https://www.youtube-nocookie.com/embed/CjojAM1xKI0" title="OSC 508 full demo video" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-
-This video demos OSC 508 patches for 10 programs and 7 terminal emulators in five different screen readers across Linux, macOS and Windows.
-
-A screen reader-accessible terminal ecosystem would require OSC 508 support in both terminal emulators and terminal programs. Part of the purpose of the demo is to make it easier for sighted developers to understand the value proposition of OSC 508 in order to hopefully help solve this chicken-and-egg problem. Without OSC 508, the user interactions depicted in the video above would be accompanied by a combination of silence and meaningless chaos in the screen reader announcements (this is the status quo OSC 508 aims to improve upon).
-
-Screen readers also differ significantly from one another in their behaviour, and the terminal is unfriendly territory for them at the best of times. Experienced accessibility specialists are likely to be somewhat sceptical of any attempt to solve the longstanding TUI accessibility problem. And so another part of the purpose of the video is to serve as proof of the level of care being taken on quality and compatibility. A dozen bugs were fixed in the process of making the first version of this video and 18 more were identified in the resulting transcripts and fixed in the second version. And around a quarter of commits on OSC 508-related projects so far at the time of writing relate to compatibility for a specific screen reader.
-
 ## Downloads
 
 Ectoplasm is a Ghostty fork with OSC 508 patched in. It's available to download today. The others are experimental versions of existing programs with OSC 508 patched in, and they aren't affiliated with or supported by the original projects.

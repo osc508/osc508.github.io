@@ -1,0 +1,17 @@
+import { Posted } from "../../components/posts.jsx";
+
+export const title = "OSC 508 Proof of Concept Full Demo";
+export const description = "This video demos OSC 508 patches for 10 programs and 7 terminal emulators in five different screen readers across Linux, macOS and Windows.";
+export const date = "2026-12-25";
+
+# OSC 508 Proof of Concept Full Demo
+
+<Posted date={date} />
+
+<iframe className="video" src="https://www.youtube-nocookie.com/embed/CjojAM1xKI0" title="OSC 508 full demo video" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowFullScreen></iframe>
+
+This video demos OSC 508 patches for 10 programs and 7 terminal emulators in five different screen readers across Linux, macOS and Windows.
+
+A screen reader-accessible terminal ecosystem would require OSC 508 support in both terminal emulators and terminal programs. Part of the purpose of the demo is to make it easier for sighted developers to understand the value proposition of OSC 508 in order to hopefully help solve this chicken-and-egg problem. Without OSC 508, the user interactions depicted in the video above would be accompanied by a combination of silence and meaningless chaos in the screen reader announcements (this is the status quo OSC 508 aims to improve upon).
+
+Screen readers also differ significantly from one another in their behaviour, and the terminal is unfriendly territory for them at the best of times. Experienced accessibility specialists are likely to be somewhat sceptical of any attempt to solve the longstanding TUI accessibility problem. And so another part of the purpose of the video is to serve as proof of the level of care being taken on quality and compatibility. A dozen bugs were fixed in the process of making the first version of this video and 18 more were identified in the resulting transcripts and fixed in the second version. And around a quarter of commits on OSC 508-related projects so far at the time of writing relate to compatibility for a specific screen reader.
