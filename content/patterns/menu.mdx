@@ -50,7 +50,7 @@ menu "Edit"
 
 Give the menu a label. For a menu that a button or a menubar opens, use the same one as there. In tests with the examples, VoiceOver read the label each time a menu opened, and Orca most of the time. NVDA, JAWS and Narrator only read the item.
 
-If nothing else on the screen says what the chosen item did, say it in a `status`. Orca, NVDA and Narrator read that after the item that the focus moved back to. JAWS and VoiceOver often cut it off, because the focus moved at the same moment.
+If nothing else on the screen says what the chosen item did, say it in a `status`. Orca, NVDA, Narrator and VoiceOver read that after the item that the focus moved back to. JAWS often cut it off, because the focus moved at the same moment.
 
 ## What Opens A Menu
 
@@ -68,4 +68,4 @@ Many menus show a key beside each item, which chooses it without moving there fi
 
 An item that turns a setting on or off is a `menuitemcheckbox`, and one of several where only one can be on is a `menuitemradio`. Both say which with `checked`, so leave a `*` or a tick on the screen out of the label.
 
-Orca, NVDA and Narrator read whether an item was on. JAWS said "checked" when it was, and nothing when it wasn't. VoiceOver didn't say it at all in Ghostty.
+Orca, NVDA and Narrator read whether an item was on. JAWS said "checked" when it was, and nothing when it wasn't. VoiceOver said "check mark" before the name of an item that was on, and only the name of one that wasn't.
