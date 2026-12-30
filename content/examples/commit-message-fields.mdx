@@ -1,0 +1,40 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Commit Message Fields";
+export const description = "Two text fields for writing a commit message in the terminal, with demos in different screen readers and their code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Commit Message Fields Example
+
+This form for writing a commit message follows the [text field pattern](/patterns/text-field/).
+This example illustrates a text field with one line and a text field with several.
+
+## Demo Video
+
+<Demos example="commit-message-fields" />
+
+## Moving Around And Inside The Fields
+
+Tab moves between the two fields and the button. In a field, the arrow keys move the cursor. Enter adds a line in the description, and commits in the summary, where there's only one line.
+
+The program sends the text of both fields, but the cursor's position only for the one that has the focus.
+
+## Announcing The Result
+
+The line at the bottom is a `status`, so screen readers read out "Committed: Fix login redirect" without the focus moving there. If the summary is empty, it says "Enter a summary first".
+
+## Example Code
+
+<Code example="commit-message-fields" />
+
+## Example OSC 508 Accessibility Tree
+
+In the commit message example above, when the user has typed a summary and moved to the description, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+textbox "Summary"
+  value "Fix login redirect"
+textbox "Description", multiline, focused
+  value "", caret at 0, placeholder "Optional"
+button "Commit"
+status ""
+```

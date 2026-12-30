@@ -1,0 +1,53 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Text Field Pattern";
+export const description = "How to deliver an accessible text field in a terminal program using OSC 508";
+
+# Text Field Pattern
+
+A text field is a place to type text, on one line or several, such as a commit message, a form or the prompt in a coding agent.
+
+<Art alt="A form with a field labelled Summary that contains “Fix login redirect”, a larger field labelled Description with two lines of text and the cursor at the end of the second, and a Commit button.">
+
+```
+Summary:     Fix login redirect
+
+Description: The session ended
+             too early█
+
+             [ Commit ]
+```
+
+</Art>
+
+This page is a terminal-specific version of [ARIA's `textbox` role](https://www.w3.org/TR/wai-aria-1.2/#textbox) for the web. If typing narrows down a list of values to choose from, it's a [combobox](/patterns/combobox/) instead. A field that's mainly for writing stays a text field, even if it sometimes suggests something, such as a coding agent's prompt that offers commands after a `/`.
+
+## Examples
+
+- [Commit Message Fields](/examples/commit-message-fields/)
+
+## Labels
+
+A prompt often has nothing but a `>` in front of it. Give the field a label that says what it's for, such as "Message", and leave the `>` out of both the label and the value.
+
+Many programs show a hint in an empty field, such as "Optional" or "Ask anything". Send it as the field's `placeholder`, not as its `value`. It isn't a replacement for a label.
+
+## The Text And The Cursor
+
+The program doesn't announce what the user types. It sends the field's whole text in `value` and the cursor's position in `selection` after every key, and keeps the focus on the field. The screen reader works out from those what to read, such as the letter that was typed or the word that the cursor moved to.
+
+- Send `value` when the field is empty too, as an empty string.
+- `selection` counts <Spec id="78-text-offsets">Unicode code points</Spec> from the start of the text. That isn't always the column on the screen, because an emoji is two columns wide.
+- Leave the terminal's own cursor <Spec id="75-bounds-and-regions">at the same place</Spec>, for terminals that don't support OSC 508.
+
+In the same way as in any other program, the arrow keys read out one letter to the left and right, and the whole line up and down. Whether typed letters or words are read out is up to the user's own settings, so the program should never announce them itself.
+
+## Several Lines
+
+Set `multiline` on a field that accepts line breaks. Its `value` should only contain the line breaks that the user typed, each as a `\n`. If the program wraps a long line to fit the screen, leave that out.
+
+In tests of the [commit message example](/examples/commit-message-fields/), NVDA, JAWS, Narrator, Orca and VoiceOver all read "Description" and "Optional" when the user moved to the empty field. Only VoiceOver told the two kinds of field apart, in the hint that it reads after a pause: it called the summary a "text field" and the description a "text area". When the user came back to the description after writing two lines, NVDA and Orca read only the line with the cursor on it. JAWS said "Contains text", and Narrator and VoiceOver read both lines.
+
+## Passwords
+
+Set `secret` on a field for a password and leave out its `value` and `selection`, so that neither the password nor its length reaches the terminal.

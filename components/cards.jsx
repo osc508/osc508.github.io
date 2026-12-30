@@ -106,6 +106,15 @@ const drawings = {
       <path className="stroke dim" d="M36 53H72M36 67H80M15 77L21 83L15 89M32 83H62" />
     </>
   ),
+  // Two lines of text in a box, with a cursor at the end of the second
+  field: (
+    <>
+      <path className="stroke dim" d="M12 21H40" />
+      <path className="stroke" d="M12 34H88V80H12Z" />
+      <path className="stroke" d="M22 48H74M22 66H46" />
+      <rect className="link" x="53" y="58" width="8" height="16" />
+    </>
+  ),
 };
 
 export const Cards = ({ children }) => <ul className="cards">{children}</ul>;
