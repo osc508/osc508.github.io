@@ -43,6 +43,8 @@ Another purpose is to help clarify the technical details of OSC 508 support for 
 - [ncurses](https://github.com/osc508/ncurses/pull/1)
 - [GhostWin](https://github.com/osc508/ghostwin/pull/1)
 - [Hex1b](https://github.com/osc508/hex1b/pull/1)
+- [TamboUI](https://github.com/osc508/tamboui/pull/1)
+- [Helix](https://github.com/osc508/helix/pull/1)
 
 ## Discussions
 
