@@ -1,19 +1,19 @@
 WEBVTT
 
-00:00.000 --> 00:01.520
+00:00.000 --> 00:01.790
 Follow redirects checked checkbox
 
-00:01.520 --> 00:03.360
+00:01.790 --> 00:03.890
 [Tab] Verify certificates checked checkbox
 
-00:03.360 --> 00:04.970
+00:03.890 --> 00:05.560
 [Tab] Send cookies unchecked checkbox
 
-00:04.970 --> 00:06.490
+00:05.560 --> 00:07.160
 [Space] checked Send cookies checkbox
 
-00:06.490 --> 00:08.070
+00:07.160 --> 00:09.060
 [Space] unchecked Send cookies checkbox
 
-00:08.070 --> 00:10.417
+00:09.060 --> 00:11.100
 [Shift+Tab] Verify certificates checked checkbox

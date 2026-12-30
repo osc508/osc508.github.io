@@ -1,31 +1,31 @@
 WEBVTT
 
-00:00.000 --> 00:01.350
+00:00.000 --> 00:01.320
 File combo box
 
-00:01.350 --> 00:03.820
-[l] You are… 3 matches. l. login.css, 1 of 3
+00:01.320 --> 00:03.490
+[l] 3 matches. l. login.css, 1 of 3
 
-00:03.820 --> 00:06.490
-[Down] You are… login.test.ts (2 of 3) completion selected
+00:03.490 --> 00:06.440
+[Down] login.test.ts (2 of 3) completion selected. File
 
-00:06.490 --> 00:08.920
+00:06.440 --> 00:08.840
 [Down] You are… login.ts (3 of 3) completion selected
 
-00:08.920 --> 00:11.010
-[Enter] You are… login.ts File combo box
+00:08.840 --> 00:10.840
+[Enter] login.ts File combo box
 
-00:11.010 --> 00:12.420
-[Escape] You are… selection replaced
+00:10.840 --> 00:12.170
+[Escape] selection replaced
 
-00:12.420 --> 00:14.460
+00:12.170 --> 00:14.160
 [x] x. No matches. x
 
-00:14.460 --> 00:15.450
+00:14.160 --> 00:15.110
 [Backspace] x
 
-00:15.450 --> 00:17.480
+00:15.110 --> 00:17.070
 [r] 1 match. r. README.md, 1 of 1
 
-00:17.480 --> 00:18.783
+00:17.070 --> 00:18.300
 [Enter] d

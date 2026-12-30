@@ -1,43 +1,43 @@
 WEBVTT
 
-00:00.000 --> 00:01.130
+00:00.000 --> 00:01.190
 Add Connection button
 
-00:01.130 --> 00:03.290
-[Enter] Host text. Add Connection, dialog
+00:01.190 --> 00:03.520
+[Enter] Host edit text. Add Connection, dialog
 
-00:03.290 --> 00:06.280
-[localhost] selection… o. c. a. l. h. o. s. t
+00:03.520 --> 00:06.540
+[localhost] You are… l. o. c. a. l. h. o. s. t
 
-00:06.280 --> 00:07.450
-[Tab] Port text
+00:06.540 --> 00:07.930
+[Tab] Port edit text
 
-00:07.450 --> 00:09.230
-[5432] selection… 4. 3. 2
+00:07.930 --> 00:09.640
+[5432] 5. 4. 3. 2
 
-00:09.230 --> 00:10.460
-[Tab] User text
+00:09.640 --> 00:11.030
+[Tab] User edit text
 
-00:10.460 --> 00:12.030
-[ada] selection… d. a
+00:11.030 --> 00:12.500
+[ada] a. d. a
 
-00:12.030 --> 00:13.380
-[Tab] ada. Database text
+00:12.500 --> 00:14.060
+[Tab] Database edit text
 
-00:13.380 --> 00:15.210
-[shop] selection… h. o. p
+00:14.060 --> 00:15.800
+[shop] s. h. o. p
 
-00:15.210 --> 00:19.500
-[Tab] shop. Certificate For example, /etc/db.pem. Leave it empty to connect without encryption text
+00:15.800 --> 00:20.290
+[Tab] Certificate For example, /etc/db.pem. Leave it empty to connect without encryption edit text
 
-00:19.500 --> 00:20.700
-[Tab] Test Connection button
+00:20.290 --> 00:21.480
+[Tab] You are… Test Connection button
 
-00:20.700 --> 00:21.870
+00:21.480 --> 00:22.700
 [Space] Connection works
 
-00:21.870 --> 00:22.900
+00:22.700 --> 00:23.820
 [Tab] Add button
 
-00:22.900 --> 00:24.433
-[Enter] Add Connection button
+00:23.820 --> 00:25.150
+[Enter] You are… Add Connection button

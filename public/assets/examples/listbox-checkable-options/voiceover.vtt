@@ -1,19 +1,19 @@
 WEBVTT
 
-00:00.000 --> 00:02.090
+00:00.000 --> 00:01.890
 README.md unchecked checkbox (1 of 5)
 
-00:02.090 --> 00:03.710
-[Space] You are… checked README.md checkbox
+00:01.890 --> 00:03.720
+[Space] checked README.md checkbox
 
-00:03.710 --> 00:06.070
-[Down] package.json checked checkbox (2 of 5)
+00:03.720 --> 00:06.000
+[Down] You are… package.json checked checkbox (2 of 5)
 
-00:06.070 --> 00:08.690
+00:06.000 --> 00:08.470
 [Down] src/app.ts unchecked checkbox (3 of 5)
 
-00:08.690 --> 00:10.600
+00:08.470 --> 00:10.460
 [Space] checked src/app.ts checkbox
 
-00:10.600 --> 00:13.267
+00:10.460 --> 00:12.733
 [Space] unchecked src/app.ts checkbox
