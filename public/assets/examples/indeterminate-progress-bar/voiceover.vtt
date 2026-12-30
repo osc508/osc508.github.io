@@ -1,7 +1,13 @@
 WEBVTT
 
-00:00.000 --> 00:00.890
+00:00.160 --> 00:00.890
 Update button
 
-00:00.890 --> 00:08.617
-[Space] Installing. You are currently on a button, inside of a group. To click this button, press Control-Option-Space. To exit this group, press Control-Option-Shift-Up Arrow. Update installed
+00:00.890 --> 00:02.100
+[Space] Installing
+
+00:02.100 --> 00:07.270
+You are currently on a button, inside of a group. To click this button, press Control-Option-Space. To exit this group, press Control-Option-Shift-Up Arrow.
+
+00:07.270 --> 00:08.617
+Update installed
