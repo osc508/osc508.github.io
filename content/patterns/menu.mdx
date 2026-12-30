@@ -1,0 +1,71 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Menu Pattern";
+export const description = "How to deliver accessible menus, menubars and menu buttons in a terminal program using OSC 508";
+
+# Menu Pattern
+
+A menu is a list of actions that opens on top of the rest of a program, and closes when the user chooses one.
+
+Midnight Commander has a row of menus along the top, which F9 goes to. In lazygit, `y` on a commit opens a menu of things to copy. tmux has a menu for each window and pane.
+
+<Art alt="A row of three menus, File, Edit and View, with Edit open below it. The menu has two items, Copy and Paste, each with a letter on the right, c and p. Copy is the current one.">
+
+```
+ File [Edit] View
+      ┌───────────┐
+      │ > Copy  c │
+      │   Paste p │
+      └───────────┘
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [menu and menubar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) and [menu button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) for the web. The roles are the same.
+
+A list to pick a value from, such as a branch, is a [listbox](/patterns/listbox/) instead. A list of commands that the user filters by typing is a [combobox](/patterns/combobox/).
+
+## Examples
+
+- [Menubar](/examples/menubar/)
+- [Context Menu](/examples/context-menu/)
+- [Menu Button](/examples/menu-button/)
+
+## Opening And Closing
+
+Add the `menu` to the tree when it opens, and move the focus straight to one of its items. Take it out again when it closes, and move the focus back to where the user was, whether they chose something or pressed Escape.
+
+```tree
+menubar "Main menu"
+  menuitem "File", 1 of 3, not expanded
+  menuitem "Edit", 2 of 3, expanded
+    controls menu "Edit"
+  menuitem "View", 3 of 3, not expanded
+menu "Edit"
+  menuitem "Copy", 1 of 2, focused
+    description "c"
+  menuitem "Paste", 2 of 2
+    description "p"
+```
+
+Give the menu a label. For a menu that a button or a menubar opens, use the same one as there. In tests with the examples, VoiceOver read the label each time a menu opened, and Orca most of the time. NVDA, JAWS and Narrator only read the item.
+
+If nothing else on the screen says what the chosen item did, say it in a `status`. Orca, NVDA and Narrator read that after the item that the focus moved back to. JAWS and VoiceOver often cut it off, because the focus moved at the same moment.
+
+## What Opens A Menu
+
+A button or an item in a menubar that opens a menu should have the `expanded` property, which is `false` until the menu opens. OSC 508 has no equivalent of `aria-haspopup`, so this is what tells the user that there's more to open. Leave the symbol for it, such as `▾`, out of the label.
+
+All five screen readers read "collapsed" on the [menu button](/examples/menu-button/). On the items in the [menubar](/examples/menubar/), Orca, NVDA and Narrator did, and JAWS and VoiceOver only read the name. None of them said that a menu would open.
+
+A menu that opens with a key from somewhere else, such as a list, has nothing on the screen to put that property on. Give the items in the list the `show_context_menu` action, so that the user can open the menu with the screen reader's own command for it too. The key should be in the program's help as well as on the screen. In the [context menu example](/examples/context-menu/) it's in the list's description, which only NVDA read.
+
+## Shortcuts
+
+Many menus show a key beside each item, which chooses it without moving there first. Put the key in the item's description rather than its label, so that it's read after the name. Orca, NVDA and VoiceOver did that, and JAWS and Narrator left it out.
+
+## Items That Turn On And Off
+
+An item that turns a setting on or off is a `menuitemcheckbox`, and one of several where only one can be on is a `menuitemradio`. Both say which with `checked`, so leave a `*` or a tick on the screen out of the label.
+
+Orca, NVDA and Narrator read whether an item was on. JAWS said "checked" when it was, and nothing when it wasn't. VoiceOver didn't say it at all in Ghostty.

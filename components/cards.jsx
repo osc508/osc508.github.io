@@ -67,6 +67,17 @@ const drawings = {
       <path className="stroke dim" d="M62 22H54V80H90V22H82M66 22H78M62 38H82M62 52H76" />
     </>
   ),
+  // A row of three menus, with the first one open and its first item filled in
+  menu: (
+    <>
+      <path className="stroke" d="M14 20H32" />
+      <path className="stroke dim" d="M46 20H62M74 20H88" />
+      <path className="stroke" d="M10 32H64V86H10Z" />
+      <rect className="link" x="16" y="38" width="42" height="14" />
+      <path className="stroke on-link" d="M22 45H46" />
+      <path className="stroke dim" d="M22 61H50M22 75H42" />
+    </>
+  ),
   // A bar that's a bit over half full, over a line of text
   progress: (
     <>

@@ -1,0 +1,42 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Menu Button";
+export const description = "A button that opens a menu in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Menu Button Example
+
+This button for creating something new follows the [menu pattern](/patterns/menu/).
+This example illustrates a button that opens a short menu.
+
+## Demo Video
+
+<Demos example="menu-button" />
+
+## Opening The Menu
+
+Enter, Space and Down open the menu on its first item, and Up opens it on the last. Escape closes it. The focus goes back to the button each time the menu closes.
+
+## Example Code
+
+<Code example="menu-button" />
+
+## Example OSC 508 Accessibility Tree
+
+In the menu button example above, before the user has opened the menu, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+button "New", not expanded, focused
+status ""
+```
+
+When the menu is open, the button is expanded, and the focus is on an item in the menu.
+
+```tree
+button "New", expanded
+  controls menu "New"
+menu "New"
+  menuitem "File", 1 of 3, focused
+  menuitem "Folder", 2 of 3
+  menuitem "Link", 3 of 3
+status ""
+```

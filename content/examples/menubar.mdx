@@ -1,0 +1,38 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Menubar";
+export const description = "A row of menus along the top of a terminal program, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Menubar Example
+
+This row of menus follows the [menu pattern](/patterns/menu/).
+This example illustrates a menubar whose menus have ordinary items, a checkbox and radio buttons in them.
+
+## Demo Video
+
+<Demos example="menubar" />
+
+## Moving Between Menus
+
+Left and Right move along the menubar. Down, Enter and Space open the current menu, and Up opens it on its last item. When a menu is open, Left and Right open the one beside it. Escape closes it.
+
+## Example Code
+
+<Code example="menubar" />
+
+## Example OSC 508 Accessibility Tree
+
+In the menubar example above, when the user has opened the "View" menu, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+menubar "Main menu"
+  menuitem "File", 1 of 3, not expanded
+  menuitem "Edit", 2 of 3, not expanded
+  menuitem "View", 3 of 3, expanded
+    controls menu "View"
+menu "View"
+  menuitemcheckbox "Hidden Files", 1 of 3, not checked, focused
+  menuitemradio "Sort By Name", 2 of 3, checked
+  menuitemradio "Sort By Size", 3 of 3, not checked
+status ""
+```

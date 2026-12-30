@@ -1,0 +1,45 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Context Menu";
+export const description = "A menu of actions for the selected item in a list in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Context Menu Example
+
+This menu of actions for a file follows the [menu pattern](/patterns/menu/).
+This example illustrates a menu that a key opens from a list, with a shortcut for each item.
+
+## Demo Video
+
+<Demos example="context-menu" />
+
+## Opening The Menu
+
+Pressing `m` opens the menu for the current file. The program shows that at the bottom of the screen, and the list has the same words as its description. Each file also has the `show_context_menu` action, for the screen reader's own command.
+
+## Choosing An Item
+
+Enter chooses the current item, and an item's own letter chooses it from anywhere in the menu. The menu closes, the focus goes back to the file, and the `status` at the bottom says what happened, such as "Staged login.ts".
+
+## Example Code
+
+<Code example="context-menu" />
+
+## Example OSC 508 Accessibility Tree
+
+In the context menu example above, when the user has moved to "login.ts" and opened the menu, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+listbox "Files"
+  description "Press m for a menu"
+  option "app.ts", 1 of 3
+  option "login.ts", 2 of 3, selected
+  option "menu.ts", 3 of 3
+menu "Actions"
+  menuitem "Open", 1 of 3, focused
+    description "o"
+  menuitem "Stage", 2 of 3
+    description "s"
+  menuitem "Discard", 3 of 3
+    description "d"
+status ""
+```
