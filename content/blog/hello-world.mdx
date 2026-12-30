@@ -28,9 +28,15 @@ Mitchell and Orhun and I are far from the only ones who've thought about this. P
 
 In 2022, the author of Textual [explained on Hacker News](https://news.ycombinator.com/item?id=34093910) that Textual already has the kind of structure that a screen reader needs. What's missing is a way for the terminal to pass it on.
 
+Also in 2022, the creator of Helix [asked whether there's a protocol for this](https://github.com/helix-editor/helix/issues/4220#issuecomment-1275789347) that a terminal program could support.
+
 In 2023, a Bubble Tea user [asked about screen reader support](https://github.com/charmbracelet/bubbletea/issues/780). They were planning to ship a web version of their app alongside the TUI, just for the accessibility. The most promising alternative they'd heard of was a second buffer of structured text.
 
 In 2025, GitHub wrote about [making its CLI more accessible](https://github.blog/engineering/user-experience/building-a-more-accessible-github-cli/), and pointed out that the terminal has no equivalent of the web's accessibility standards.
+
+In November 2025, somebody [told the Ratatui community](https://github.com/ratatui/ratatui/discussions/2190) that screen readers can't make sense of TUIs because they don't expose an accessibility tree.
+
+In December 2025, one of OpenTUI's developers [wanted its elements to take ARIA-style labels](https://github.com/anomalyco/opentui/issues/423) and pass them on to accessibility APIs.
 
 Also in 2025, the author of Hex1b [asked which escape codes would help screen readers](https://github.com/mitchdenny/hex1b/issues/4). The answer was that there weren't any. They went on to imagine [a semantic version of the screen, sent in an escape sequence](https://github.com/mitchdenny/hex1b/issues/4#issuecomment-4059236677), which AI agents could use as well.
 
@@ -40,7 +46,15 @@ In June 2026, the team behind agent-tui [wrote that terminal apps need a DOM](ht
 
 In August 2026, one of Ratatui's maintainers [concluded](https://github.com/ratatui/ratatui/discussions/2888#discussioncomment-19350324) that the real answer is to redesign the terminal protocol with accessibility built in.
 
+In September 2026, [taria](https://github.com/y0sif/taria) came out. It lets Ratatui apps publish their widget tree to AI agents, so that they don't have to scrape the screen.
+
 ## People who build terminals
+
+In 2019, one of xterm.js's maintainers [proposed escape sequences](https://gitlab.freedesktop.org/terminal-wg/specifications/-/issues/18) that let a program control what a screen reader reads out.
+
+In 2021, WezTerm's author [suggested alt text or ARIA attributes](https://github.com/contour-terminal/terminal-good-image-protocol/issues/20) for a new terminal image protocol.
+
+In 2022, one of Windows Terminal's developers [wrote a spec for ARIA-style roles in an escape sequence](https://github.com/microsoft/terminal/pull/14342). It was closed in December 2026 without being merged, with a note that [something like it is still needed](https://github.com/microsoft/terminal/pull/14342#issuecomment-7740509480).
 
 In April 2026, kitty's author [doubted that the terminal is the right place to solve this](https://github.com/kovidgoyal/kitty/discussions/9202#discussioncomment-16618647), because it can't know which parts of the screen to read out. That's true, and it's a good description of the problem. The terminal can't know unless the program tells it.
 
@@ -53,6 +67,8 @@ In 2021, an Orca user [asked fzf for help with its results](https://github.com/j
 In April 2026, a visually impaired person [said they'd like to use kitty](https://github.com/kovidgoyal/kitty/discussions/9202#discussioncomment-16615054), but it isn't accessible.
 
 In May 2026, a screen reader user [wrote on Hacker News](https://news.ycombinator.com/item?id=48006561) that the real fix would be a protocol along the lines of ARIA. They also said it will never happen, because it needs TUIs, libraries, terminals, operating systems and screen readers to all get on board.
+
+In July 2026, an NVDA user [asked OpenCode for a screen reader mode](https://github.com/anomalyco/opencode/issues/39368), without the animations and with a chat history that NVDA can read.
 
 ## So here goes
 
