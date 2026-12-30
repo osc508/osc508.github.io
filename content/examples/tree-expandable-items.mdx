@@ -1,16 +1,16 @@
 import { Code, Demos } from "../../components/example.jsx";
 
-export const title = "File Explorer Tree";
+export const title = "Tree With Expandable Items";
 export const description = "A tree of files and folders in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
 
-# File Explorer Tree Example
+# Tree With Expandable Items Example
 
 This file explorer follows the [tree pattern](/patterns/tree/).
 This example illustrates folders that open and close, with files and other folders inside them.
 
 ## Demo Video
 
-<Demos example="file-explorer-tree" />
+<Demos example="tree-expandable-items" />
 
 ## Opening And Closing
 
@@ -18,11 +18,11 @@ Right opens a closed folder, and moves to the first item in an open one. Left cl
 
 ## Example Code
 
-<Code example="file-explorer-tree" />
+<Code example="tree-expandable-items" />
 
 ## Example OSC 508 Accessibility Tree
 
-In the file explorer example above, when the user has opened "src" and moved down to "components", the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+In the expandable tree example above, when the user has opened "src" and moved down to "components", the OSC 508 accessibility tree sent from the program to the terminal looks like this.
 
 ```tree
 tree "Files"

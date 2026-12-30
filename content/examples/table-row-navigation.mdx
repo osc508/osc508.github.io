@@ -1,16 +1,16 @@
 import { Code, Demos } from "../../components/example.jsx";
 
-export const title = "Process List By Row";
+export const title = "Table With Row Navigation";
 export const description = "A table of processes that the user moves through by row in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
 
-# Process List By Row Example
+# Table With Row Navigation Example
 
 This list of processes follows the [table pattern](/patterns/table/).
 This example illustrates a table with one current row, which the up and down arrow keys move.
 
 ## Demo Video
 
-<Demos example="process-list-by-row" />
+<Demos example="table-row-navigation" />
 
 ## Scrolling
 
@@ -18,11 +18,11 @@ There are eight processes, and the screen has room for five. Only those five are
 
 ## Example Code
 
-<Code example="process-list-by-row" />
+<Code example="table-row-navigation" />
 
 ## Example OSC 508 Accessibility Tree
 
-In the process list example above, when the user has moved down to the second process, the OSC 508 accessibility tree sent from the program to the terminal looks like this. The last three rows are left out here.
+In the row navigation example above, when the user has moved down to the second process, the OSC 508 accessibility tree sent from the program to the terminal looks like this. The last three rows are left out here.
 
 ```tree
 grid "Processes", 9 rows, 4 columns

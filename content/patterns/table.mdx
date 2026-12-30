@@ -26,8 +26,8 @@ This page is a terminal-specific version of W3C's [table](https://www.w3.org/WAI
 
 ## Examples
 
-- [Process List By Row](/examples/process-list-by-row/)
-- [Customer Table By Cell](/examples/customer-table-by-cell/)
+- [Table With Row Navigation](/examples/table-row-navigation/)
+- [Table With Cell Navigation](/examples/table-cell-navigation/)
 
 ## Table Or Grid
 
@@ -44,9 +44,9 @@ htop, k9s and VisiData are here to show how such tables work. We haven't checked
 
 In a process list, the up and down arrow keys move from one row to the next. The focus should be on the `row` itself, and the row needs a label of its own. In tests, Orca and Narrator said nothing on a row without one, and NVDA mostly said "blank". None of them read the row's cells instead.
 
-The label should be the value that tells the rows apart, and the rest can go in the description, each after its column's name. The [process list's tree](/examples/process-list-by-row/#example-osc-508-accessibility-tree) shows both.
+The label should be the value that tells the rows apart, and the rest can go in the description, each after its column's name. The [row navigation example's tree](/examples/table-row-navigation/#example-osc-508-accessibility-tree) shows both.
 
-In tests with the [process list example](/examples/process-list-by-row/), moving down to "postgres" gave these results:
+In tests with the [row navigation example](/examples/table-row-navigation/), moving down to "postgres" gave these results:
 
 - NVDA read "postgres, data item, selected, PID 917, CPU 12.5%, memory 264 MB, 2 of 8".
 - Orca read "postgres, PID 917, CPU 12.5%, memory 264 MB", without the position.
@@ -58,9 +58,9 @@ If a table has many columns, the description only needs the ones that matter whi
 
 ## Moving By Cell
 
-In a database table or a spreadsheet, all four arrow keys move, and the focus should be on the current cell. Each cell's label is only its value. The column's name belongs in a `columnheader` in the first row, and the value that names the row in a `rowheader` at its start. The [customer table's tree](/examples/customer-table-by-cell/#example-osc-508-accessibility-tree) shows where they go.
+In a database table or a spreadsheet, all four arrow keys move, and the focus should be on the current cell. Each cell's label is only its value. The column's name belongs in a `columnheader` in the first row, and the value that names the row in a `rowheader` at its start. The [cell navigation example's tree](/examples/table-cell-navigation/#example-osc-508-accessibility-tree) shows where they go.
 
-Screen readers don't say these headers yet. In tests with the [customer table example](/examples/customer-table-by-cell/), moving right to the city gave "Oslo" in NVDA, Orca and Narrator, without "City". Moving down gave the next customer's city, without saying whose it was. The program sends the headers, but the terminals we've made don't tell screen readers which cells they belong to.
+Screen readers don't say these headers yet. In tests with the [cell navigation example](/examples/table-cell-navigation/), moving right to the city gave "Oslo" in NVDA, Orca and Narrator, without "City". Moving down gave the next customer's city, without saying whose it was. The program sends the headers, but the terminals we've made don't tell screen readers which cells they belong to.
 
 Until that's fixed, a table that the user moves through by row gives screen reader users more to go on.
 
