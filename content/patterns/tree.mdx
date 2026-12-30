@@ -36,7 +36,7 @@ An item with nothing inside it, such as a file, shouldn't have the property at a
 
 When an item opens or closes, keep the focus on it. The items inside it are added to the tree when it opens, and taken out when it closes.
 
-In tests with the [expandable tree example](/examples/tree-expandable-items/), NVDA, Narrator and Orca read "collapsed" and "expanded", and JAWS read "closed" and "open". They read it when the user came to a folder, and again when the folder changed.
+In tests with the [expandable tree example](/examples/tree-expandable-items/), NVDA, Narrator, VoiceOver and Orca read "collapsed" and "expanded", and JAWS read "closed" and "open". They read it when the user came to a folder, and again when the folder changed.
 
 ## Items Inside Items
 
@@ -50,7 +50,7 @@ tree "Changes"
   treeitem "src", level 1, 2 of 2, not expanded
 ```
 
-NVDA doesn't use the `level` property. It works out the level from the nesting instead: a file in a folder is at level 2, and a file in a folder in another folder is at level 3. When we tested a version of the example without nesting, where every item was directly inside the `tree`, NVDA read "level 1" for all of them. JAWS, Narrator and Orca read the right levels either way.
+NVDA doesn't use the `level` property. It works out the level from the nesting instead: a file in a folder is at level 2, and a file in a folder in another folder is at level 3. When we tested a version of the example without nesting, where every item was directly inside the `tree`, NVDA read "level 1" for all of them. JAWS, Narrator and Orca read the right levels either way. VoiceOver didn't read levels.
 
 ## Positions
 
@@ -59,7 +59,7 @@ Screen readers can say where an item is in its folder, such as "1 of 2". Count o
 - "guide.md" is 1 of 2, because it's the first of the two files in "docs".
 - "src" is 2 of 2, because it's the second of the two folders at the top level. The files in "docs" don't count, although they're above it on the screen.
 
-NVDA, JAWS and Narrator read the position. For an open folder, JAWS read how many items are in it instead, such as "3 items". Orca doesn't read positions unless the user turns them on in its settings.
+NVDA, JAWS, Narrator and VoiceOver read the position. For an open folder, JAWS read how many items are in it instead, such as "3 items", and VoiceOver read both. Orca doesn't read positions unless the user turns them on in its settings.
 
 ## Long Trees
 
