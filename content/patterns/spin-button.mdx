@@ -45,9 +45,11 @@ Send the number itself, even if the screen shows it in another way. A clock show
 
 ## What Screen Readers Say
 
-We tested the [example](/examples/time-picker/) with Orca, NVDA and Narrator. When the user moves to a spin button, all three say its label, what kind of control it is, and its number. When the number changes, they say only the new one.
+We tested the [example](/examples/time-picker/) with Orca, NVDA, Narrator and JAWS. When the user moves to a spin button, Orca, NVDA and Narrator say its label, what kind of control it is, and its number. When the number changes, they say only the new one.
 
 Orca and NVDA call it a "spin button", and Narrator a "spinner". Only Narrator says the lowest and the highest number too, such as "minimum 0 and maximum 59".
+
+In Windows Terminal, JAWS calls it an "edit spin box". It doesn't say the new number after a key.
 
 ## Labels
 
@@ -72,7 +74,7 @@ Decide what Up does at the highest number:
 - If the numbers go around, such as the minutes on a clock, go on from the lowest one. After 59 comes 0.
 - If they don't, such as a number of copies, stay at the highest one.
 
-When the number stays the same, there's no change for the screen reader to read, so the key seems to do nothing. The lowest and the highest number would explain it, but of the three screen readers we tested, only Narrator says them, when the user moves to the spin button.
+When the number stays the same, there's no change for the screen reader to read, so the key seems to do nothing. The lowest and the highest number would explain it, but of the four screen readers we tested, only Narrator says them, when the user moves to the spin button.
 
 ## Changing The Number
 
