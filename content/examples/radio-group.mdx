@@ -1,0 +1,45 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Radio Group";
+export const description = "A radio group for the type of install in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Radio Group Example
+
+This step of an installer follows the [radio group pattern](/patterns/radio-group/).
+This example illustrates a radio group whose options are checked with the arrow keys, and a button after it.
+
+## Demo Video
+
+<Demos example="radio-group" />
+
+## Announcing The Result
+
+The line at the bottom is a `status`. When the user presses the button, it says which option was chosen, and the focus stays on the button. When the user checks another option, the program empties it.
+
+## Example Code
+
+<Code example="radio-group" />
+
+## Example OSC 508 Accessibility Tree
+
+In the radio group example above, when the program has just started, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+radiogroup "Install type"
+  radio "Typical", 1 of 3, checked, focused
+  radio "Minimal", 2 of 3, not checked
+  radio "Custom", 3 of 3, not checked
+button "Next"
+status ""
+```
+
+When the user has pressed Down once, then Tab and Space, the second option is checked and the status has changed.
+
+```tree
+radiogroup "Install type"
+  radio "Typical", 1 of 3, not checked
+  radio "Minimal", 2 of 3, checked
+  radio "Custom", 3 of 3, not checked
+button "Next", focused
+status "Chosen: Minimal"
+```

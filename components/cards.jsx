@@ -76,6 +76,18 @@ const drawings = {
       <path className="stroke dim" d="M14 73H64" />
     </>
   ),
+  // Three circles, with the middle one filled in
+  radio: (
+    <>
+      <circle className="stroke dim" cx="24" cy="24" r="9" />
+      <path className="stroke dim" d="M44 24H76" />
+      <circle className="stroke" cx="24" cy="50" r="9" />
+      <circle className="link" cx="24" cy="50" r="4" />
+      <path className="stroke" d="M44 50H82" />
+      <circle className="stroke dim" cx="24" cy="76" r="9" />
+      <path className="stroke dim" d="M44 76H68" />
+    </>
+  ),
   // A row of headers over three columns, with the current row filled in
   table: (
     <>

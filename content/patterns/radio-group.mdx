@@ -1,0 +1,53 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Radio Group Pattern";
+export const description = "How to deliver an accessible radio group in a terminal program using OSC 508";
+
+# Radio Group Pattern
+
+A radio group is a set of options where only one can be checked at a time, such as a colour theme, a time format or a type of install.
+
+<Art alt="A group titled Theme with three options: Light, Dark and System. Each has a pair of round brackets in front of it. There's an asterisk between Dark's.">
+
+```
+Theme
+  ( ) Light
+  (*) Dark
+  ( ) System
+```
+
+</Art>
+
+This page is a terminal-specific version of [ARIA's `radiogroup` role](https://www.w3.org/TR/wai-aria-1.2/#radiogroup) for the web. In the terminal, `dialog --radiolist` and `whiptail --radiolist` show one, and so do the choices in the Linux kernel's `make menuconfig`.
+
+## Examples
+
+- [Radio Group](/examples/radio-group/)
+
+## When To Use Something Else
+
+A radio group is for a few options that all fit on the screen.
+
+- If the list is long or scrolls, use a [listbox](/patterns/listbox/).
+- If the user can choose more than one, use [checkboxes](/patterns/checkbox/).
+- If there's one setting to turn on or off, use a checkbox or a [switch](/patterns/switch/).
+
+## Labels
+
+The `radiogroup` needs a label that says what the choice is about, such as "Theme". "System" alone doesn't say that.
+
+Screen readers read the group's label when the focus moves into the group, and not again when it moves between the options.
+
+Each option is a `radio` with its own label. Leave the `(*)` out of it, and send `checked` instead, as true on one option and false on the others. Its place in the group goes in `pos` and `size`.
+
+## Moving Through The Options
+
+The whole group is one stop for Tab, however many options it has. Tab moves the focus to the checked option, or to the first one if none is checked. The next Tab leaves the group.
+
+Inside the group, the arrow keys move between the options, and go around from the last one to the first.
+
+## Checking An Option
+
+On the web, the arrow keys also check the option that they move to, so the focus and the check mark move together.
+
+In dialog, whiptail and menuconfig, the arrow keys only move, and Space checks the option. That suits a choice that takes effect at once, because the user can look through the options without changing anything. The focus and the check mark can then be on different options. Send both as they are: the focus on the option that the user is on, and `checked` on the one that they chose.
