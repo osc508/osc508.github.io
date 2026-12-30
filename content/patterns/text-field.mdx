@@ -26,12 +26,15 @@ This page is a terminal-specific version of [ARIA's `textbox` role](https://www.
 
 - [Single-Line Text Field](/examples/single-line-text-field/)
 - [Multi-Line Text Field](/examples/multi-line-text-field/)
+- [Form With Errors](/examples/form-with-errors/)
 
 ## Labels
 
 A prompt often has nothing but a `>` in front of it. Give the field a label that says what it's for, such as "Message", and leave the `>` out of both the label and the value.
 
 Many programs show a hint in an empty field, such as "Optional" or "Ask anything". Send it as the field's `placeholder`, not as its `value`. It isn't a replacement for a label.
+
+If the text that names the field is already the label of another element, such as a check box in front of it, leave out the field's own `label` and put that element in `labelled_by`.
 
 ## The Text And The Cursor
 
@@ -54,6 +57,23 @@ We tested a form with both kinds of field: a summary with one line, and an optio
 
 When the user came back to the description after writing two lines, NVDA and Orca read only the line with the cursor on it. JAWS said "Contains text", and Narrator and VoiceOver read both lines.
 
+## Required Fields And Errors
+
+Set `required` on a field that has to be filled in, and leave words such as "required" or a `*` out of its label. Show it on the screen too.
+
+When what the user entered can't be accepted, set `invalid` on the field and put the error in its `description`. Say how to fix it, such as "Enter a server", with the same words as on the screen.
+
+- Wait until the user submits the form. An empty field in a new form isn't an error yet.
+- Then move the focus to the first field with an error.
+- Say in a `status` that it didn't work. The focus may already be on that field, and then nothing else tells the user.
+- Take `invalid` and the error away once the user has fixed the field.
+
+Don't mark an error only with a colour.
+
+## Disabled Fields
+
+Set `disabled` on a field that's on the screen but can't be used right now, for example because it belongs to an option that's off. Leave out its `actions`, and skip it when the user presses Tab. If the user can't change the text but should still be able to read it, set `readonly` instead and let the focus go there.
+
 ## Passwords
 
-Set `secret` on a field for a password and leave out its `value` and `selection`, so that neither the password nor its length reaches the terminal.
+Set `secret` on a field for a password and leave out its `value` and `selection`, so that the tree gives away neither the password nor its length. On the screen, draw a `*` for each letter, or nothing at all.

@@ -1,0 +1,66 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Form With Errors";
+export const description = "A form for connecting to a server from the terminal, with required fields, a password and error messages, and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Form With Errors Example
+
+This form for connecting to a server follows the [text field pattern](/patterns/text-field/).
+This example illustrates required fields, a password, errors, and a field that's disabled until the user checks the box in front of it.
+
+Tab moves between the controls. Space checks the box, and Enter in a field does the same as the button.
+
+## Demo Video
+
+<Demos example="form-with-errors" />
+
+## Announcing The Errors
+
+When the user presses the button and a field that has to be filled in is empty, the program does three things:
+
+- It sets `invalid` on each of those fields, and puts the error in the field's `description`, with the same words as on the screen.
+- It moves the focus to the first of them, so the user can fix it straight away.
+- It says how many there are in the `status` at the bottom. If the user pressed Enter in the first of them, the focus doesn't move, so the status is what says that something is wrong.
+
+An error goes away as soon as the user edits its field.
+
+## The Field Without A Label
+
+On the screen, the text "Proxy server" is there only once, and belongs to both the check box and the field after it. The field has no `label` of its own. Its `labelled_by` names the check box, which gives it the same name.
+
+While the box isn't checked, the field is `disabled`. It accepts no actions, and Tab skips it.
+
+## Example Code
+
+<Code example="form-with-errors" />
+
+## Example OSC 508 Accessibility Tree
+
+In the form example above, when the program has just started, the OSC 508 accessibility tree sent from the program to the terminal looks like this. The password has no value, not even an empty one.
+
+```tree
+textbox "Server", required, focused
+  value "", caret at 0
+textbox "Password", required, secret
+checkbox "Proxy server", not checked
+textbox, disabled
+  labelled by checkbox "Proxy server"
+  value ""
+button "Connect"
+status ""
+```
+
+When the user has typed a server and pressed Enter, the password is missing. The focus has moved to it, and it has an error.
+
+```tree
+textbox "Server", required
+  value "db.example.com"
+textbox "Password", required, invalid, secret, focused
+  description "Enter a password"
+checkbox "Proxy server", not checked
+textbox, disabled
+  labelled by checkbox "Proxy server"
+  value ""
+button "Connect"
+status "Not connected: 1 to fix"
+```
