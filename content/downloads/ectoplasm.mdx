@@ -8,8 +8,8 @@ Ectoplasm is a Ghostty fork with OSC 508 patched in. It can be installed alongsi
 <img className="shot" src="/assets/ectoplasm-window.webp" width="1388" height="1402" alt="An Ectoplasm window with a dark blue-green background. It shows the app's icon as ASCII art: a terminal screen with a prompt in it, melting into dripping slime that fades from turquoise through blue and violet to pink." />
 
 - [Install on macOS](#macos)
-- [Build on Linux](#linux)
-- [Build on Windows](#windows)
+- [Install on Linux](#linux)
+- [Install on Windows](#windows)
 - [Try it with a screen reader](#try-it-with-a-screen-reader)
 
 ## macOS
@@ -43,68 +43,82 @@ brew upgrade --cask osc508/tap/ectoplasm osc508/tap/fzf
 3. Move Ectoplasm to your Applications folder.
 4. Open Ectoplasm, and choose Open when macOS asks.
 
-Ectoplasm doesn't update itself. New versions are on its [releases page](https://github.com/osc508/ectoplasm/releases).
-
 ## Linux
 
-There's no download for Linux yet, so you have to build it. First, install the packages it needs.
+Ectoplasm needs GTK 4.18, libadwaita 1.7 and glibc 2.41, or newer versions of them. Ubuntu 25.10, Debian 13, Fedora 42 and newer ones have those. Ubuntu 24.04 doesn't.
 
-Ubuntu 26.10 or later, and Debian testing:
+### Ubuntu and Debian
 
-```sh
-sudo apt install git libgtk-4-dev libgtk4-layer-shell-dev libadwaita-1-dev blueprint-compiler gettext libxml2-utils
-```
-
-Ubuntu 26.04, where the packaged blueprint-compiler is too old, so you build that first:
+On an Intel or AMD computer:
 
 ```sh
-sudo apt install git libgtk-4-dev libgtk4-layer-shell-dev libadwaita-1-dev meson python3-gi gettext libxml2-utils
-git clone --branch v0.22.2 https://gitlab.gnome.org/GNOME/blueprint-compiler
-cd blueprint-compiler
-meson setup build --prefix="$HOME/.local"
-meson install -C build
-cd ..
-export PATH="$HOME/.local/bin:$PATH"
-export PYTHONPATH="$HOME/.local/lib/python3/dist-packages"
+curl -LO https://github.com/osc508/ectoplasm/releases/latest/download/Ectoplasm-linux-amd64.deb
+sudo apt install ./Ectoplasm-linux-amd64.deb
 ```
 
-Fedora:
+On an Arm computer:
 
 ```sh
-sudo dnf install git gtk4-devel gtk4-layer-shell-devel libadwaita-devel libglvnd-devel blueprint-compiler gettext
+curl -LO https://github.com/osc508/ectoplasm/releases/latest/download/Ectoplasm-linux-arm64.deb
+sudo apt install ./Ectoplasm-linux-arm64.deb
 ```
 
-Arch Linux:
+Ectoplasm is then among your other apps. To remove it:
 
 ```sh
-sudo pacman -S git gtk4 gtk4-layer-shell libadwaita blueprint-compiler gettext pkgconf
+sudo apt remove ectoplasm
 ```
 
-You also need [Zig](https://ziglang.org/download/) 0.17.1. Your distribution's package may be a different version, which won't work.
+### Other distributions
 
-Then build Ectoplasm and install it for your own user:
+Install GTK 4 and libadwaita if you don't have them. They're called `gtk4` and `libadwaita` on both Fedora and Arch Linux.
+
+Then, on an Intel or AMD computer:
 
 ```sh
-git clone https://github.com/osc508/ectoplasm
-cd ectoplasm
-zig build -p ~/.local -Doptimize=ReleaseFast
+curl -L https://github.com/osc508/ectoplasm/releases/latest/download/Ectoplasm-linux-amd64.tar.gz | tar -xz
+./ectoplasm-linux-amd64/install.sh
 ```
 
-It should then be among your other apps. If it isn't, log out and in again, or run `~/.local/bin/ectoplasm`.
+On an Arm computer:
+
+```sh
+curl -L https://github.com/osc508/ectoplasm/releases/latest/download/Ectoplasm-linux-arm64.tar.gz | tar -xz
+./ectoplasm-linux-arm64/install.sh
+```
+
+That installs it for your own user, in `~/.local`, and doesn't need `sudo`. It should then be among your other apps. If it isn't, log out and in again. To remove it, run the same script with `--remove` after it.
 
 ## Windows
 
-There's no download for Windows yet, so you have to build it. You need Git and [Zig](https://ziglang.org/download/) 0.17.1, and a graphics driver with OpenGL 4.3.
+You need Windows 10 or 11, and a graphics driver with OpenGL 4.3. On an Arm computer, Windows 11 runs the same version.
+
+The Windows version isn't signed yet. Windows may warn you about it, and blocks it completely if Smart App Control is on.
+
+### With Scoop
+
+With [Scoop](https://scoop.sh), this installs Ectoplasm, and a version of the search tool fzf that supports OSC 508, so that there's something to try in it:
 
 ```sh
-git clone https://github.com/osc508/ectoplasm
-cd ectoplasm
-zig build -Dapp-runtime=win32 -Dtarget=x86_64-windows-gnu -Doptimize=ReleaseFast
+scoop bucket add osc508 https://github.com/osc508/homebrew-tap
+scoop install osc508/ectoplasm osc508/fzf
 ```
 
-The app is `zig-out\bin\ectoplasm.exe`. If you move it, keep the `share` folder beside `bin`.
+If Scoop says that fzf is already installed, run `scoop uninstall fzf` first.
+
+### Without Scoop
+
+1. Download the [Ectoplasm installer](https://github.com/osc508/ectoplasm/releases/latest/download/Ectoplasm-windows-amd64-setup.exe) and open it.
+2. If Windows says that it protected your PC, choose "More info" and then "Run anyway".
+3. Follow the steps in the installer. It installs Ectoplasm for your own user, so it doesn't need an administrator.
+
+There's also a [zip file](https://github.com/osc508/ectoplasm/releases/latest/download/Ectoplasm-windows-amd64.zip), which you can extract anywhere. Keep the files in it together, and open `ectoplasm.exe`.
 
 NVDA doesn't echo what you type at an ordinary prompt in Ectoplasm yet. It does in the text fields of programs that support OSC 508.
+
+## Build it yourself
+
+The [README](https://github.com/osc508/ectoplasm#building) says how to build Ectoplasm on macOS, Linux and Windows.
 
 ## Try it with a screen reader
 
@@ -120,6 +134,8 @@ Most programs don't support OSC 508 yet, so use the version of fzf that does.
 
 There are [more programs with OSC 508 support](/downloads/) to install, and [others to build](/#proof-of-concept).
 
-## Problems
+## Updates and problems
+
+Ectoplasm doesn't update itself. New versions are on its [releases page](https://github.com/osc508/ectoplasm/releases).
 
 Please [report problems with Ectoplasm](https://github.com/osc508/ectoplasm/issues) to us and not to Ghostty. Ectoplasm isn't affiliated with or supported by the [Ghostty](https://ghostty.org) project, or by [GhostWin](https://github.com/shiweis/ghostwin), which its Windows app is based on.
