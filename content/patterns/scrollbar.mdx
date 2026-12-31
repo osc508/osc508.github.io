@@ -60,7 +60,9 @@ If Tab does stop there, Up and Down move it by one line, Page Up and Page Down b
 
 ## What Screen Readers Say
 
-In tests with the [example](/examples/scrollbar/), VoiceOver said "0 Rules vertical scroll bar" when the focus got there, and Orca said "Rules scroll bar 0 0 percent". After each key, both only said the new number, such as "1".
+In tests with the [example](/examples/scrollbar/), all five said the scrollbar's name, "Rules", and that it's a scroll bar. All except JAWS also said its number. After each key, they only said the new one, such as "1", and JAWS said nothing.
+
+Narrator said the first number as a percentage, "scroll bar at 0%", and Orca said it both ways, "Rules scroll bar 0 0 percent". NVDA and Orca read the description of the text when the user goes back to it, such as "Lines 3 to 7 of 12", so that's where to say which lines are on the screen.
 
 ## Which Role The Text Has
 
