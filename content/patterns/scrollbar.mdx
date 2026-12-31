@@ -1,0 +1,69 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Scrollbar Pattern";
+export const description = "How to deliver an accessible scrollbar in a terminal program using OSC 508";
+
+# Scrollbar Pattern
+
+A scrollbar shows which part of a longer text or list is on the screen, and lets the user move to another part.
+
+<Art alt="Five lines of a garden's rules, with a scrollbar on the right. Its handle is at the top.">
+
+```
+Welcome to the community garden.           █
+Each plot is 3 metres by 4.                █
+Plots are given out in March.              │
+Water your plot in the morning.            │
+The shed has tools for everybody.          │
+```
+
+</Art>
+
+The role is `scrollbar`, as in [ARIA](https://www.w3.org/TR/wai-aria-1.2/#scrollbar). W3C has no pattern for it, because browsers have scrollbars of their own.
+
+```tree
+scrollbar "Rules", 0, from 0 to 7, controls "Rules"
+```
+
+## Examples
+
+- [Scrollbar](/examples/scrollbar/)
+
+## Leave It Out If It Does Nothing
+
+Many scrollbars in the terminal only show where the user is. Those are decoration, and they <Spec id="77-what-to-include">stay out of the tree</Spec>. A scrollbar is only an element if the user can move it, with the mouse or the keyboard.
+
+Either way, the user needs the position somewhere else, because they may never go to the scrollbar:
+
+- **In a list,** each item has it. `pos` and `size` say that this is item 40 of 200. The [scrollable listbox example](/examples/scrollable-listbox/) has these.
+- **In a text,** put it in the `description`, such as "Lines 1 to 5 of 12".
+
+## Labels And Numbers
+
+- The label says what it scrolls, such as "Rules".
+- `controls` has the id of what it scrolls.
+- `num` is how many lines are above the screen, `min` is 0, and `max` is the most there can be. For a text of 12 lines with 5 on the screen, `max` is 7.
+
+Don't use the size of the handle, or its row on the screen. Those are about the drawing.
+
+## Scrolling Without It
+
+Nobody should have to use the scrollbar. The arrow keys, Page Up, Page Down, Home and End should work in the text itself.
+
+Give the text the `scroll_up` and `scroll_down` actions as well, and the scrollbar `increment` and `decrement`. Then screen readers and AI agents can scroll without the keyboard.
+
+## Using The Keyboard
+
+If the scrollbar can be used only with the mouse, that's fine as long as the keys work in the text. Then Tab doesn't need to stop at it.
+
+If Tab does stop there, Up and Down move it by one line, Page Up and Page Down by a screen, and Home and End go to the top and the bottom. Put the size of a step in `step`.
+
+## Which Role The Text Has
+
+If the arrow keys move from line to line in your program, put the lines in a `group`, or in whatever else fits them, such as a [listbox](/patterns/listbox/). Don't use a `document`. When this was tested, Orca switched to its browse mode there and used the arrow keys itself, so they never reached the program.
+
+## What To Send When It Moves
+
+Send only the lines that are on the screen, and new ones when the user scrolls. When the arrow keys move from line to line, put the focus on the current line, so that it's read.
+
+When the scrollbar has the focus, send its new `num` and keep the focus there. Don't send the lines that came into view as an <Spec id="4-messages-from-the-program">announcement</Spec>. The user can go back to the text to read them.

@@ -1,0 +1,38 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Scrollbar";
+export const description = "The rules of a garden with a scrollbar in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Scrollbar Example
+
+This page of rules follows the [scrollbar pattern](/patterns/scrollbar/).
+This example illustrates a text that's longer than the screen, with a scrollbar next to it. Up, Down, Page Up, Page Down, Home and End work in both. Tab moves between the two.
+
+## Demo Video
+
+<Demos example="scrollbar" />
+
+## Where The User Is
+
+There are 12 lines, and five of them fit. The text's description says which ones they are, such as "Lines 1 to 5 of 12". The scrollbar's number is how many lines are above those, so it goes from 0 to 7.
+
+In the text, the arrow keys move from line to line, and the text scrolls when the next line isn't on the screen. On the scrollbar, they scroll by one line each time.
+
+## Example Code
+
+<Code example="scrollbar" />
+
+## Example OSC 508 Accessibility Tree
+
+In the scrollbar example above, when the user has pressed Tab and then Down twice, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+region "Garden"
+  group "Rules", description "Lines 3 to 7 of 12"
+    text "Plots are given out in March."
+    text "Water your plot in the morning."
+    text "The shed has tools for everybody."
+    text "Clean the tools before you put them back."
+    text "Compost goes in the green bin."
+  scrollbar "Rules", 2, from 0 to 7, controls "Rules", focused
+```
