@@ -1,16 +1,16 @@
 WEBVTT
 
-00:00.014 --> 00:01.874
+00:00.000 --> 00:01.574
 Kitchen timer grouping. Start button
 
-00:01.874 --> 00:02.770
+00:01.574 --> 00:03.100
 [Enter] return. Pause
 
-00:05.974 --> 00:07.322
-[t] t. 16 seconds left
+00:03.100 --> 00:05.100
+(2 seconds later) [t] t. 16 seconds left
 
-00:07.322 --> 00:17.578
-10 seconds left
+00:05.100 --> 00:06.700
+(4 seconds later) 10 seconds left
 
-00:17.578 --> 00:30.433
-Your tea is ready. Start
+00:06.700 --> 00:08.900
+(8 seconds later) Your tea is ready. Start
