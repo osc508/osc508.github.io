@@ -1,0 +1,35 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Meter";
+export const description = "A server monitor with meters in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Meter Example
+
+This server monitor follows the [meter pattern](/patterns/meter/).
+This example illustrates three meters in a group that get new numbers every three seconds. Up and Down move between them.
+
+## Demo Video
+
+<Demos example="meter" />
+
+## When Something Is Almost Full
+
+From 90% on, a meter turns red. The tree says the same with the description "Almost full".
+
+A `status` below the meters changes to "Memory is almost full" at the same time. It stays the same while the number goes from 92 to 94, so it's announced once. When the memory is below 90% again, the status is empty.
+
+## Example Code
+
+<Code example="meter" />
+
+## Example OSC 508 Accessibility Tree
+
+In the meter example above, when the user has moved to the memory and it's almost full, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Server"
+  meter "CPU", 38, from 0 to 100
+  meter "Memory", 92, from 0 to 100, description "Almost full", focused
+  meter "Disk", 56, from 0 to 100
+  status "Memory is almost full"
+```

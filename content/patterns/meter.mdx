@@ -1,0 +1,64 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Meter Pattern";
+export const description = "How to deliver an accessible meter in a terminal program using OSC 508";
+
+# Meter Pattern
+
+A meter shows how much there is of something that goes up and down, such as the memory in use, the space on a disk or the charge of a battery.
+
+<Art alt="Three meters under each other. CPU is at 38%, Memory at 92% and Disk at 56%. Each has a bar that's filled in up to its number.">
+
+```
+CPU     #######-------------  38%
+Memory  ##################--  92%
+Disk    ###########---------  56%
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [meter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/meter/) for the web. The role is the same. The fields for its number are `num`, `min` and `max`, which are `aria-valuenow`, `aria-valuemin` and `aria-valuemax` there.
+
+```tree
+meter "Memory", 92, from 0 to 100
+```
+
+In the terminal, meters are mostly found in system monitors, such as [htop](https://github.com/htop-dev/htop) and [btop](https://github.com/aristocratos/btop).
+
+## Examples
+
+- [Meter](/examples/meter/)
+
+## Meter Or Progress Bar
+
+They often look the same on the screen. A [progress bar](/patterns/progress-bar/) is for work that will finish, such as a download. A meter is for an amount that has no end to reach, and that can go down as well as up.
+
+Both need a highest number. If there isn't one, such as for the number of requests a server has had, use a `text` instead.
+
+## Labels
+
+The label says what's being measured, such as "Memory". The number goes in `num`, not in the label, and the characters that the bar is drawn with stay out of the tree.
+
+If there are several meters, put them in a `group` with a name, such as "Server".
+
+## Saying What A Colour Means
+
+Monitors often turn a bar yellow or red when it's nearly full. The tree has no colours, so put what the colour means in the `description`.
+
+```tree
+meter "Memory", 92, from 0 to 100, description "Almost full"
+```
+
+If the number isn't a percentage, the description is also the place for its unit, such as "5.1 of 16 GB".
+
+## Announcing Changes
+
+Don't send each new number as an <Spec id="4-messages-from-the-program">announcement</Spec> or put it in a [live region](/patterns/live-region/). A monitor gets new numbers every few seconds, and the user would hear them all.
+
+Change a `status` when something happens that the user would want to know about, such as "Memory is almost full". Leave it as it is while the number moves around above that limit, so that it's only announced once.
+
+## Using The Keyboard
+
+W3C's pattern has no keys, because a web page's meters are read by moving the screen reader through the page. A program in a terminal can also let the arrow keys move between its meters, with the focus on the current one. Then the user can go to a meter to check it, without any commands from the screen reader.
+
+A meter can't be changed, so it has no actions. If the user can set the number, it's a [slider](/patterns/slider/).
