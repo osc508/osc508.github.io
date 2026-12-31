@@ -15,14 +15,15 @@ function sections(file) {
   return all;
 }
 
+// A page can export an image, with its url, width, height and alt, for links to it that are shared. Without one it has the same picture as the rest of the site.
 // With contents, the pages get a list of their sections beside them, like the spec.
 export function articles(folder, load, { contents = false } = {}) {
   return {
     params: () => readdirSync(`content/${folder}`).filter((file) => file.endsWith(".mdx")).map((file) => ({ slug: file.slice(0, -".mdx".length) })),
     async metadata({ params }) {
       const { slug } = await params;
-      const { title, description } = await load(slug);
-      return { title: `${title}: OSC 508`, description, alternates: alternates(`/${folder}/${slug}/`), openGraph: openGraph({ title, description, type: "article", url: `/${folder}/${slug}/` }) };
+      const { title, description, image } = await load(slug);
+      return { title: `${title}: OSC 508`, description, alternates: alternates(`/${folder}/${slug}/`), openGraph: openGraph({ title, description, type: "article", url: `/${folder}/${slug}/`, ...(image && { images: [image] }) }) };
     },
     async Page({ params }) {
       const { slug } = await params;
