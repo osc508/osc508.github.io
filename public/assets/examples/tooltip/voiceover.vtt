@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:02.280
+Fetch Gets new commits, but leaves your files alone button
+
+00:02.280 --> 00:04.560
+[Tab] Pull Gets new commits and adds them to your branch button
+
+00:04.560 --> 00:05.500
+[Escape] You are currently on a button…
+
+00:05.500 --> 00:07.460
+[Tab] Push Sends your commits to the server button
+
+00:07.460 --> 00:08.367
+[Enter] Pushed
