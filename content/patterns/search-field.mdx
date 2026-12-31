@@ -52,6 +52,14 @@ The focus stays in the field while the user types, so a screen reader doesn't re
 
 If a search takes a while, change the `status` when the results are there, and not for every one that comes in.
 
+## What Screen Readers Say
+
+In tests with the [example](/examples/search-field/), VoiceOver called it a "search text field". NVDA, Narrator and JAWS said "edit" and Orca "entry", so the label should say that it's for searching.
+
+All five said the number of notes after a typed letter, such as "2 notes", and only when it had changed. VoiceOver only got to it when the next letter didn't come right away.
+
+When the user went down to the first note, all of them except JAWS also said the list's name, "Notes".
+
 ## Using The Keyboard
 
 - Tab and Down go from the field to the results.
