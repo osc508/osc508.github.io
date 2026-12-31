@@ -1,0 +1,49 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Countdown Timer";
+export const description = "A kitchen timer in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Countdown Timer Example
+
+This kitchen timer follows the [timer pattern](/patterns/timer/).
+This example illustrates a countdown of 20 seconds that isn't announced every second. Tab moves between the two buttons, Space or Enter presses one, and T says how much time is left.
+
+## Demo Video
+
+<Demos example="countdown-timer" />
+
+## What's Announced
+
+- When the user presses T, the program sends an announcement with the time, such as "18 seconds left".
+- When there are 10 seconds left, it sends one by itself.
+- When the time is up, the `status` changes to "Your tea is ready".
+
+## The Button That Changes
+
+"Start" becomes "Pause" while the time runs. It's the same button with another label, so the focus stays on it.
+
+## Example Code
+
+<Code example="countdown-timer" />
+
+## Example OSC 508 Accessibility Tree
+
+In the countdown timer example above, two seconds after the user has pressed "Start", the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Kitchen timer"
+  timer "Tea", value "0:18"
+  button "Pause", focused
+  button "Reset"
+  status ""
+```
+
+When the time is up, the status has text, which announces it.
+
+```tree
+group "Kitchen timer"
+  timer "Tea", value "0:00"
+  button "Start", focused
+  button "Reset"
+  status "Your tea is ready"
+```

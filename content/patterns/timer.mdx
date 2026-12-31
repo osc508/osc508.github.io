@@ -1,0 +1,61 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Timer Pattern";
+export const description = "How to deliver an accessible timer in a terminal program using OSC 508";
+
+# Timer Pattern
+
+A timer counts the time until something happens or since something started, such as a countdown, a stopwatch or how long a build has been running.
+
+<Art alt="A timer called Tea with 18 seconds left, over two buttons, Pause and Reset.">
+
+```
+Tea  0:18
+
+[ Pause ] [ Reset ]
+```
+
+</Art>
+
+The role is `timer`, as in [ARIA](https://www.w3.org/TR/wai-aria-1.2/#timer). Its `value` is the time as it is on the screen.
+
+```tree
+timer "Tea", value "0:18"
+```
+
+[termdown](https://github.com/trehn/termdown) is a countdown and a stopwatch for the terminal. Many other programs have a small timer somewhere, such as the elapsed time in a test runner or a coding agent.
+
+## Examples
+
+- [Countdown Timer](/examples/countdown-timer/)
+
+## Not Reading Every Second
+
+A timer changes every second, and nobody wants to hear that. In ARIA, a timer isn't live unless the page says so. It's the same in OSC 508, so leave `live` out, and don't put the time in a `status` or any other [live region](/patterns/live-region/).
+
+Keep the time out of the labels of other elements too. A terminal reads out a focused element's label again <Spec id="112-focus">when it changes</Spec>, so a button called "Pause, 0:18" would interrupt every second.
+
+## Asking For The Time
+
+Without the updates, the user needs a way to check. Have a key that says the time in an <Spec id="4-messages-from-the-program">announcement</Spec>, wherever the focus is. In the [example](/examples/countdown-timer/), T says "18 seconds left".
+
+Write the time in words there. "0:18" can be read as a time of day or as two numbers.
+
+## Saying What Matters
+
+- **When the time is almost up,** send an announcement, such as "10 seconds left". For a longer countdown, five minutes and one minute may be better. Two or three are enough.
+- **When it's up,** change a `status`, such as "Your tea is ready". It also stays on the screen, for anyone who wasn't looking.
+
+Don't count down the last seconds one by one. Each announcement takes a moment to say, and the next one would arrive before it's over.
+
+For a timer that counts up, such as how long a build has been running, only say how long it took when it's done.
+
+## Time Limits
+
+If something is lost when the time runs out, such as a login or an answer to a question, say how long there is at the start. Let the user turn the limit off or get more time. The web's accessibility guidelines [ask for that](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html), and it's just as useful in the terminal.
+
+## Using The Keyboard
+
+The timer itself can't be changed, so the focus goes to the buttons that control it. Tab moves between them, and Space or Enter presses one.
+
+A button that starts and pauses the timer can [change its label](/examples/button-changing-label/), from "Start" to "Pause". Keep the focus on it when it does.
