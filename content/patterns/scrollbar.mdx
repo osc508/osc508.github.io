@@ -62,8 +62,6 @@ If Tab does stop there, Up and Down move it by one line, Page Up and Page Down b
 
 In tests with the [example](/examples/scrollbar/), VoiceOver said "0 Rules vertical scroll bar" when the focus got there, and Orca said "Rules scroll bar 0 0 percent". After each key, both only said the new number, such as "1".
 
-VoiceOver was tested with a version of Ghostty that isn't released yet. In [Ectoplasm](/downloads/ectoplasm/) 2026.12.31, it doesn't say the number.
-
 ## Which Role The Text Has
 
 If the arrow keys move from line to line in your program, put the lines in a `group`, or in whatever else fits them, such as a [listbox](/patterns/listbox/). Don't use a `document`. When this was tested, Orca switched to its browse mode there and used the arrow keys itself, so they never reached the program.

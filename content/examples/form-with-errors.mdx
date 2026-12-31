@@ -32,13 +32,11 @@ While the box isn't checked, the field is `disabled`. It accepts no actions, and
 
 ## What Screen Readers Say
 
-When the user presses Enter in the empty "Server" field, the focus stays there. All five screen readers that were tested, NVDA, JAWS, Narrator, VoiceOver and Orca, say "Not connected: 2 to fix". NVDA and Orca also say "Enter a server", and Orca adds "invalid entry". NVDA says that too with a fix that isn't in a released version of Windows Terminal yet. VoiceOver says "invalid data" before the status. A newer fix, made after its video, adds "Enter a server". JAWS and Narrator only say the status, so the status has to say that something is wrong.
+When the user presses Enter in the empty "Server" field, the focus stays there. All five screen readers that were tested, NVDA, JAWS, Narrator, VoiceOver and Orca, say "Not connected: 2 to fix". NVDA, VoiceOver and Orca also say "Enter a server". NVDA and Orca add "invalid entry", and VoiceOver says "invalid data" before the status. JAWS and Narrator only say the status, so the status has to say that something is wrong.
 
 When the focus moves to the password, NVDA, Narrator, VoiceOver and Orca say that it's required and invalid, and read "Enter a password". JAWS only says that it's required. In Windows Terminal, JAWS never says that a field is invalid or what's wrong with it, so the status is all that its users hear about an error.
 
-None of them should say the letters of the password. NVDA says "star" for each one and Narrator says "Hidden". JAWS makes the same sound for both letters that were typed, and Orca says nothing. VoiceOver doesn't say them either, and calls the field a "secure text field". Orca did read the letters out in the OSC 508 version of GNOME Terminal, because it passed the password on as an ordinary text field, and so did the one of Ghostty for Linux. Orca's demo was filmed with a fix that isn't in a released version of GNOME Terminal yet. Ectoplasm 2026.12.31 has the same fix for Linux.
-
-VoiceOver's demo was filmed with a version of Ghostty that isn't released. Ectoplasm 2026.12.31 has the same fixes, so VoiceOver can say there that a field is invalid, and the "Proxy server" field has a name.
+None of them should say the letters of the password. NVDA says "star" for each one and Narrator says "Hidden". JAWS makes the same sound for both letters that were typed, and Orca says nothing. VoiceOver doesn't say them either, and calls the field a "secure text field".
 
 ## Example Code
 
