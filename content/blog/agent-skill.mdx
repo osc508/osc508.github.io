@@ -16,6 +16,26 @@ As we hand more work over to agents, they're going to start influencing which so
 
 The rest will come from the humans. There's a lot of hype around [Rex](https://www.superlogical.com/rex) from Superlogical, and that community is particularly excited about using agents to automate work across multiple terminal panes. People are building [tools that let one agent run a whole pack of others](https://github.com/boundsj/rex-pack), each in its own pane. But when an agent needs to read a TUI in the next pane, all it gets is the drawn screen. Mark Holton tried it and called it "[the same grid-scraping that makes any terminal automation brittle](https://dev.to/mark_holton/exploring-rex-part-1-claude-code-plans-codex-reviews-and-i-stop-being-the-clipboard-149)". Even outside of the accessibility community there are people describing a need for something like OSC 508. This is why I'm completely convinced the magic now-or-never moment for TUI accessibility is here. An economic tailwind of this magnitude just feels like a once in a lifetime opportunity to me.
 
+<figure>
+  <video controls preload="metadata" width="1440" height="870" src="/assets/blog/opencode-helix-lazygit.mp4" poster="/assets/blog/opencode-helix-lazygit.jpg" aria-label="Demo of OpenCode editing in Helix and committing in lazygit" />
+  <figcaption>OpenCode with its edit tool swapped out for Helix, and its commits made in lazygit, both driven using OSC 508.</figcaption>
+</figure>
+
+<details>
+<summary>What happens in the video</summary>
+
+The video is a minute long and has no sound. OpenCode has the window to itself at first, and gets this prompt: “Agents can't see where the cursor is in a text field. Fix it, add a test and commit it on a branch.”
+
+It looks around the project, then Helix opens in a pane beside it. The new test gets typed in there, and OpenCode runs it and says that it fails as expected.
+
+Next it makes the fix in Helix. All the tests pass, so it adds a line about the change to the skill's instructions, in Helix too.
+
+Then lazygit opens in a third pane, below Helix. A branch called `show-text-field-caret` gets created there, the changes are staged, the commit message is typed in, and the new commit appears at the top of the list.
+
+OpenCode finishes with a summary of the problem, the fix and the test, and says that all 15 tests pass.
+
+</details>
+
 There's been some good debate in the accessibility world about the relationship between AI and accessibility. An article in May memorably argued that [The Web Is Being Made Accessible for AI, Not People](https://www.techpolicy.press/the-web-is-being-made-accessible-for-ai-not-people/), as sites add LLM-friendly versions of their content with an eagerness rarely seen for accommodations for humans.
 
 > Accessibility is a civil right. Treating it as a fortunate side-effect of fashionable AI development is another way of saying that disabled people’s needs, on their own, were never considered sufficient.

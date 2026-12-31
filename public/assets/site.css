@@ -183,10 +183,15 @@ pre.art { white-space: pre; overflow-wrap: normal; width: max-content; min-width
 .copy:hover { background: var(--ground); }
 .example .program { font-size: .8rem; tab-size: 4; }
 @media (forced-colors: active) { .tabs [role=tab][aria-selected=true] { border-bottom-color: Highlight; } }
-.tabs video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--panel); }
+:is(.tabs, .example figure) video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--panel); }
 .tabs [role=tabpanel] > p { margin-top: .6rem; color: var(--dim); }
 
 /* The blog */
+/* A video, with its caption and a description of what happens in it */
+.example figure { margin-inline: 0; margin-bottom: 0; }
+.example figcaption { margin-top: .6rem; color: var(--dim); }
+.example > details > * + * { margin-top: 1.1rem; }
+.example > details > summary { width: fit-content; cursor: pointer; }
 .posted { color: var(--dim); font-size: .95rem; }
 .frame main h1 + .posted { margin-top: .6rem; }
 .posts { list-style: none; margin: 2.25rem 0 0; padding: 0; }
