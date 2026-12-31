@@ -40,6 +40,24 @@ There are two roles for a table, and which one to use depends on whether the use
 
 htop, k9s and VisiData are here to show how such tables work. We haven't checked whether they support OSC 508.
 
+A table in a coding agent's reply looks like this in the tree.
+
+```tree
+table "Plans"
+  row
+    columnheader "Plan"
+    columnheader "Price"
+    columnheader "Storage"
+  row
+    rowheader "Basic"
+    cell "Free"
+    cell "5 GB"
+  row
+    rowheader "Plus"
+    cell "$4"
+    cell "100 GB"
+```
+
 ## Moving By Row
 
 In a process list, the up and down arrow keys move from one row to the next. The focus should be on the `row` itself, and the row needs a label of its own. In tests, Orca and Narrator said nothing on a row without one, and NVDA mostly said "blank". None of them read the row's cells instead.
@@ -71,6 +89,31 @@ The label doesn't need the column's name as well, because screen readers can get
 - Orca read "Oslo, City".
 
 Moving down to the next customer's city, all five read the customer's name instead of the column's. JAWS read "Kim Lee, Seoul", for example.
+
+## Rows That Belong Together
+
+A `rowgroup` keeps some of a table's rows together, such as the headers, the rows below them and a line with the totals. It does what `<thead>`, `<tbody>` and `<tfoot>` do on the web. Only the rows go inside it, and their numbers in `row` go on from one group to the next.
+
+```tree
+table "Invoice"
+  rowgroup
+    row
+      columnheader "Item"
+      columnheader "Price"
+  rowgroup
+    row
+      rowheader "Paper"
+      cell "$12"
+    row
+      rowheader "Ink"
+      cell "$30"
+  rowgroup
+    row
+      rowheader "Total"
+      cell "$42"
+```
+
+It's optional. A table with one row of headers and nothing else to keep apart doesn't need it.
 
 ## Long Tables
 

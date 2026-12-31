@@ -48,3 +48,18 @@ So a group's name helps, but nothing should depend on it. A field called "Host" 
 ## Groups Around A Single List
 
 A panel that only holds a list doesn't need a group. Give the panel's title to the list instead. When a group and the list in it had the same name, NVDA and Orca read it twice: "Commits grouping, Commits list". The list's name was also the one that VoiceOver read.
+
+## Containers Without A Name
+
+A program's layout has boxes that only put things next to each other, such as a column of panels or a box with a margin. They mean nothing to the user, so they shouldn't be groups.
+
+The best thing is to leave them out, and put what's in them straight into the element around them. If your code makes an element for each box and can't skip one, give it the `generic` role and no label.
+
+```tree
+group "Settings"
+  generic
+    checkbox "Check spelling", checked
+    checkbox "Line numbers", not checked
+```
+
+`generic` says that there's nothing to say about the box itself, only about what's inside. A terminal also uses it for a role that it doesn't know. On the web, a `<div>` is the same.
