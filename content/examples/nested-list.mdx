@@ -1,0 +1,42 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Nested List";
+export const description = "Release notes with a list inside a list in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Nested List Example
+
+These release notes follow the [list pattern](/patterns/list/).
+This example illustrates a list where some of the items have a list of their own. Right shows the notes for the version before, and Left goes back to the newer one.
+
+## Demo Video
+
+<Demos example="nested-list" />
+
+## Where The Focus Goes
+
+The focus is always on the heading. When the user goes to another version, the heading is a new one, so the screen reader says which version it is. From there, the user reads the list with the screen reader's own keys.
+
+## Example Code
+
+<Code example="nested-list" />
+
+## Example OSC 508 Accessibility Tree
+
+In the nested list example above, the OSC 508 accessibility tree sent from the program to the terminal looks like this when it starts.
+
+```tree
+region "Release Notes"
+  heading "Version 2.1", level 1, focused
+  list
+    listitem 1 of 3
+      text "Search looks inside attachments"
+    listitem 2 of 3
+      text "Sync is faster"
+      list
+        listitem 1 of 2
+          text "Only changed notes are sent"
+        listitem 2 of 2
+          text "Photos wait for Wi-Fi"
+    listitem 3 of 3
+      text "Dark mode follows the system"
+```

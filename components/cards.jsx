@@ -176,6 +176,19 @@ const drawings = {
       <path className="stroke dim" d="M28 41H72M28 53H62" />
       <path className="stroke pick" d="M29 65V81" />
       <path className="stroke dim" d="M38 68H64M38 79H56" />
+      </>
+    ),
+  // A list with bullets, and a shorter list inside its second item
+  list: (
+    <>
+      <circle className="link" cx="16" cy="20" r="4" />
+      <path className="stroke" d="M28 20H84" />
+      <circle className="link" cx="16" cy="40" r="4" />
+      <path className="stroke" d="M28 40H66" />
+      <circle className="stroke dim" cx="34" cy="60" r="3" />
+      <path className="stroke dim" d="M46 60H86" />
+      <circle className="stroke dim" cx="34" cy="80" r="3" />
+      <path className="stroke dim" d="M46 80H74" />
     </>
   ),
   // Three settings with a switch after each, and the middle one turned on

@@ -1,0 +1,61 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "List Pattern";
+export const description = "How to deliver an accessible list in a terminal program using OSC 508";
+
+# List Pattern
+
+A list is a set of items to read, such as the changes in a new version or the steps of an install.
+
+<Art alt="A page with the heading “Version 2.1”. Below it is a list with two items, “Search looks inside attachments” and “Sync is faster”. The second one has an item of its own below it, “Photos wait for Wi-Fi”, which is further to the right.">
+
+```
+Version 2.1
+
+- Search looks inside attachments
+- Sync is faster
+  - Photos wait for Wi-Fi
+```
+
+</Art>
+
+The roles are the same as on the web, where they're called [`list`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/list_role) and [`listitem`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/listitem_role). HTML has them as `<ul>`, `<ol>` and `<li>`.
+
+In the terminal, lists like this are found in help pages, in release notes and in the answers of AI agents. Programs that show Markdown, such as [Glow](https://github.com/charmbracelet/glow), have them too.
+
+## Examples
+
+- [Nested List](/examples/nested-list/)
+
+## List Or Listbox
+
+The role depends on what the user does with it, and not on how it looks:
+
+- Use a `list` when the items are there to read.
+- Use a [listbox](/patterns/listbox/) when the user moves through the items with the arrow keys and chooses from them, such as branches or commits.
+- Use a [menu](/patterns/menu/) when the items are actions.
+- Use a [tree](/patterns/tree/) when the user can expand and collapse the items.
+
+## Items
+
+Put each `listitem` straight inside the `list`, and its text inside the item as a `text`. An item can hold other things too, such as a [link](/patterns/link/).
+
+Give each item its place in the list and the number of items, in `pos` and `size`. If only a part of a long list is on the screen, `size` is still the number of items in the whole list.
+
+## Bullets And Numbers
+
+Leave a bullet such as "-" or "•" out of the text. It's only there to show where an item starts, and the role says that already.
+
+Numbers are different. If the text somewhere else says "go back to step 3", the user needs to know which one that is. The tree has no field for a number that's drawn in front of an item, so keep it in the text, as in "3. Restart the server".
+
+## Lists In Lists
+
+When an item has a list of its own, put that `list` inside the item, after its text. The spaces in front of an item on the screen don't say anything to a screen reader. The tree has to say which item the inner list belongs to.
+
+Each list counts its own items, so the first item of the inner list has a `pos` of 1.
+
+## Where The Focus Goes
+
+The items aren't controls, so the focus doesn't stop at them. The user reads them with the screen reader's own keys, as they'd read a page on the web.
+
+Put the focus on the heading above the list when the page opens, so that the user starts there. If an item has a link or a button in it, the focus can go to that.
