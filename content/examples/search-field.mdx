@@ -1,0 +1,49 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Search Field";
+export const description = "A search field for a list of notes in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Search Field Example
+
+This notebook follows the [search field pattern](/patterns/search-field/) and the [listbox pattern](/patterns/listbox/).
+This example illustrates a field that makes the list below it shorter while the user types. Tab or Down goes to the list, and Enter opens a note.
+
+## Demo Video
+
+<Demos example="search-field" />
+
+## Going Back To The Field
+
+In the list, Tab, Escape and `/` all go back to the field. The cursor is where it was, and the search is still there. In the field, Escape empties it, and `/` types a slash.
+
+## Saying How Many Notes There Are
+
+The `status` below the field says "2 notes", "1 note" or "No notes", and changes with every search. When the user opens a note, it says which one, such as "Opened Packing for Oslo".
+
+## Example Code
+
+<Code example="search-field" />
+
+## Example OSC 508 Accessibility Tree
+
+In the search field example above, when the user has typed "pack", the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Notebook"
+  searchbox "Search", value "pack", focused
+  status "2 notes"
+  listbox "Notes"
+    option "Holiday packing list", 1 of 2
+    option "Packing for Oslo", 2 of 2
+```
+
+When the user presses Down, the first note has the focus and is selected.
+
+```tree
+group "Notebook"
+  searchbox "Search", value "pack"
+  status "2 notes"
+  listbox "Notes"
+    option "Holiday packing list", 1 of 2, selected, focused
+    option "Packing for Oslo", 2 of 2
+```

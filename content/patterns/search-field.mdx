@@ -1,0 +1,69 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Search Field Pattern";
+export const description = "How to deliver an accessible search field in a terminal program using OSC 508";
+
+# Search Field Pattern
+
+A search field is a text field that finds things, such as the filter above a list of files or branches.
+
+<Art alt="A field labelled Search with “pack” in it, and the text “2 notes” below. Under that are two notes: Holiday packing list and Packing for Oslo.">
+
+```
+Search: pack█
+2 notes
+
+  Holiday packing list
+  Packing for Oslo
+```
+
+</Art>
+
+The role is `searchbox`, as in [ARIA](https://www.w3.org/TR/wai-aria-1.2/#searchbox). It works like a [text field](/patterns/text-field/), so `value` is what the user has typed and `selection` is where the cursor is.
+
+```tree
+searchbox "Search", value "pack", focused
+status "2 notes"
+listbox "Notes"
+  option "Holiday packing list", 1 of 2
+  option "Packing for Oslo", 2 of 2
+```
+
+In the terminal, search fields often open with the `/` key. That's how the user filters a list in [k9s](https://github.com/derailed/k9s) and [lazygit](https://github.com/jesseduffield/lazygit).
+
+## Examples
+
+- [Search Field](/examples/search-field/)
+
+## Search Field Or Combobox
+
+Both can have a field above a list that gets shorter as the user types.
+
+- In a search field, the user goes from the field to the list. The list is a part of the program that's there without the search too, such as a list of branches.
+- In a [combobox](/patterns/combobox/), the results belong to the field. The arrow keys pick one while the user is typing, and Enter uses it. Fuzzy finders and command palettes work like this.
+
+## Labels
+
+The label says what the field searches, such as "Search" or "Filter branches". A field that's only marked with `/` on the screen needs a label in words too.
+
+## Saying How Many Results There Are
+
+The focus stays in the field while the user types, so a screen reader doesn't read the list. Put the number of results in a `status`, and change it with every search. When nothing is found, say so in words, such as "No notes".
+
+If a search takes a while, change the `status` when the results are there, and not for every one that comes in.
+
+## Using The Keyboard
+
+- Tab and Down go from the field to the results.
+- Enter opens the current result.
+- Escape goes back to the field, or empties it if the user is already there.
+
+If letters do nothing else in the list, `/` can go back to the field as well. While the focus is in the field, `/` has to type a slash.
+
+## Moving The Focus
+
+When the user goes to the results, send the focus with them, to the current `option`. Don't leave it in the field.
+
+Take the terminal's cursor there too. When the user goes back to the field, put it where it was in the text.
+
+Keep the user's search in the field when they open a result, so that they can come back and try the next one.
