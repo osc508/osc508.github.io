@@ -1,0 +1,88 @@
+# Adds the API reference of each new library release to the site, and raises the
+# versions in the install steps and examples. It looks for releases every hour,
+# because a workflow in a library's repository would need a token to start this one.
+name: New releases
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: new-releases
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      # To start the Site workflow.
+      actions: write
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          # The libraries' build scripts run here, so the token is only in the step that pushes.
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - id: find
+        run: |
+          releases="$(node scripts/new-releases.mjs)"
+          echo "${releases:-Nothing new}"
+          if [ -n "$releases" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; fi
+        env:
+          PROBLEMS: ${{ runner.temp }}/problems
+
+      # Rust, Go, Python and Ruby are on the runner already.
+      - if: steps.find.outputs.any
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - if: steps.find.outputs.any
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - if: steps.find.outputs.any
+        run: npm ci
+      - if: steps.find.outputs.any
+        id: add
+        run: |
+          node scripts/new-releases.mjs --add
+          if [ -n "$(git status --porcelain)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+        env:
+          PROBLEMS: ${{ runner.temp }}/problems
+      # A site that doesn't build isn't pushed.
+      - if: steps.add.outputs.changed
+        run: npm run build
+      - if: steps.add.outputs.changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content
+          added="$(git diff --cached --name-only content/api | cut -d/ -f3,4 --output-delimiter=' ' | sort -u | paste -sd, | sed 's/,/, /g')"
+          git commit -m "Add the API reference of $added" -m "The New releases workflow wrote it from the tags, and raised the versions that the install steps and examples name."
+          gh auth setup-git
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push with this token doesn't start other workflows, so the site has to be published separately.
+          gh workflow run site.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # What did work is on the site by now. This makes the run fail, so that GitHub sends an email about the rest.
+      - if: always()
+        run: |
+          [ -s "$PROBLEMS" ] || exit 0
+          sort -u "$PROBLEMS" | tee -a "$GITHUB_STEP_SUMMARY" | sed 's/^/::error::/'
+          exit 1
+        env:
+          PROBLEMS: ${{ runner.temp }}/problems

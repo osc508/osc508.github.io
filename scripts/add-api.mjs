@@ -3,12 +3,14 @@
 //
 //   npm run add-api go 0.2.1
 //
-// It reads the tag from the checkout next to this one, such as ../go, and doesn't change that checkout.
+// It reads the tag from the checkout next to this one, such as ../go, and doesn't change that checkout. $LIBRARIES can
+// name another folder that has the checkouts. If it's the newest version, the install steps and examples name it too.
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { LANGS, EXT, code as marked, concept, group, slug } from "./api/names.mjs";
+import { raise } from "./api/versions.mjs";
 
 const here = resolve(import.meta.dirname, "..");
 const [lang, version, ...flags] = process.argv.slice(2);
@@ -16,7 +18,7 @@ if (!(lang in LANGS) || !/^\d+(\.\d+)+$/.test(version ?? "")) {
   console.error(`Usage: npm run add-api <${Object.keys(LANGS).join("|")}> <version>`);
   process.exit(1);
 }
-const repo = resolve(here, "..", lang);
+const repo = resolve(process.env.LIBRARIES ?? join(here, ".."), lang);
 const ref = `v${version}`;
 const run = (cmd, args, options = {}) => execFileSync(cmd, args, { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "inherit"], ...options });
 
@@ -82,7 +84,9 @@ try {
   if (existsSync(target)) renameSync(target, join(temp, "previous"));
   cpSync(out, target, { recursive: true });
   console.log(`Added ${LANGS[lang]} ${version}: ${items.length} pages, ${missing.length} things not described`);
-  if (flags.includes("--strict") && missing.length) { console.error(missing.join("\n")); process.exitCode = 1; }
+  const raised = raise(here, lang, version);
+  if (raised) console.log(`Raised the version in ${raised} ${raised === 1 ? "file" : "files"}`);
+  if (flags.includes("--strict") && missing.length) { console.error(`Not described: ${missing.join(", ")}`); process.exitCode = 1; }
 
   function link(item, self) { return item === self ? `\`${item.name}\`` : `[\`${item.name}\`](${item.slug}.md)`; }
   function named(name, self) {
