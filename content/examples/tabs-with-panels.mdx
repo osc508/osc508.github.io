@@ -1,0 +1,57 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Tabs With Panels";
+export const description = "Settings in three tabs in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Tabs With Panels Example
+
+These settings follow the [tabs pattern](/patterns/tabs/) and the [checkbox pattern](/patterns/checkbox/).
+This example illustrates tabs that the user can move to, each with a panel of checkboxes. Left and Right change the tab, Tab goes from the tab to the settings in its panel, and Space turns a setting on or off.
+
+## Demo Video
+
+<Demos example="tabs-with-panels" />
+
+## One Stop For All The Tabs
+
+Tab stops only at the selected tab, and not at the other two. After the last setting in the panel, it goes back to the selected tab.
+
+The panel changes as soon as the user moves to another tab, without another key. The focus stays on the tab until the user presses Tab.
+
+## Only One Panel In The Tree
+
+There's one `tabpanel` in the tree, for the tab that's selected. It has the same name as its tab. When the user comes back to a tab, its settings are the way they were left.
+
+An [example of tabs that are switched by a shortcut](/examples/tabs-switched-by-shortcut/), where the focus never goes to a tab, is also available.
+
+## Example Code
+
+<Code example="tabs-with-panels" />
+
+## Example OSC 508 Accessibility Tree
+
+In the tabs example above, when the user has pressed Right once, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Notebook"
+  tablist "Settings"
+    tab "General", 1 of 3
+    tab "Display", 2 of 3, selected, focused
+    tab "Sound", 3 of 3
+  tabpanel "Display"
+    checkbox "Line numbers", checked
+    checkbox "Wrap long lines", not checked
+```
+
+When the user presses Tab, the first setting has the focus.
+
+```tree
+group "Notebook"
+  tablist "Settings"
+    tab "General", 1 of 3
+    tab "Display", 2 of 3, selected
+    tab "Sound", 3 of 3
+  tabpanel "Display"
+    checkbox "Line numbers", checked, focused
+    checkbox "Wrap long lines", not checked
+```

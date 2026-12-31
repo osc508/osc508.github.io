@@ -1,4 +1,4 @@
-import { Art } from "../../components/example.jsx";
+import { Art, Spec } from "../../components/example.jsx";
 
 export const title = "Tabs Pattern";
 export const description = "How to deliver accessible tabs in a terminal program using OSC 508";
@@ -22,11 +22,30 @@ This page is a terminal-specific version of W3C's [tabs pattern](https://www.w3.
 
 ## Examples
 
+- [Tabs With Panels](/examples/tabs-with-panels/)
 - [Tabs Switched By Shortcut](/examples/tabs-switched-by-shortcut/)
+
+## Panels
+
+The part of the screen that belongs to the selected tab is a `tabpanel`. It comes after the `tablist`, and its label is the name of the tab.
+
+```tree
+tablist "Settings"
+  tab "General", 1 of 3
+  tab "Display", 2 of 3, selected, focused
+  tab "Sound", 3 of 3
+tabpanel "Display"
+  checkbox "Line numbers", checked
+  checkbox "Wrap long lines", not checked
+```
+
+Send only the panel that's on the screen. The others are hidden, so they <Spec id="77-what-to-include">stay out of the tree</Spec>.
+
+If a panel has nothing in it but a list, the list can have the tab's name instead, and then it doesn't need a `tabpanel`. The [example with a shortcut](/examples/tabs-switched-by-shortcut/) does that.
 
 ## Focus Management
 
-On the web, the row of tabs is a stop for the Tab key, and the arrow keys move between the tabs. Some terminal programs work that way too. When the user is on the row of tabs, the focus should be on the selected tab.
+On the web, the row of tabs is a stop for the Tab key, and the arrow keys move between the tabs. Some terminal programs work that way too. When the user is on the row of tabs, the focus should be on the selected tab. In the [example with panels](/examples/tabs-with-panels/), Left and Right change the tab, and Tab goes on to the first setting in its panel.
 
 Other terminal programs have a key that switches tabs from anywhere in the panel. In lazygit, for example, `[` and `]` change the tab while the user stays in the list below. The focus should then go straight to the current item in the new panel, without a stop on the tab.
 
