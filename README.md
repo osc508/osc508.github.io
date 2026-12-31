@@ -42,11 +42,15 @@ That adds the version and makes it the latest, so the ones before it get a notic
 
 ## Publishing a new version of a library
 
-Release it in its own repository. The rest happens by itself: every hour, the [New releases](https://github.com/osc508/osc508.github.io/actions/workflows/new-releases.yml) workflow looks for versions that the site doesn't have and that people can install. It adds their API reference, raises the versions in the install steps and examples, checks that the site builds, and publishes it. To skip the wait, press "Run workflow" on that page.
+Release it in its own repository. When its package is published, start the [New releases](https://github.com/osc508/osc508.github.io/actions/workflows/new-releases.yml) workflow as the last step, with "Run workflow" on that page or with:
+
+```
+gh workflow run new-releases.yml --repo osc508/osc508.github.io --ref main
+```
+
+It looks for versions that the site doesn't have and that people can install. It adds their API reference, raises the versions in the install steps and examples, checks that the site builds, and publishes it. One run is enough for all the libraries.
 
 If something public isn't described, the version is still added, with "Not described yet" in the place of the description. The run then fails, with a list of what's missing. To fix it, add a text to `content/api-text` and run the command below with `-- --replace`. If a version can't be added at all, the site stays as it was, and each run fails until that's fixed.
-
-GitHub turns the hourly check off when this repository has had no commits for 60 days. The workflow's page has a button to turn it on again.
 
 To do it by hand, check that repository out beside this one and run:
 

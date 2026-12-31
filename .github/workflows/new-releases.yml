@@ -1,11 +1,9 @@
 # Adds the API reference of each new library release to the site, and raises the
-# versions in the install steps and examples. It looks for releases every hour,
-# because a workflow in a library's repository would need a token to start this one.
+# versions in the install steps and examples. Start it by hand as the last step of
+# a release, because a library's repository would need a token to start this one.
 name: New releases
 
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
