@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00.265 --> 00:01.718
+Version 2.1 heading 1
+
+00:01.718 --> 00:02.948
+[Orca+Ctrl+Right] List with 3 items
+
+00:02.948 --> 00:03.827
+[Orca+Ctrl+Down] list item
+
+00:03.827 --> 00:04.705
+[Orca+Ctrl+Right] list item
+
+00:04.705 --> 00:05.934
+[Orca+Ctrl+Down] Sync is faster label
+
+00:05.934 --> 00:07.115
+[Orca+Ctrl+Right] List with 2 items
+
+00:07.115 --> 00:08.645
+[Orca+Ctrl+Down] List with 2 items. list item
+
+00:08.645 --> 00:10.275
+[Orca+Ctrl+Down] Only changed notes are sent label
+
+00:10.275 --> 00:12.322
+[Right] Version 2.0 heading 1

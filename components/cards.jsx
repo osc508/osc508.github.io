@@ -176,8 +176,8 @@ const drawings = {
       <path className="stroke dim" d="M28 41H72M28 53H62" />
       <path className="stroke pick" d="M29 65V81" />
       <path className="stroke dim" d="M38 68H64M38 79H56" />
-      </>
-    ),
+    </>
+  ),
   // A list with bullets, and a shorter list inside its second item
   list: (
     <>

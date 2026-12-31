@@ -44,7 +44,7 @@ Give each item its place in the list and the number of items, in `pos` and `size
 
 ## Bullets And Numbers
 
-Leave a bullet such as "-" or "•" out of the text. It's only there to show where an item starts, and the role says that already.
+Leave a bullet such as "-" or "•" out of the text. It's only there to show where an item starts, and in the tree the `listitem` does that.
 
 Numbers are different. If the text somewhere else says "go back to step 3", the user needs to know which one that is. The tree has no field for a number that's drawn in front of an item, so keep it in the text, as in "3. Restart the server".
 
@@ -53,6 +53,20 @@ Numbers are different. If the text somewhere else says "go back to step 3", the 
 When an item has a list of its own, put that `list` inside the item, after its text. The spaces in front of an item on the screen don't say anything to a screen reader. The tree has to say which item the inner list belongs to.
 
 Each list counts its own items, so the first item of the inner list has a `pos` of 1.
+
+## What Screen Readers Say
+
+The [example](/examples/nested-list/) has been tested with five screen readers. All of them read every item, in the right order. They don't say the same things about the list:
+
+- NVDA says "list", and then each item with its place, such as "1 of 3".
+- JAWS says "list" and the text of each item, but not its place.
+- Narrator says the text and the place of each item, but not that it's in a list.
+- Orca says how many items a list has, such as "List with 3 items", but not the place of each item.
+- VoiceOver only says the text of each item.
+
+So don't rely on the list alone for something that the user needs to know. If the order of the steps matters, put the numbers in the text.
+
+NVDA, JAWS and Narrator read an item together with the items of its inner list, and then the inner list on its own. The user hears those items twice.
 
 ## Where The Focus Goes
 
