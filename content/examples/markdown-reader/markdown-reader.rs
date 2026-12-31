@@ -67,7 +67,7 @@ impl App {
                 actions: vec![ActionName::ScrollUp, ActionName::ScrollDown],
                 bounds: Some(Bounds { col: 0, row: 0, cols: 50, rows: HEIGHT as u16 }),
                 children,
-                ..Element::new(Role::Document, "document")
+                ..Element::new(Role::Region, "readme")
             },
             focus: format!("row {}", BLOCKS[self.current].0),
             ..Tree::default()

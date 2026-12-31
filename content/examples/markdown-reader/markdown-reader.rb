@@ -40,16 +40,16 @@ def describe
     bounds = OSC508::Bounds.new(0, row - first, 50, text.lines.size)
     OSC508::Element.new(role, key: "row #{row}", bounds: bounds, **content)
   end
-  document = OSC508::Element.new(
-    :document,
-    key: "document",
+  root = OSC508::Element.new(
+    :region,
+    key: "readme",
     label: "README.md",
     description: "Lines #{first + 1} to #{end_of(last)} of #{end_of(BLOCKS.size - 1)}",
     actions: [:scroll_up, :scroll_down],
     bounds: OSC508::Bounds.new(0, 0, 50, HEIGHT),
     children: children
   )
-  OSC508::Tree.new(document, focus: "row #{BLOCKS[@current][0]}")
+  OSC508::Tree.new(root, focus: "row #{BLOCKS[@current][0]}")
 end
 
 def draw

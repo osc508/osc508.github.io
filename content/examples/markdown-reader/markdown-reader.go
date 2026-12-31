@@ -63,8 +63,8 @@ func key(i int) string { return fmt.Sprint("row ", blocks[i].row) }
 // Describes the screen to screen readers. Runs after every frame.
 func describe() osc508.Tree {
 	first := blocks[top].row
-	document := &osc508.Element{
-		Key: "document", Role: osc508.RoleDocument, Label: "README.md",
+	root := &osc508.Element{
+		Key: "readme", Role: osc508.RoleRegion, Label: "README.md",
 		Description: fmt.Sprintf("Lines %d to %d of %d",
 			first+1, blocks[last()].end(), blocks[len(blocks)-1].end()),
 		Actions: []osc508.ActionName{osc508.ActionScrollUp, osc508.ActionScrollDown},
@@ -87,9 +87,9 @@ func describe() osc508.Tree {
 				element.Level = 1
 			}
 		}
-		document.Children = append(document.Children, element)
+		root.Children = append(root.Children, element)
 	}
-	return osc508.Tree{Root: document, Focus: key(current)}
+	return osc508.Tree{Root: root, Focus: key(current)}
 }
 
 func draw() {

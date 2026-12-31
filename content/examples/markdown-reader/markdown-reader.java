@@ -105,8 +105,8 @@ class Reader {
             children.add(element);
         }
         var end = BLOCKS.get(last()).end();
-        var document =
-                new Element(Role.DOCUMENT, "document")
+        var root =
+                new Element(Role.REGION, "readme")
                         .label("README.md")
                         .description(
                                 "Lines %d to %d of %d"
@@ -114,7 +114,7 @@ class Reader {
                         .actions(ActionName.SCROLL_UP, ActionName.SCROLL_DOWN)
                         .bounds(new Bounds(0, 0, 50, HEIGHT))
                         .children(children);
-        return new Tree(document).focus(BLOCKS.get(current).key());
+        return new Tree(root).focus(BLOCKS.get(current).key());
     }
 
     static void draw() {

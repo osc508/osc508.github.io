@@ -46,16 +46,16 @@ def describe():
             element.level = 1 if row == 0 else 2
         element.bounds = Bounds(0, row - first, 50, len(text.splitlines()))
         children.append(element)
-    document = Element(
-        "document",
-        key="document",
+    root = Element(
+        "region",
+        key="readme",
         label="README.md",
         description=f"Lines {first + 1} to {end(last())} of {end(len(BLOCKS) - 1)}",
         actions=["scroll_up", "scroll_down"],
         bounds=Bounds(0, 0, 50, HEIGHT),
         children=children,
     )
-    return Tree(document, focus=f"row {BLOCKS[current][0]}")
+    return Tree(root, focus=f"row {BLOCKS[current][0]}")
 
 
 def draw():

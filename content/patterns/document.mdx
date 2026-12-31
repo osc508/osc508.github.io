@@ -28,7 +28,7 @@ Note: Your old notes aren't changed.
 This page is a terminal-specific version of [ARIA's document structure roles](https://www.w3.org/TR/wai-aria-1.2/#document_structure_roles) for the web. In the terminal, [Glow](https://github.com/charmbracelet/glow) is a reader for Markdown files, and coding agents format their replies in the same way.
 
 ```tree
-document "README.md"
+region "README.md"
   heading "Notes", level 1, focused
   paragraph "Notes keeps your ideas in one place, and syncs them between your devices."
   heading "Install", level 2
@@ -52,16 +52,24 @@ A label holds 1,024 bytes. Split a longer paragraph into several `text` elements
 
 ## Which Role To Use
 
-- `document` is for the whole text. Its label is the title or the name of the file.
+- `region` is for the whole text. Its label is the title or the name of the file.
 - `heading` has a `level`, from 1 for the title of the document. Leave out the `#` characters that Markdown has.
 - `paragraph` is for ordinary text.
-- `code` is for code and commands. Put the text in `value`, because a `value` can have line breaks and a `label` can't.
-- `note` is for something beside the main text, such as a tip or a warning. If the screen shows a word like "Note:" in front of it, leave that out, because the role already says it.
+- `code` is for code and commands. Put the text in `value`, because a `value` can have line breaks and a `label` can't. In the tests so far, no screen reader said "code" when it had no label.
+- `note` is for something beside the main text, such as a tip or a warning. JAWS and Narrator say "note" and Orca says "footnote". NVDA only says "grouping", and VoiceOver "group". So if it matters that it's a warning, start the label with that word.
 - `image` is for a picture, and that includes a diagram that's drawn with characters. Its label says what the picture shows. Without one, the user hears nothing useful, or every line and arrow in it.
 - `figure` is for a picture, a chart or a piece of code together with its caption. The caption is the label, and what it's about goes inside.
 - `separator` is for a line that divides two parts. If it's only there for looks, leave it out.
 
 Bold text, italics and colours have no role. If one of them means something, say it in words.
+
+## Why Not The Document Role
+
+There's a `document` role too. But in tests, Orca switched to its browse mode inside a `document`, and kept the arrow keys and H for itself.
+
+In browse mode, Orca only finds the parts that are on the screen. So Down stopped at the last one, and the program didn't scroll, because it never got the key.
+
+With a `region`, every key reached the program, and Down read the whole text. VoiceOver read both in the same way.
 
 ## Moving Through The Text
 
@@ -71,21 +79,23 @@ On web pages, many screen reader users press H to go from heading to heading. In
 - H moves to the next heading, and Shift+H to the previous one.
 - Page Down and Page Up show the next and the previous page, and move to the first part on it.
 
+A screen reader's own keys for headings, such as VO+Command+H in VoiceOver, only find the ones that are on the screen. The program's own H finds them all.
+
 A screen reader reads the part that the focus moves to. If the keys only scroll and the focus stays where it is, there's nothing new for it to read.
 
 The parts don't do anything when the user presses Enter, so they don't need a `click` action.
 
 ## Long Documents
 
-Only put what's on the screen in the tree, and send a new tree when the user scrolls. Say which part it is in the document's `description`, such as "Lines 1 to 11 of 18".
+Only put what's on the screen in the tree, and send a new tree when the user scrolls. Say which part it is in the region's `description`, such as "Lines 1 to 11 of 18".
 
 When the focus moves to a part that isn't on the screen yet, scroll until it is.
 
-Give the document the `scroll_up` and `scroll_down` actions too, and make them do the same as Page Up and Page Down. Then screen readers and AI agents can turn the page without the keyboard.
+Give the region the `scroll_up` and `scroll_down` actions too, and make them do the same as Page Up and Page Down. Then screen readers and AI agents can turn the page without the keyboard.
 
 ## Editors
 
-A text that the user edits is a [text field](/patterns/text-field/) with `multiline`. If the user only reads it, but moves a cursor through the letters, it can be one `document` with the text that's on the screen in its `value` and the cursor in `selection`. The specification has a section about <Spec id="79-editors-and-large-text">editors and large text</Spec>.
+A text that the user edits is a [text field](/patterns/text-field/) with `multiline`. If the user only reads the text, but moves a cursor through its letters, set `readonly` too. The specification has a section about <Spec id="79-editors-and-large-text">editors and large text</Spec>.
 
 ## Chats
 

@@ -34,7 +34,7 @@ The text is written into the program, to keep the example short. A real reader g
 In the Markdown reader example above, when the program has just started, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
 
 ```tree
-document "README.md"
+region "README.md"
   description "Lines 1 to 11 of 18"
   heading "Notes", level 1, focused
   paragraph "Notes keeps your ideas in one place, and syncs them between your devices."
@@ -48,7 +48,7 @@ document "README.md"
 When the user presses Page Down, the tree has the parts on the next page, and the focus is on the first one.
 
 ```tree
-document "README.md"
+region "README.md"
   description "Lines 13 to 18 of 18"
   heading "Syncing", level 2, focused
   paragraph "Notes sync every hour, and you can work offline in between."

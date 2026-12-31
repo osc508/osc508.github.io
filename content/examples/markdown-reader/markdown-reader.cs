@@ -1,4 +1,4 @@
-#:package Osc508@0.4.0
+#:package Osc508@0.4.1
 
 using Osc508;
 
@@ -86,7 +86,7 @@ Tree Describe()
             element.Level = row == 0 ? 1 : 2;
         children.Add(element);
     }
-    var document = new Element(Role.Document, "document")
+    var root = new Element(Role.Region, "readme")
     {
         Label = "README.md",
         Description = $"Lines {first + 1} to {End(Last())} of {End(blocks.Length - 1)}",
@@ -94,7 +94,7 @@ Tree Describe()
         Bounds = new Bounds(0, 0, 50, height),
         Children = children,
     };
-    return new Tree(document) { Focus = $"row {blocks[current].Row}" };
+    return new Tree(root) { Focus = $"row {blocks[current].Row}" };
 }
 
 void Draw()

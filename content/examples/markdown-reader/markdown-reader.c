@@ -60,19 +60,19 @@ static const char *joined(struct osc508_tree *tree, const char *text)
 /* Describes the screen to screen readers. Runs after every frame. */
 static void describe(struct osc508_tree *tree)
 {
-	struct osc508_element *document, *element;
+	struct osc508_element *root, *element;
 	int i, first = blocks[top].row;
 
-	document = osc508_add(tree, NULL, OSC508_ROLE_DOCUMENT, "document");
-	document->label = "README.md";
-	document->description = osc508_text(tree, "Lines %d to %d of %d",
-					    first + 1, end(last()), end(BLOCKS - 1));
-	document->actions = OSC508_ACTION_SCROLL_UP | OSC508_ACTION_SCROLL_DOWN;
-	osc508_set_bounds(document, 0, 0, 50, HEIGHT);
+	root = osc508_add(tree, NULL, OSC508_ROLE_REGION, "readme");
+	root->label = "README.md";
+	root->description = osc508_text(tree, "Lines %d to %d of %d",
+					first + 1, end(last()), end(BLOCKS - 1));
+	root->actions = OSC508_ACTION_SCROLL_UP | OSC508_ACTION_SCROLL_DOWN;
+	osc508_set_bounds(root, 0, 0, 50, HEIGHT);
 	for (i = top; i <= last(); i++) {
 		const struct block *b = &blocks[i];
 
-		element = osc508_add(tree, document, b->role, osc508_text(tree, "row %d", b->row));
+		element = osc508_add(tree, root, b->role, osc508_text(tree, "row %d", b->row));
 		if (b->role == OSC508_ROLE_CODE)
 			element->value = b->text; /* code keeps its line breaks */
 		else

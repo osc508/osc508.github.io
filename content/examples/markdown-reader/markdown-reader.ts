@@ -45,8 +45,8 @@ function describe(): Tree {
   }))
   return {
     root: {
-      key: "document",
-      role: "document",
+      key: "readme",
+      role: "region",
       label: "README.md",
       description: `Lines ${blocks[top].row + 1} to ${end(last())} of ${end(blocks.length - 1)}`,
       actions: ["scroll_up", "scroll_down"],
