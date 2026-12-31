@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00.000 --> 00:01.420
+Server required edit text
+
+00:01.420 --> 00:06.300
+[Enter] You are currently on a text field, inside of a group. To enter text in this field, type. To exit this group, press Control-Option-Shift-Up Arrow
+
+00:06.300 --> 00:08.000
+invalid data, Not connected: 2 to fix
+
+00:08.000 --> 00:08.600
+[d] d
+
+00:08.600 --> 00:09.480
+[b] b
+
+00:09.480 --> 00:12.700
+[Tab] Password invalid data Enter a password required secure text field
+
+00:12.700 --> 00:13.660
+[p] You are currently on a text field…
+
+00:13.660 --> 00:14.600
+[w] …inside of a group. To enter…
+
+00:14.600 --> 00:16.200
+[Tab] Proxy server unchecked checkbox
+
+00:16.200 --> 00:17.600
+[Space] checked Proxy server checkbox
+
+00:17.600 --> 00:18.920
+[Tab] Proxy server edit text
+
+00:18.920 --> 00:23.810
+[Enter] You are currently on a text field, inside of a group. To enter text in this field, type. To exit this group, press Control-Option-Shift-Up Arrow
+
+00:23.810 --> 00:25.500
+invalid data, Not connected: 1 to fix
+
+00:25.500 --> 00:26.000
+[g] g
+
+00:26.000 --> 00:26.810
+[w] w
+
+00:26.810 --> 00:28.400
+[Enter] Connected to db
