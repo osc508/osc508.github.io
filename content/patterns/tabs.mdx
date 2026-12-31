@@ -43,6 +43,12 @@ Send only the panel that's on the screen. The others are hidden, so they <Spec i
 
 If a panel has nothing in it but a list, the list can have the tab's name instead, and then it doesn't need a `tabpanel`. The [example with a shortcut](/examples/tabs-switched-by-shortcut/) does that.
 
+In tests with the [example with panels](/examples/tabs-with-panels/), this is what the screen readers said when the user pressed Tab to go from the "Display" tab into its panel:
+
+- Narrator, JAWS and Orca said the panel's name first, "Display", and then the checkbox.
+- VoiceOver said the checkbox first and then "Display".
+- NVDA only said the checkbox.
+
 ## Focus Management
 
 On the web, the row of tabs is a stop for the Tab key, and the arrow keys move between the tabs. Some terminal programs work that way too. When the user is on the row of tabs, the focus should be on the selected tab. In the [example with panels](/examples/tabs-with-panels/), Left and Right change the tab, and Tab goes on to the first setting in its panel.
