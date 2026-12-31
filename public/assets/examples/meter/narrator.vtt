@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:01.500
+CPU, 30% progress bar
+
+00:01.500 --> 00:03.100
+[Down] Memory, 72% progress bar
+
+00:03.100 --> 00:05.300
+Memory, 92% progress bar. Memory is almost full
+
+00:05.300 --> 00:06.667
+[Up] CPU, 38% progress bar
+
+00:06.667 --> 00:10.100
+[Down] Memory, 94% progress bar. Memory, 78% progress bar

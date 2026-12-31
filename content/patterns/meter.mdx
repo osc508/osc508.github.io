@@ -57,6 +57,14 @@ Don't send each new number as an <Spec id="4-messages-from-the-program">announce
 
 Change a `status` when something happens that the user would want to know about, such as "Memory is almost full". Leave it as it is while the number moves around above that limit, so that it's only announced once.
 
+## What Screen Readers Say
+
+In tests with the [example](/examples/meter/), all five said the meter's name and its number. NVDA, Narrator and JAWS call it a "progress bar", VoiceOver a "level indicator" and Orca a "level bar".
+
+NVDA, VoiceOver and Orca also read the description, "Almost full". Narrator and JAWS leave it out. All five said the `status`, "Memory is almost full", so nobody missed the warning.
+
+While the focus stays on a meter, Narrator, VoiceOver and Orca read its new numbers by themselves. JAWS read some of them, and NVDA only beeped.
+
 ## Using The Keyboard
 
 W3C's pattern has no keys, because a web page's meters are read by moving the screen reader through the page. A program in a terminal can also let the arrow keys move between its meters, with the focus on the current one. Then the user can go to a meter to check it, without any commands from the screen reader.
