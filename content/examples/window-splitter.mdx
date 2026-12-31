@@ -1,0 +1,40 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Window Splitter";
+export const description = "A list of files next to their text, with a splitter between them, in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Window Splitter Example
+
+This list of files follows the [window splitter pattern](/patterns/window-splitter/) and the [listbox pattern](/patterns/listbox/).
+This example illustrates a splitter between a list and the text of its current file. Tab moves between the list and the splitter. On the splitter, Left and Right make the list smaller and larger, and Home and End make it as small and as large as it can be.
+
+## Demo Video
+
+<Demos example="window-splitter" />
+
+## What The Number Means
+
+The number is how much of the width the list has, as a percentage. It goes from 20 to 80 in steps of 10, so neither part can disappear.
+
+At 20, the names of the files don't fit any more. The screen shows `grocerie`, and the option's label is still "groceries.txt".
+
+## Example Code
+
+<Code example="window-splitter" />
+
+## Example OSC 508 Accessibility Tree
+
+In the window splitter example above, when the user has pressed Down, Tab and then Left, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+region "Notes"
+  listbox "Files"
+    option "groceries.txt", 1 of 3
+    option "to-do.txt", 2 of 3, selected
+    option "birthdays.txt", 3 of 3
+  separator "Files", 30, from 20 to 80, controls "Files", focused
+  group "to-do.txt"
+    text "Water the plants"
+    text "Call Sam"
+    text "Book a train to Malmö"
+```

@@ -1,0 +1,66 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Window Splitter Pattern";
+export const description = "How to deliver an accessible window splitter in a terminal program using OSC 508";
+
+# Window Splitter Pattern
+
+A window splitter is a line between two parts of the screen that the user can move, to give more room to one of them.
+
+<Art alt="A list of three files on the left and the text of the first one on the right, with a line between them. An arrow marks the first file, groceries.txt.">
+
+```
+> groceries.txt     │ Oat milk and bread
+  to-do.txt         │ Tomatoes
+  birthdays.txt     │ Dark chocolate
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [window splitter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) for the web. The role is `separator`, as it is there, and the keys are the same. The fields for its number are `num`, `min` and `max`, which are `aria-valuenow`, `aria-valuemin` and `aria-valuemax` on the web.
+
+```tree
+separator "Files", 40, from 20 to 80, controls "Files"
+```
+
+In the terminal, there are splitters between the panes of [tmux](https://github.com/tmux/tmux) and the windows of an editor such as Neovim.
+
+## Examples
+
+- [Window Splitter](/examples/window-splitter/)
+
+## Lines That Don't Move
+
+Most lines between panels are only decoration. Leave those out of the tree. A [named group](/patterns/named-group/) for each panel says where one ends and the next starts.
+
+## Labels
+
+A splitter changes the size of one of the two parts, and the other gets what's left. W3C calls the first one the primary pane. In the drawing above, that's the list of files.
+
+- The splitter's label is the name of that part, such as "Files".
+- `controls` has that part's id.
+
+If a program has several splitters, this also tells them apart.
+
+## The Number
+
+`num` is the size of the primary pane. A percentage is easier to understand than a number of columns, because the user may not know how wide the terminal is.
+
+`min` and `max` are the smallest and the largest size that the user can give it. If it can be closed completely, `min` is 0.
+
+When the splitter moves, send the new `num` and keep the focus on it. Don't send an <Spec id="4-messages-from-the-program">announcement</Spec> as well.
+
+## Using The Keyboard
+
+- Tab goes to the splitter and away from it.
+- Left and Right move it if the parts are next to each other. Up and Down move it if one is above the other.
+- Home makes the primary pane as small as it can be, and End as large as it can be.
+- Enter can close the primary pane, and open it again at the same size.
+
+Move by more than one column at a time, or it takes too many key presses. Put the size of a step in `step`, and give the splitter the `increment` and `decrement` actions, which do the same as the arrow keys.
+
+A program can have shortcuts that resize its panels from anywhere instead, as tmux does. Then the splitter is never focused, and nothing in the tree changes for the user. Send an announcement with the new size, such as "Files 50%".
+
+## Text That No Longer Fits
+
+A name may be cut off on the screen when its part gets smaller. Keep the whole name in the tree. `groceries.txt` is still that file's label when there's only room for `grocerie`.
