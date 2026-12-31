@@ -16,11 +16,19 @@ This example illustrates a toolbar whose buttons act on the current item in a li
 
 "Done" is a [toggle button](/patterns/button/#toggle-buttons), which is pressed when the current task is done. "Move up" is disabled for the first task, and "Move down" for the last one. The user can still move to a disabled button, but pressing it does nothing.
 
-The buttons change when the user moves through the list. Screen readers don't read those changes, because the focus is on the task.
+The buttons change when the user moves through the list. Screen readers don't need to read those changes, because the focus is on the task.
 
 ## Announcing Where The Task Went
 
 When the user presses "Move down", the task moves in the list and the focus stays on the button. So the program sends an announcement with the task's new position, such as "Water the plants, 2 of 3".
+
+## What Screen Readers Say
+
+We've tested this example with VoiceOver and Orca so far. The tests with NVDA, JAWS and Narrator are still to come.
+
+Both read the button when the user moves to it, and the announcement after "Move down". Neither says that "Move down" is disabled once the task is the last one. When the user moves through the list, they read only the task, and not the buttons that change.
+
+On the disabled "Move up", Orca says "grayed". VoiceOver says "no action available". With a fix that isn't in a released OSC 508 version of Ghostty yet, it says "dimmed" instead, as it does for disabled buttons in other Mac programs.
 
 ## Example Code
 

@@ -44,6 +44,8 @@ A toolbar makes several controls into one stop for the Tab key, so the user does
 
 Give the toolbar a label that says what its controls are for, such as "Task" or "Formatting". Leave out the word "toolbar", because that's what the role says.
 
+The buttons should make sense without that label. In tests with the [example](/examples/toolbar/), VoiceOver read it after the button's name when the user came into the toolbar, and Orca didn't read it.
+
 If a button has only a symbol on the screen, its label still needs words, such as "Move up" for `↑`. A [tooltip](/patterns/tooltip/) can show those words to everybody else too.
 
 ## Using The Keyboard
@@ -63,6 +65,8 @@ If the toolbar has a control that needs Left and Right for itself, such as a [te
 Send `disabled` with a button that does nothing at the moment, and leave out its `click` action. In the example, the first task in the list can't move up.
 
 Let the user move to it anyway. Otherwise, someone who can't see the toolbar wouldn't know that the button is there. It also keeps the focus where it is when a button disables itself, such as when "Move up" has brought a task to the top.
+
+In the example, Orca called the disabled button "grayed". When "Move down" disabled itself, neither Orca nor VoiceOver said so. They only read the announcement, so make sure that it tells the user enough. "3 of 3" says that the task is the last one.
 
 ## Saying What Happened
 

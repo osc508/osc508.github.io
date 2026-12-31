@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:03.086
+Repository grouping. Fetch button. Gets new commits, but leaves your files alone
+
+00:03.086 --> 00:05.338
+[Tab] tab. Pull button. Gets new commits and adds them to your branch
+
+00:05.338 --> 00:06.083
+[Escape] escape
+
+00:06.083 --> 00:07.933
+[Tab] tab. Push button. Sends your commits to the server
+
+00:07.933 --> 00:09.479
+[Enter] return. Pushed

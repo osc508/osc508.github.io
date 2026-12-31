@@ -40,7 +40,9 @@ When the tooltip closes, take it out of the tree and out of `described_by`.
 
 The focus stays on the control. It never moves into the tooltip, so there can't be anything in there to press or type in. If there is, use a [dialog](/patterns/dialog/) that isn't modal instead.
 
-The program doesn't need to announce the tooltip. The text is part of what the screen reader says about the control.
+The program doesn't need to announce the tooltip. The text is part of what the screen reader says about the control. In tests with the [example](/examples/tooltip/), Orca read it after the button's name and role, and VoiceOver between the two.
+
+The tooltip is also an element of its own. VoiceOver's own keys for moving through the tree stop at it.
 
 ## What To Put In It
 
