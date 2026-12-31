@@ -1,0 +1,622 @@
+[
+  {
+    "slug": "clipbounds",
+    "name": "clipBounds",
+    "short": "clipBounds",
+    "group": "Functions",
+    "concept": "clip-bounds",
+    "signature": "function clipBounds(bounds: Bounds | undefined, to: Bounds | undefined): Bounds | undefined",
+    "summary": "Cuts an element's bounds to a rectangle, such as the screen or the pane that it's in.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/bounds.ts#L7"
+  },
+  {
+    "slug": "unionbounds",
+    "name": "unionBounds",
+    "short": "unionBounds",
+    "group": "Functions",
+    "concept": "union-bounds",
+    "signature": "function unionBounds(a: Bounds | undefined, b: Bounds | undefined): Bounds | undefined",
+    "summary": "Joins two rectangles into the smallest one that has both inside it, such as for a label and the field next to it.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/bounds.ts#L20"
+  },
+  {
+    "slug": "client",
+    "name": "Client",
+    "short": "Client",
+    "group": "Client",
+    "concept": "type.client",
+    "signature": "class Client",
+    "summary": "Your program's connection to the terminal for OSC 508.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L69"
+  },
+  {
+    "slug": "client-new",
+    "name": "new Client",
+    "short": "new Client",
+    "group": "Client",
+    "concept": "new",
+    "signature": "new Client(options: Options)",
+    "summary": "Makes a client.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L98"
+  },
+  {
+    "slug": "client-start",
+    "name": "Client.start",
+    "short": "start",
+    "group": "Client",
+    "concept": "start",
+    "signature": "start(): void",
+    "summary": "Asks the terminal whether it supports OSC 508.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L106"
+  },
+  {
+    "slug": "client-feed",
+    "name": "Client.feed",
+    "short": "feed",
+    "group": "Client",
+    "concept": "feed",
+    "signature": "feed(input: string): boolean",
+    "summary": "Looks for the terminal's messages in your program's input.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L117"
+  },
+  {
+    "slug": "client-handle",
+    "name": "Client.handle",
+    "short": "handle",
+    "group": "Client",
+    "concept": "handle",
+    "signature": "handle(action: Action): boolean",
+    "summary": "Runs the code that an element has for an action, which is its `onAction`.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L185"
+  },
+  {
+    "slug": "client-supported",
+    "name": "Client.supported",
+    "short": "supported",
+    "group": "Client",
+    "concept": "supported",
+    "signature": "get supported(): boolean | undefined",
+    "summary": "Says whether the terminal supports OSC 508.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L201"
+  },
+  {
+    "slug": "client-wanted",
+    "name": "Client.wanted",
+    "short": "wanted",
+    "group": "Client",
+    "concept": "wanted",
+    "signature": "get wanted(): boolean",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L206"
+  },
+  {
+    "slug": "client-publish",
+    "name": "Client.publish",
+    "short": "publish",
+    "group": "Client",
+    "concept": "publish",
+    "signature": "publish(tree: Tree): TreeError | undefined",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L216"
+  },
+  {
+    "slug": "client-clear",
+    "name": "Client.clear",
+    "short": "clear",
+    "group": "Client",
+    "concept": "clear",
+    "signature": "clear(): void",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L253"
+  },
+  {
+    "slug": "client-announce",
+    "name": "Client.announce",
+    "short": "announce",
+    "group": "Client",
+    "concept": "announce",
+    "signature": "announce(text: string, priority: Priority = \"polite\"): void",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L266"
+  },
+  {
+    "slug": "client-suspend",
+    "name": "Client.suspend",
+    "short": "suspend",
+    "group": "Client",
+    "concept": "suspend",
+    "signature": "suspend(): Promise<void>",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L280"
+  },
+  {
+    "slug": "client-resume",
+    "name": "Client.resume",
+    "short": "resume",
+    "group": "Client",
+    "concept": "resume",
+    "signature": "resume(): void",
+    "summary": "Starts the session again after [`Client.suspend`](client-suspend.md).",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L288"
+  },
+  {
+    "slug": "client-close",
+    "name": "Client.close",
+    "short": "close",
+    "group": "Client",
+    "concept": "close",
+    "signature": "close(): Promise<void>",
+    "summary": "Ends the session for good.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L298"
+  },
+  {
+    "slug": "client-drained",
+    "name": "Client.drained",
+    "short": "drained",
+    "group": "Client",
+    "concept": "drained",
+    "signature": "get drained(): boolean",
+    "summary": "Says whether the terminal has answered everything that the client asked it.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L309"
+  },
+  {
+    "slug": "options",
+    "name": "Options",
+    "short": "Options",
+    "group": "Types",
+    "concept": "type.options",
+    "signature": "interface Options {\n    name: string\n    write: (data: string) => void\n    onDemand?: () => void\n    onAction?: (action: Action) => void\n    textActions?: boolean\n    fence?: (query: string) => Promise<unknown>\n}",
+    "summary": "What a client needs to know about your program, how it writes to the terminal, and what to call when the terminal wants something.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/client.ts#L36"
+  },
+  {
+    "slug": "action",
+    "name": "Action",
+    "short": "Action",
+    "group": "Types",
+    "concept": "type.action",
+    "signature": "type Action = {\n    key: string\n} & ActionDetail",
+    "summary": "Something a consumer asked the program to do.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L236"
+  },
+  {
+    "slug": "actiondetail",
+    "name": "ActionDetail",
+    "short": "ActionDetail",
+    "group": "Types",
+    "concept": "type.actiondetail",
+    "signature": "type ActionDetail =\n  | { name: Exclude<ActionName, \"custom\" | \"set_value\" | \"set_selection\"> }\n    | { name: \"custom\"; customId: number }\n    | { name: \"set_value\"; value?: string; num?: number }\n  | { name: \"set_selection\"; selection: Selection }",
+    "summary": "What to do to an element, as part of an [`Action`](action.md).",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L241"
+  },
+  {
+    "slug": "actionname",
+    "name": "ActionName",
+    "short": "ActionName",
+    "group": "Types",
+    "concept": "type.actionname",
+    "signature": "type ActionName =\n  | \"click\"\n  | \"focus\"\n  | \"expand\"\n  | \"collapse\"\n  | \"increment\"\n  | \"decrement\"\n  | \"scroll_into_view\"\n  | \"scroll_up\"\n  | \"scroll_down\"\n  | \"show_context_menu\"\n  | \"dismiss\"\n  | \"custom\"\n  | \"set_value\"\n  | \"set_selection\"",
+    "summary": "Something that can be done to an element (§9.1).",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L78"
+  },
+  {
+    "slug": "bounds",
+    "name": "Bounds",
+    "short": "Bounds",
+    "group": "Types",
+    "concept": "type.bounds",
+    "signature": "interface Bounds {\n  readonly col: number\n  readonly row: number\n  readonly cols: number\n  readonly rows: number\n}",
+    "summary": "A rectangle of cells, relative to the program's region: the whole screen for a fullscreen program.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L119"
+  },
+  {
+    "slug": "customaction",
+    "name": "CustomAction",
+    "short": "CustomAction",
+    "group": "Types",
+    "concept": "type.customaction",
+    "signature": "interface CustomAction {\n  id: number\n  label: string\n}",
+    "summary": "An action of the program's own (§9.2). `id` is 1 to 65535.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L104"
+  },
+  {
+    "slug": "element",
+    "name": "Element",
+    "short": "Element",
+    "group": "Types",
+    "concept": "type.element",
+    "signature": "interface Element {\n    key?: string\n  role: Role\n  label?: string\n  value?: string\n  description?: string\n  placeholder?: string\n  lang?: string\n    actions?: readonly Exclude<ActionName, \"custom\">[]\n  customActions?: readonly CustomAction[]\n    onAction?: (action: Action) => void\n    selected?: boolean\n    checked?: boolean | \"mixed\"\n  expanded?: boolean\n  pressed?: boolean\n    hasPopup?: Popup\n  busy?: boolean\n    disabled?: boolean\n    required?: boolean\n  invalid?: boolean\n    secret?: boolean\n    protected?: never\n  multiline?: boolean\n  multiselectable?: boolean\n  readonly?: boolean\n  num?: number\n  min?: number\n  max?: number\n  step?: number\n    pos?: number\n  size?: number\n  level?: number\n  rows?: number\n  cols?: number\n    row?: number\n  col?: number\n  live?: Live\n  selection?: Selection\n  bounds?: Bounds\n    labelledBy?: readonly string[]\n  describedBy?: readonly string[]\n  controls?: readonly string[]\n  activeDescendant?: string\n  children?: readonly Element[]\n}",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L127"
+  },
+  {
+    "slug": "live",
+    "name": "Live",
+    "short": "Live",
+    "group": "Types",
+    "concept": "type.live",
+    "signature": "type Live = \"off\" | \"polite\" | \"assertive\"",
+    "summary": "How changes to an element are announced (§7.4).",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L98"
+  },
+  {
+    "slug": "popup",
+    "name": "Popup",
+    "short": "Popup",
+    "group": "Types",
+    "concept": "type.popup",
+    "signature": "type Popup = \"menu\" | \"listbox\" | \"tree\" | \"grid\" | \"dialog\"",
+    "summary": "What an element opens (§7.3).",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L95"
+  },
+  {
+    "slug": "presentation",
+    "name": "Presentation",
+    "short": "Presentation",
+    "group": "Types",
+    "concept": "type.presentation",
+    "signature": "type Presentation = \"replace\" | \"supplement\"",
+    "summary": "Whether a tree stands in for the terminal's text or adds to it (§11.3).",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L222"
+  },
+  {
+    "slug": "priority",
+    "name": "Priority",
+    "short": "Priority",
+    "group": "Types",
+    "concept": "type.priority",
+    "signature": "type Priority = \"polite\" | \"assertive\"",
+    "summary": "How soon an announcement is spoken: once the screen reader has finished speaking, or right away.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L101"
+  },
+  {
+    "slug": "region",
+    "name": "Region",
+    "short": "Region",
+    "group": "Types",
+    "concept": "type.region",
+    "signature": "interface Region {\n  rows: number\n    cursor?: number\n}",
+    "summary": "The part of the screen an inline program draws in (§7.5).",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L215"
+  },
+  {
+    "slug": "role",
+    "name": "Role",
+    "short": "Role",
+    "group": "Types",
+    "concept": "type.role",
+    "signature": "type Role =\n  | \"generic\"\n  | \"group\"\n  | \"region\"\n  | \"heading\"\n  | \"paragraph\"\n  | \"text\"\n  | \"separator\"\n  | \"toolbar\"\n  | \"document\"\n  | \"log\"\n  | \"status\"\n  | \"alert\"\n  | \"timer\"\n  | \"figure\"\n  | \"image\"\n  | \"note\"\n  | \"code\"\n  | \"terminal\"\n  | \"button\"\n  | \"link\"\n  | \"checkbox\"\n  | \"radio\"\n  | \"radiogroup\"\n  | \"switch\"\n  | \"textbox\"\n  | \"searchbox\"\n  | \"combobox\"\n  | \"slider\"\n  | \"spinbutton\"\n  | \"progressbar\"\n  | \"meter\"\n  | \"scrollbar\"\n  | \"list\"\n  | \"listitem\"\n  | \"listbox\"\n  | \"option\"\n  | \"menu\"\n  | \"menubar\"\n  | \"menuitem\"\n  | \"menuitemcheckbox\"\n  | \"menuitemradio\"\n  | \"tablist\"\n  | \"tab\"\n  | \"tabpanel\"\n  | \"tree\"\n  | \"treeitem\"\n  | \"table\"\n  | \"grid\"\n  | \"row\"\n  | \"rowgroup\"\n  | \"cell\"\n  | \"gridcell\"\n  | \"columnheader\"\n  | \"rowheader\"\n  | \"dialog\"\n  | \"alertdialog\"\n  | \"tooltip\"",
+    "summary": "What an element is.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L2"
+  },
+  {
+    "slug": "selection",
+    "name": "Selection",
+    "short": "Selection",
+    "group": "Types",
+    "concept": "type.selection",
+    "signature": "interface Selection {\n  anchor: number\n  focus: number\n}",
+    "summary": "A caret, when both ends are equal, or a selection, in code points into `value`.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L110"
+  },
+  {
+    "slug": "tree",
+    "name": "Tree",
+    "short": "Tree",
+    "group": "Types",
+    "concept": "type.tree",
+    "signature": "interface Tree {\n  root: Element\n    focus?: string\n    presentation?: Presentation\n    region?: Region\n}",
+    "summary": "A program's whole interface, as it is on screen now.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/element.ts#L225"
+  },
+  {
+    "slug": "format",
+    "name": "format",
+    "short": "format",
+    "group": "Functions",
+    "concept": "format",
+    "signature": "function format(tree: Tree): string",
+    "summary": "Writes a tree out as it would be sent, for a test to compare, one element to a line, without a terminal (§11.5).",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/format.ts#L12"
+  },
+  {
+    "slug": "connectlist",
+    "name": "connectList",
+    "short": "connectList",
+    "group": "Functions",
+    "concept": "connect-list",
+    "signature": "function connectList(field: Element, list: Element | undefined, state: ListState): string | undefined",
+    "summary": "Connects a text field to the list that it filters, such as a command palette's search field and its results, and says where the focus belongs.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/list.ts#L20"
+  },
+  {
+    "slug": "liststate",
+    "name": "ListState",
+    "short": "ListState",
+    "group": "Types",
+    "concept": "type.liststate",
+    "signature": "interface ListState {\n    current?: string\n    atItem: boolean\n}",
+    "summary": "Which item of a list is current, and whether the person went to it, for [`connectList`](connectlist.md).",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/list.ts#L3"
+  },
+  {
+    "slug": "codepointoffset",
+    "name": "codePointOffset",
+    "short": "codePointOffset",
+    "group": "Functions",
+    "concept": "code-point-offset",
+    "signature": "function codePointOffset(text: string, index: number): number",
+    "summary": "Converts an index into a JavaScript string to the code points that selections are counted in (§7.8).",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/node.ts#L243"
+  },
+  {
+    "slug": "stringindex",
+    "name": "stringIndex",
+    "short": "stringIndex",
+    "group": "Functions",
+    "concept": "string-index",
+    "signature": "function stringIndex(text: string, offset: number): number",
+    "summary": "Converts an offset in code points to an index into a JavaScript string.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/node.ts#L250"
+  },
+  {
+    "slug": "treeerror",
+    "name": "TreeError",
+    "short": "TreeError",
+    "group": "Types",
+    "concept": "type.error",
+    "signature": "class TreeError extends Error",
+    "summary": "Why a tree couldn't be sent.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/node.ts#L23"
+  },
+  {
+    "slug": "treeerror-new",
+    "name": "new TreeError",
+    "short": "new TreeError",
+    "group": "Types",
+    "concept": "error.new",
+    "signature": "new TreeError(code: keyof typeof reasons)",
+    "summary": "Makes an error of your own.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/node.ts#L27"
+  },
+  {
+    "slug": "caret",
+    "name": "caret",
+    "short": "caret",
+    "group": "Functions",
+    "concept": "caret",
+    "signature": "function caret(text: string, index: number): Selection",
+    "summary": "Describes a caret in an element's text, with nothing selected.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/text.ts#L54"
+  },
+  {
+    "slug": "oneline",
+    "name": "oneLine",
+    "short": "oneLine",
+    "group": "Functions",
+    "concept": "one-line",
+    "signature": "function oneLine(text: string): string",
+    "summary": "Makes text fit for a label: one line, with only the words in it.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/text.ts#L13"
+  },
+  {
+    "slug": "splittext",
+    "name": "splitText",
+    "short": "splitText",
+    "group": "Functions",
+    "concept": "split-text",
+    "signature": "function splitText(text: string): string[]",
+    "summary": "Splits long text into parts that each fit into one label or one announcement.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/text.ts#L28"
+  },
+  {
+    "slug": "testnode",
+    "name": "TestNode",
+    "short": "TestNode",
+    "group": "Testing",
+    "concept": "type.testnode",
+    "signature": "interface TestNode extends Omit<\n  Element,\n  \"key\" | \"protected\" | \"onAction\" | \"children\" | \"labelledBy\" | \"describedBy\" | \"controls\" | \"activeDescendant\"\n> {\n  id: number\n  labelledBy?: readonly number[]\n  describedBy?: readonly number[]\n  controls?: readonly number[]\n  activeDescendant?: number\n  children: readonly TestNode[]\n}",
+    "summary": "An element in the tree that [`TestTerminal`](testterminal.md) keeps.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L6"
+  },
+  {
+    "slug": "testterminaloptions",
+    "name": "TestTerminalOptions",
+    "short": "TestTerminalOptions",
+    "group": "Testing",
+    "concept": "type.testterminaloptions",
+    "signature": "interface TestTerminalOptions {\n    send: (data: string) => void\n    supported?: boolean\n    demand?: boolean\n}",
+    "summary": "What [`new TestTerminal`](testterminal-new.md) needs to know.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L18"
+  },
+  {
+    "slug": "testannouncement",
+    "name": "TestAnnouncement",
+    "short": "TestAnnouncement",
+    "group": "Testing",
+    "concept": "type.testannouncement",
+    "signature": "interface TestAnnouncement {\n  text: string\n  priority: Priority\n}",
+    "summary": "Something that your program had read out without showing it on screen, with [`Client.announce`](client-announce.md). [`TestTerminal`](testterminal.md) keeps them in `announcements`.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L27"
+  },
+  {
+    "slug": "testterminal",
+    "name": "TestTerminal",
+    "short": "TestTerminal",
+    "group": "Testing",
+    "concept": "type.testterminal",
+    "signature": "class TestTerminal",
+    "summary": "A pretend terminal with a screen reader attached, for testing your program from its output and input alone.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L67"
+  },
+  {
+    "slug": "testterminal-new",
+    "name": "new TestTerminal",
+    "short": "new TestTerminal",
+    "group": "Testing",
+    "concept": "testterminal.new",
+    "signature": "new TestTerminal(options: TestTerminalOptions)",
+    "summary": "Makes a pretend terminal.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L88"
+  },
+  {
+    "slug": "testterminal-write",
+    "name": "TestTerminal.write",
+    "short": "TestTerminal.write",
+    "group": "Testing",
+    "concept": "testterminal.write",
+    "signature": "write(output: string | Uint8Array): void",
+    "summary": "Takes the program's output, which can be split anywhere.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L94"
+  },
+  {
+    "slug": "testterminal-root",
+    "name": "TestTerminal.root",
+    "short": "TestTerminal.root",
+    "group": "Testing",
+    "concept": "testterminal.root",
+    "signature": "get root(): TestNode | undefined",
+    "summary": "The tree the program has sent, or undefined if it has sent none, or taken it back.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L187"
+  },
+  {
+    "slug": "testterminal-focused",
+    "name": "TestTerminal.focused",
+    "short": "TestTerminal.focused",
+    "group": "Testing",
+    "concept": "testterminal.focused",
+    "signature": "get focused(): TestNode | undefined",
+    "summary": "The element the user's attention is on.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L192"
+  },
+  {
+    "slug": "testterminal-active",
+    "name": "TestTerminal.active",
+    "short": "TestTerminal.active",
+    "group": "Testing",
+    "concept": "testterminal.active",
+    "signature": "get active(): TestNode | undefined",
+    "summary": "The current item of a focused element that keeps the focus itself, such as a field that filters a list.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L197"
+  },
+  {
+    "slug": "testterminal-region",
+    "name": "TestTerminal.region",
+    "short": "TestTerminal.region",
+    "group": "Testing",
+    "concept": "testterminal.region",
+    "signature": "get region(): Region | undefined",
+    "summary": "The part of the screen an inline program draws in.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L202"
+  },
+  {
+    "slug": "testterminal-presentation",
+    "name": "TestTerminal.presentation",
+    "short": "TestTerminal.presentation",
+    "group": "Testing",
+    "concept": "testterminal.presentation",
+    "signature": "get presentation(): Presentation",
+    "summary": "Whether the tree takes the place of the screen's text, which is what most programs want, or is there beside it.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L206"
+  },
+  {
+    "slug": "testterminal-findall",
+    "name": "TestTerminal.findAll",
+    "short": "TestTerminal.findAll",
+    "group": "Testing",
+    "concept": "testterminal.findall",
+    "signature": "findAll(role: Element[\"role\"], label?: string): TestNode[]",
+    "summary": "The elements with a role, and with a label if there is one, in reading order.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L211"
+  },
+  {
+    "slug": "testterminal-find",
+    "name": "TestTerminal.find",
+    "short": "TestTerminal.find",
+    "group": "Testing",
+    "concept": "testterminal.find",
+    "signature": "find(role: Element[\"role\"], label?: string): TestNode",
+    "summary": "The first element with a role, and with a label if there is one.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L217"
+  },
+  {
+    "slug": "testterminal-format",
+    "name": "TestTerminal.format",
+    "short": "TestTerminal.format",
+    "group": "Testing",
+    "concept": "testterminal.format",
+    "signature": "format(): string",
+    "summary": "The tree as text, one element to a line, as the library's [`format`](format.md) writes it.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L225"
+  },
+  {
+    "slug": "testterminal-act",
+    "name": "TestTerminal.act",
+    "short": "TestTerminal.act",
+    "group": "Testing",
+    "concept": "testterminal.act",
+    "signature": "act(node: TestNode, name: Exclude<ActionName, \"custom\" | \"set_value\" | \"set_selection\">): void",
+    "summary": "Does something to an element, as a screen reader would.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L236"
+  },
+  {
+    "slug": "testterminal-actcustom",
+    "name": "TestTerminal.actCustom",
+    "short": "TestTerminal.actCustom",
+    "group": "Testing",
+    "concept": "testterminal.actcustom",
+    "signature": "actCustom(node: TestNode, id: number): void",
+    "summary": "Does one of the program's own actions, by its id.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L242"
+  },
+  {
+    "slug": "testterminal-setvalue",
+    "name": "TestTerminal.setValue",
+    "short": "TestTerminal.setValue",
+    "group": "Testing",
+    "concept": "testterminal.setvalue",
+    "signature": "setValue(node: TestNode, value: string | number): void",
+    "summary": "Sets a text field's value, or a slider's number.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L249"
+  },
+  {
+    "slug": "testterminal-setselection",
+    "name": "TestTerminal.setSelection",
+    "short": "TestTerminal.setSelection",
+    "group": "Testing",
+    "concept": "testterminal.setselection",
+    "signature": "setSelection(node: TestNode, anchor: number, focus = anchor): void",
+    "summary": "Moves the caret, or selects text.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L255"
+  },
+  {
+    "slug": "testterminal-demand",
+    "name": "TestTerminal.demand",
+    "short": "TestTerminal.demand",
+    "group": "Testing",
+    "concept": "testterminal.demand",
+    "signature": "demand(): void",
+    "summary": "A screen reader starts reading trees.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L280"
+  },
+  {
+    "slug": "testterminal-idle",
+    "name": "TestTerminal.idle",
+    "short": "TestTerminal.idle",
+    "group": "Testing",
+    "concept": "testterminal.idle",
+    "signature": "idle(): void",
+    "summary": "The last screen reader stops reading trees.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/testing.ts#L286"
+  },
+  {
+    "slug": "drainsync",
+    "name": "drainSync",
+    "short": "drainSync",
+    "group": "Functions",
+    "concept": "drain-sync",
+    "signature": "function drainSync(client: Client, timeout = 1000): boolean",
+    "summary": "Waits for the terminal's last messages in a program that exits at once, such as with `process.exit()`.",
+    "source": "https://github.com/osc508/typescript/blob/v0.5.0/src/exit.ts#L22"
+  }
+]

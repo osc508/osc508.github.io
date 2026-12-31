@@ -1,0 +1,412 @@
+[
+  {
+    "slug": "client",
+    "name": "Client",
+    "short": "Client",
+    "group": "Client",
+    "concept": "type.client",
+    "signature": "public sealed class Client : IDisposable",
+    "summary": "Your program's connection to the terminal for OSC 508.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L13"
+  },
+  {
+    "slug": "client-new",
+    "name": "new Client",
+    "short": "new Client",
+    "group": "Client",
+    "concept": "new",
+    "signature": "new Client(string name, Action<string> write)",
+    "summary": "Makes a client.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L13"
+  },
+  {
+    "slug": "client-supported",
+    "name": "Client.Supported",
+    "short": "Supported",
+    "group": "Client",
+    "concept": "supported",
+    "signature": "public bool? Supported { get; }",
+    "summary": "Says whether the terminal supports OSC 508.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L64"
+  },
+  {
+    "slug": "client-wanted",
+    "name": "Client.Wanted",
+    "short": "Wanted",
+    "group": "Client",
+    "concept": "wanted",
+    "signature": "public bool Wanted { get; }",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L74"
+  },
+  {
+    "slug": "client-drained",
+    "name": "Client.Drained",
+    "short": "Drained",
+    "group": "Client",
+    "concept": "drained",
+    "signature": "public bool Drained { get; }",
+    "summary": "Says whether the terminal has answered everything that the client asked it.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L78"
+  },
+  {
+    "slug": "client-start",
+    "name": "Client.Start",
+    "short": "Start",
+    "group": "Client",
+    "concept": "start",
+    "signature": "public void Start()",
+    "summary": "Asks the terminal whether it supports OSC 508.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L89"
+  },
+  {
+    "slug": "client-feed",
+    "name": "Client.Feed",
+    "short": "Feed",
+    "group": "Client",
+    "concept": "feed",
+    "signature": "public bool Feed(string input)\npublic bool Feed(ReadOnlySpan<byte> input)",
+    "summary": "Looks for the terminal's messages in your program's input.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L104"
+  },
+  {
+    "slug": "client-publish",
+    "name": "Client.Publish",
+    "short": "Publish",
+    "group": "Client",
+    "concept": "publish",
+    "signature": "public TreeError? Publish(Tree tree)",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L216"
+  },
+  {
+    "slug": "client-clear",
+    "name": "Client.Clear",
+    "short": "Clear",
+    "group": "Client",
+    "concept": "clear",
+    "signature": "public void Clear()",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L259"
+  },
+  {
+    "slug": "client-announce",
+    "name": "Client.Announce",
+    "short": "Announce",
+    "group": "Client",
+    "concept": "announce",
+    "signature": "public void Announce(string text, Priority priority = Priority.Polite)",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L276"
+  },
+  {
+    "slug": "client-suspend",
+    "name": "Client.Suspend",
+    "short": "Suspend",
+    "group": "Client",
+    "concept": "suspend",
+    "signature": "public bool Suspend(TimeSpan? timeout = null)",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L299"
+  },
+  {
+    "slug": "client-resume",
+    "name": "Client.Resume",
+    "short": "Resume",
+    "group": "Client",
+    "concept": "resume",
+    "signature": "public void Resume()",
+    "summary": "Starts the session again after [`Client.Suspend`](client-suspend.md).",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L311"
+  },
+  {
+    "slug": "client-close",
+    "name": "Client.Close",
+    "short": "Close",
+    "group": "Client",
+    "concept": "close",
+    "signature": "public bool Close(TimeSpan? timeout = null)",
+    "summary": "Ends the session for good.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L326"
+  },
+  {
+    "slug": "client-dispose",
+    "name": "Client.Dispose",
+    "short": "Dispose",
+    "group": "Client",
+    "concept": "dispose",
+    "signature": "public void Dispose()",
+    "summary": "Does the same as [`Client.Close`](client-close.md), unless the session is closed already.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Client.cs#L338"
+  },
+  {
+    "slug": "role",
+    "name": "Role",
+    "short": "Role",
+    "group": "Types",
+    "concept": "type.role",
+    "signature": "public enum Role\n{\n    Generic,\n    Group,\n    Region,\n    Heading,\n    Paragraph,\n    Text,\n    Separator,\n    Toolbar,\n    Document,\n    Log,\n    Status,\n    Alert,\n    Timer,\n    Figure,\n    Image,\n    Note,\n    Code,\n    Terminal,\n    Button,\n    Link,\n    Checkbox,\n    Radio,\n    RadioGroup,\n    Switch,\n    Textbox,\n    Searchbox,\n    Combobox,\n    Slider,\n    SpinButton,\n    ProgressBar,\n    Meter,\n    Scrollbar,\n    List,\n    ListItem,\n    Listbox,\n    Option,\n    Menu,\n    MenuBar,\n    MenuItem,\n    MenuItemCheckbox,\n    MenuItemRadio,\n    TabList,\n    Tab,\n    TabPanel,\n    Tree,\n    TreeItem,\n    Table,\n    Grid,\n    Row,\n    RowGroup,\n    Cell,\n    GridCell,\n    ColumnHeader,\n    RowHeader,\n    Dialog,\n    AlertDialog,\n    Tooltip,\n}",
+    "summary": "What an element is.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L4"
+  },
+  {
+    "slug": "actionname",
+    "name": "ActionName",
+    "short": "ActionName",
+    "group": "Types",
+    "concept": "type.actionname",
+    "signature": "public enum ActionName\n{\n    Click,\n    Focus,\n    Expand,\n    Collapse,\n    Increment,\n    Decrement,\n    ScrollIntoView,\n    ScrollUp,\n    ScrollDown,\n    ShowContextMenu,\n    Dismiss,\n    Custom,\n    SetValue,\n    SetSelection,\n}",
+    "summary": "Something that can be done to an element (§9.1).",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L72"
+  },
+  {
+    "slug": "popup",
+    "name": "Popup",
+    "short": "Popup",
+    "group": "Types",
+    "concept": "type.popup",
+    "signature": "public enum Popup\n{\n    Menu,\n    Listbox,\n    Tree,\n    Grid,\n    Dialog,\n}",
+    "summary": "What an element opens (§7.3).",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L119"
+  },
+  {
+    "slug": "live",
+    "name": "Live",
+    "short": "Live",
+    "group": "Types",
+    "concept": "type.live",
+    "signature": "public enum Live\n{\n    Off,\n    Polite,\n    Assertive,\n}",
+    "summary": "How changes to an element are announced (§7.4).",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L138"
+  },
+  {
+    "slug": "priority",
+    "name": "Priority",
+    "short": "Priority",
+    "group": "Types",
+    "concept": "type.priority",
+    "signature": "public enum Priority\n{\n    Polite,\n    Assertive,\n}",
+    "summary": "How soon an announcement is spoken.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L151"
+  },
+  {
+    "slug": "presentation",
+    "name": "Presentation",
+    "short": "Presentation",
+    "group": "Types",
+    "concept": "type.presentation",
+    "signature": "public enum Presentation\n{\n    Replace,\n    Supplement,\n}",
+    "summary": "Whether a tree stands in for the terminal's text or adds to it (§11.3).",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L161"
+  },
+  {
+    "slug": "checked",
+    "name": "Checked",
+    "short": "Checked",
+    "group": "Types",
+    "concept": "type.checked",
+    "signature": "public readonly record struct Checked\n{\n    public static Checked False { get; }\n    public static Checked True { get; }\n    public static Checked Mixed { get; }\n}",
+    "summary": "Whether something is checked.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L172"
+  },
+  {
+    "slug": "checked-fromboolean",
+    "name": "Checked.FromBoolean",
+    "short": "Checked.FromBoolean",
+    "group": "Types",
+    "concept": "checked.fromboolean",
+    "signature": "public static Checked FromBoolean(bool value)",
+    "summary": "Converts a `bool`.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L201"
+  },
+  {
+    "slug": "customaction",
+    "name": "CustomAction",
+    "short": "CustomAction",
+    "group": "Types",
+    "concept": "type.customaction",
+    "signature": "public readonly record struct CustomAction(int Id, string Label)",
+    "summary": "An action of the program's own (§9.2).",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L215"
+  },
+  {
+    "slug": "selection",
+    "name": "Selection",
+    "short": "Selection",
+    "group": "Types",
+    "concept": "type.selection",
+    "signature": "public readonly record struct Selection(int Anchor, int Focus)",
+    "summary": "A caret, when both ends are equal, or a selection in an element's `Element.Value`.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L222"
+  },
+  {
+    "slug": "selection-fromindexes",
+    "name": "Selection.FromIndexes",
+    "short": "Selection.FromIndexes",
+    "group": "Types",
+    "concept": "code-point-offset",
+    "signature": "public static Selection FromIndexes(string value, int anchor, int focus)",
+    "summary": "Converts indexes into a .NET string.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L228"
+  },
+  {
+    "slug": "selection-caret",
+    "name": "Selection.Caret",
+    "short": "Selection.Caret",
+    "group": "Types",
+    "concept": "caret",
+    "signature": "public static Selection Caret(string value, int index)",
+    "summary": "Describes a caret in an element's text, with nothing selected.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L234"
+  },
+  {
+    "slug": "selection-toindexes",
+    "name": "Selection.ToIndexes",
+    "short": "Selection.ToIndexes",
+    "group": "Types",
+    "concept": "string-index",
+    "signature": "public (int Anchor, int Focus) ToIndexes(string value)",
+    "summary": "Converts to indexes into a .NET string.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L238"
+  },
+  {
+    "slug": "bounds",
+    "name": "Bounds",
+    "short": "Bounds",
+    "group": "Types",
+    "concept": "type.bounds",
+    "signature": "public readonly record struct Bounds(int Col, int Row, int Cols, int Rows)",
+    "summary": "A rectangle of cells, relative to the program's region: the whole screen for a fullscreen program.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L248"
+  },
+  {
+    "slug": "bounds-clip",
+    "name": "Bounds.Clip",
+    "short": "Bounds.Clip",
+    "group": "Types",
+    "concept": "clip-bounds",
+    "signature": "public Bounds? Clip(Bounds to)",
+    "summary": "Cuts an element's bounds to a rectangle, such as the screen or the pane that it's in.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L255"
+  },
+  {
+    "slug": "bounds-union",
+    "name": "Bounds.Union",
+    "short": "Bounds.Union",
+    "group": "Types",
+    "concept": "union-bounds",
+    "signature": "public Bounds Union(Bounds other)",
+    "summary": "Joins two rectangles into the smallest one that has both inside it, such as for a label and the field next to it.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L266"
+  },
+  {
+    "slug": "element",
+    "name": "Element",
+    "short": "Element",
+    "group": "Types",
+    "concept": "type.element",
+    "signature": "public sealed class Element(Role role, string? key = null)\n{\n    public Role Role { get; set; }\n    public string? Key { get; set; }\n    public string? Label { get; set; }\n    public string? Value { get; set; }\n    public string? Description { get; set; }\n    public string? Placeholder { get; set; }\n    public string? Lang { get; set; }\n    public IReadOnlyList<ActionName> Actions { get; set; }\n    public IReadOnlyList<CustomAction> CustomActions { get; set; }\n    public bool? Selected { get; set; }\n    public Checked? Checked { get; set; }\n    public bool? Expanded { get; set; }\n    public bool? Pressed { get; set; }\n    public Popup? HasPopup { get; set; }\n    public bool Busy { get; set; }\n    public bool Disabled { get; set; }\n    public bool Required { get; set; }\n    public bool Invalid { get; set; }\n    public bool Secret { get; set; }\n    public bool Multiline { get; set; }\n    public bool Multiselectable { get; set; }\n    public bool ReadOnly { get; set; }\n    public double? Num { get; set; }\n    public double? Min { get; set; }\n    public double? Max { get; set; }\n    public double? Step { get; set; }\n    public int? Pos { get; set; }\n    public int? Size { get; set; }\n    public int? Level { get; set; }\n    public int? Rows { get; set; }\n    public int? Cols { get; set; }\n    public int? Row { get; set; }\n    public int? Col { get; set; }\n    public Live? Live { get; set; }\n    public Selection? Selection { get; set; }\n    public Bounds? Bounds { get; set; }\n    public IReadOnlyList<string> LabelledBy { get; set; }\n    public IReadOnlyList<string> DescribedBy { get; set; }\n    public IReadOnlyList<string> Controls { get; set; }\n    public string? ActiveDescendant { get; set; }\n    public IReadOnlyList<Element> Children { get; set; }\n}",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L282"
+  },
+  {
+    "slug": "element-connectlist",
+    "name": "Element.ConnectList",
+    "short": "Element.ConnectList",
+    "group": "Types",
+    "concept": "connect-list",
+    "signature": "public string? ConnectList(Element? list, string? current, bool atItem)",
+    "summary": "Connects a text field to the list that it filters, such as a command palette's search field and its results, and says where the focus belongs.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L436"
+  },
+  {
+    "slug": "region",
+    "name": "Region",
+    "short": "Region",
+    "group": "Types",
+    "concept": "type.region",
+    "signature": "public readonly record struct Region(int Rows, int? Cursor = null)",
+    "summary": "The part of the screen an inline program draws in (§7.5).",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L453"
+  },
+  {
+    "slug": "tree",
+    "name": "Tree",
+    "short": "Tree",
+    "group": "Types",
+    "concept": "type.tree",
+    "signature": "public sealed class Tree(Element root)\n{\n    public Element Root { get; set; }\n    public string? Focus { get; set; }\n    public Presentation Presentation { get; set; }\n    public Region? Region { get; set; }\n}",
+    "summary": "A program's whole interface, as it is on screen now.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L457"
+  },
+  {
+    "slug": "tree-format",
+    "name": "Tree.Format",
+    "short": "Tree.Format",
+    "group": "Types",
+    "concept": "format",
+    "signature": "public string Format()",
+    "summary": "Writes the tree out as it would be sent, for a test to compare, one element to a line, without a terminal (§11.5).",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L480"
+  },
+  {
+    "slug": "actionrequest",
+    "name": "ActionRequest",
+    "short": "ActionRequest",
+    "group": "Types",
+    "concept": "type.action",
+    "signature": "public sealed record ActionRequest(string Key, ActionName Name)\n{\n    public int? CustomId { get; init; }\n    public string? Value { get; init; }\n    public double? Num { get; init; }\n    public Selection? Selection { get; init; }\n}",
+    "summary": "Something a consumer asked the program to do.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/Element.cs#L486"
+  },
+  {
+    "slug": "labeltext",
+    "name": "LabelText",
+    "short": "LabelText",
+    "group": "Types",
+    "concept": "type.labeltext",
+    "signature": "public static class LabelText",
+    "summary": "Gets text that a program shows ready for a label or an announcement.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/LabelText.cs#L7"
+  },
+  {
+    "slug": "labeltext-oneline",
+    "name": "LabelText.OneLine",
+    "short": "LabelText.OneLine",
+    "group": "Types",
+    "concept": "one-line",
+    "signature": "public static string OneLine(string text)",
+    "summary": "Makes text fit for a label: one line, with only the words in it.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/LabelText.cs#L17"
+  },
+  {
+    "slug": "labeltext-split",
+    "name": "LabelText.Split",
+    "short": "LabelText.Split",
+    "group": "Types",
+    "concept": "split-text",
+    "signature": "public static IReadOnlyList<string> Split(string text)",
+    "summary": "Splits long text into parts that each fit into one label or one announcement.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/LabelText.cs#L41"
+  },
+  {
+    "slug": "treeerrorcode",
+    "name": "TreeErrorCode",
+    "short": "TreeErrorCode",
+    "group": "Types",
+    "concept": "type.treeerrorcode",
+    "signature": "public enum TreeErrorCode\n{\n    TooDeep,\n    TooManyChildren,\n    TooManyNodes,\n    TooLarge,\n}",
+    "summary": "What's wrong with a tree that can't be sent.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/TreeError.cs#L4"
+  },
+  {
+    "slug": "treeerror",
+    "name": "TreeError",
+    "short": "TreeError",
+    "group": "Types",
+    "concept": "type.error",
+    "signature": "public sealed record TreeError(TreeErrorCode Code)\n{\n    public string Message { get; }\n}",
+    "summary": "Why a tree couldn't be sent.",
+    "source": "https://github.com/osc508/dotnet/blob/v0.5.0/src/Osc508/TreeError.cs#L22"
+  }
+]

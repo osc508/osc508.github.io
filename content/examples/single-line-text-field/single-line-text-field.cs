@@ -1,4 +1,4 @@
-#:package Osc508@0.4.1
+#:package Osc508@0.5.0
 
 using Osc508;
 
