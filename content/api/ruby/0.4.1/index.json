@@ -1,0 +1,312 @@
+[
+  {
+    "slug": "key",
+    "name": "key",
+    "short": "key",
+    "group": "Types",
+    "concept": "type.key",
+    "signature": "type key = String | Symbol",
+    "summary": "Names an element.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/sig/osc508.rbs#L6"
+  },
+  {
+    "slug": "role",
+    "name": "role",
+    "short": "role",
+    "group": "Types",
+    "concept": "type.role",
+    "signature": "type role = :generic | :group | :region | :heading | :paragraph | :text | :separator | :toolbar\n          | :document | :log | :status | :alert | :timer | :figure | :image | :note | :code | :terminal\n          | :button | :link | :checkbox | :radio | :radiogroup | :switch | :textbox | :searchbox\n          | :combobox | :slider | :spinbutton | :progressbar | :meter | :scrollbar\n          | :list | :listitem | :listbox | :option | :menu | :menubar | :menuitem | :menuitemcheckbox\n          | :menuitemradio | :tablist | :tab | :tabpanel | :tree | :treeitem | :table | :grid | :row\n          | :rowgroup | :cell | :gridcell | :columnheader | :rowheader\n          | :dialog | :alertdialog | :tooltip",
+    "summary": "What an element is.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/sig/osc508.rbs#L9"
+  },
+  {
+    "slug": "action_name",
+    "name": "action_name",
+    "short": "action_name",
+    "group": "Types",
+    "concept": "type.actionname",
+    "signature": "type action_name = :click | :focus | :expand | :collapse | :increment | :decrement | :scroll_into_view\n                 | :scroll_up | :scroll_down | :show_context_menu | :dismiss | :custom\n                 | :set_value | :set_selection",
+    "summary": "Something that can be done to an element (§9.1).",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/sig/osc508.rbs#L19"
+  },
+  {
+    "slug": "live",
+    "name": "live",
+    "short": "live",
+    "group": "Types",
+    "concept": "type.live",
+    "signature": "type live = :off | :polite | :assertive",
+    "summary": "How changes to an element are announced (§7.4).",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/sig/osc508.rbs#L24"
+  },
+  {
+    "slug": "priority",
+    "name": "priority",
+    "short": "priority",
+    "group": "Types",
+    "concept": "type.priority",
+    "signature": "type priority = :polite | :assertive",
+    "summary": "How soon an announcement is spoken: once the screen reader has finished speaking, or right away.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/sig/osc508.rbs#L27"
+  },
+  {
+    "slug": "presentation",
+    "name": "presentation",
+    "short": "presentation",
+    "group": "Types",
+    "concept": "type.presentation",
+    "signature": "type presentation = :replace | :supplement",
+    "summary": "Whether a tree stands in for the terminal's text or adds to it (§11.3).",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/sig/osc508.rbs#L30"
+  },
+  {
+    "slug": "tree_error_code",
+    "name": "tree_error_code",
+    "short": "tree_error_code",
+    "group": "Types",
+    "concept": "type.treeerrorcode",
+    "signature": "type tree_error_code = :too_deep | :too_many_children | :too_many_nodes | :too_large",
+    "summary": "Why a tree can't be sent.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/sig/osc508.rbs#L33"
+  },
+  {
+    "slug": "osc508-format",
+    "name": "OSC508.format",
+    "short": "OSC508.format",
+    "group": "Functions",
+    "concept": "format",
+    "signature": "def self.format: (Tree tree) -> String",
+    "summary": "Writes a tree out as it would be sent, for a test to compare, one element to a line, without a terminal (§11.5).",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508.rb#L24"
+  },
+  {
+    "slug": "customaction",
+    "name": "CustomAction",
+    "short": "CustomAction",
+    "group": "Types",
+    "concept": "type.customaction",
+    "signature": "class OSC508::CustomAction < Data\n  def self.new: (Integer id, String label) -> instance\n              | (id: Integer, label: String) -> instance\nend",
+    "summary": "An action of the program's own (§9.2).",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/element.rb#L5"
+  },
+  {
+    "slug": "selection",
+    "name": "Selection",
+    "short": "Selection",
+    "group": "Types",
+    "concept": "type.selection",
+    "signature": "class OSC508::Selection < Data\n  def self.new: (Integer anchor, Integer focus) -> instance\n              | (anchor: Integer, focus: Integer) -> instance\nend",
+    "summary": "A caret, when both ends are equal, or a selection, as indexes into an element's `value`.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/element.rb#L9"
+  },
+  {
+    "slug": "bounds",
+    "name": "Bounds",
+    "short": "Bounds",
+    "group": "Types",
+    "concept": "type.bounds",
+    "signature": "class OSC508::Bounds < Data\n  def self.new: (Integer col, Integer row, Integer cols, Integer rows) -> instance\n              | (col: Integer, row: Integer, cols: Integer, rows: Integer) -> instance\nend",
+    "summary": "A rectangle of cells, relative to the program's region: the whole screen for a fullscreen program.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/element.rb#L14"
+  },
+  {
+    "slug": "bounds-clip",
+    "name": "Bounds#clip",
+    "short": "Bounds#clip",
+    "group": "Types",
+    "concept": "clip-bounds",
+    "signature": "def clip: (Bounds to) -> Bounds?",
+    "summary": "Cuts an element's bounds to a rectangle, such as the screen or the pane that it's in.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/element.rb#L17"
+  },
+  {
+    "slug": "bounds-union",
+    "name": "Bounds#union",
+    "short": "Bounds#union",
+    "group": "Types",
+    "concept": "union-bounds",
+    "signature": "def union: (Bounds other) -> Bounds",
+    "summary": "Joins two rectangles into the smallest one that has both inside it, such as for a label and the field next to it.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/element.rb#L27"
+  },
+  {
+    "slug": "region",
+    "name": "Region",
+    "short": "Region",
+    "group": "Types",
+    "concept": "type.region",
+    "signature": "class OSC508::Region < Data\n  def self.new: (Integer rows, ?Integer? cursor) -> instance\n              | (rows: Integer, ?cursor: Integer?) -> instance\nend",
+    "summary": "The part of the screen an inline program draws in (§7.5). `cursor` is the region's row the cursor is on after a frame, from 0.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/element.rb#L41"
+  },
+  {
+    "slug": "element",
+    "name": "Element",
+    "short": "Element",
+    "group": "Types",
+    "concept": "type.element",
+    "signature": "class OSC508::Element < Data\n  def self.new: (\n    role role,\n    ?key: key?,\n    ?label: String?,\n    ?value: String?,\n    ?description: String?,\n    ?placeholder: String?,\n    ?lang: String?,\n    ?actions: Array[action_name],\n    ?custom_actions: Array[CustomAction],\n    ?selected: bool?,\n    ?checked: bool | :mixed | nil,\n    ?expanded: bool?,\n    ?pressed: bool?,\n    ?busy: bool,\n    ?disabled: bool,\n    ?hidden: bool,\n    ?required: bool,\n    ?invalid: bool,\n    ?secret: bool,\n    ?multiline: bool,\n    ?multiselectable: bool,\n    ?readonly: bool,\n    ?num: Numeric?,\n    ?min: Numeric?,\n    ?max: Numeric?,\n    ?step: Numeric?,\n    ?pos: Integer?,\n    ?size: Integer?,\n    ?level: Integer?,\n    ?rows: Integer?,\n    ?cols: Integer?,\n    ?row: Integer?,\n    ?col: Integer?,\n    ?live: live?,\n    ?selection: Selection?,\n    ?bounds: Bounds?,\n    ?labelled_by: Array[key],\n    ?described_by: Array[key],\n    ?controls: Array[key],\n    ?active_descendant: key?,\n    ?children: Array[Element]\n  ) -> instance\nend",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/element.rb#L83"
+  },
+  {
+    "slug": "tree",
+    "name": "Tree",
+    "short": "Tree",
+    "group": "Types",
+    "concept": "type.tree",
+    "signature": "class OSC508::Tree < Data\n  def self.new: (\n    Element root,\n    ?focus: key?,\n    ?presentation: presentation,\n    ?region: Region?\n  ) -> instance\nend",
+    "summary": "A program's whole interface, as it is on screen now.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/element.rb#L126"
+  },
+  {
+    "slug": "action",
+    "name": "Action",
+    "short": "Action",
+    "group": "Types",
+    "concept": "type.action",
+    "signature": "class OSC508::Action < Data\n  def self.new: (\n    key: key,\n    name: action_name,\n    ?custom_id: Integer?,\n    ?value: String?,\n    ?num: (Integer | Float)?,\n    ?selection: Selection?\n  ) -> instance\nend",
+    "summary": "Something a consumer, such as a screen reader, asked the program to do.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/element.rb#L151"
+  },
+  {
+    "slug": "treeerror",
+    "name": "TreeError",
+    "short": "TreeError",
+    "group": "Types",
+    "concept": "type.error",
+    "signature": "class OSC508::TreeError < StandardError\n  def initialize: (tree_error_code code) -> void\nend",
+    "summary": "Why a tree couldn't be sent.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/tree_error.rb#L6"
+  },
+  {
+    "slug": "client",
+    "name": "Client",
+    "short": "Client",
+    "group": "Client",
+    "concept": "type.client",
+    "signature": "class OSC508::Client",
+    "summary": "Your program's connection to the terminal for OSC 508.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L10"
+  },
+  {
+    "slug": "client-new",
+    "name": "Client.new",
+    "short": "new",
+    "group": "Client",
+    "concept": "new",
+    "signature": "def self.new: (\n  String name,\n  ?_Output output,\n  ?on_demand: _OnDemand?,\n  ?on_action: _OnAction?,\n  ?text_actions: bool\n) -> Client",
+    "summary": "Makes a client.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L31"
+  },
+  {
+    "slug": "client-supported",
+    "name": "Client#supported?",
+    "short": "supported?",
+    "group": "Client",
+    "concept": "supported",
+    "signature": "def supported?: () -> bool?",
+    "summary": "Says whether the terminal supports OSC 508.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L58"
+  },
+  {
+    "slug": "client-wanted",
+    "name": "Client#wanted?",
+    "short": "wanted?",
+    "group": "Client",
+    "concept": "wanted",
+    "signature": "def wanted?: () -> bool",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L63"
+  },
+  {
+    "slug": "client-drained",
+    "name": "Client#drained?",
+    "short": "drained?",
+    "group": "Client",
+    "concept": "drained",
+    "signature": "def drained?: () -> bool",
+    "summary": "Says whether the terminal has answered everything that the client asked it.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L69"
+  },
+  {
+    "slug": "client-start",
+    "name": "Client#start",
+    "short": "start",
+    "group": "Client",
+    "concept": "start",
+    "signature": "def start: () -> nil",
+    "summary": "Asks the terminal whether it supports OSC 508.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L75"
+  },
+  {
+    "slug": "client-feed",
+    "name": "Client#feed",
+    "short": "feed",
+    "group": "Client",
+    "concept": "feed",
+    "signature": "def feed: (String data) -> bool",
+    "summary": "Looks for the terminal's messages in your program's input.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L88"
+  },
+  {
+    "slug": "client-publish",
+    "name": "Client#publish",
+    "short": "publish",
+    "group": "Client",
+    "concept": "publish",
+    "signature": "def publish: (Tree tree) -> TreeError?",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L108"
+  },
+  {
+    "slug": "client-clear",
+    "name": "Client#clear",
+    "short": "clear",
+    "group": "Client",
+    "concept": "clear",
+    "signature": "def clear: () -> nil",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L120"
+  },
+  {
+    "slug": "client-announce",
+    "name": "Client#announce",
+    "short": "announce",
+    "group": "Client",
+    "concept": "announce",
+    "signature": "def announce: (String text, ?priority: priority) -> nil",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L135"
+  },
+  {
+    "slug": "client-suspend",
+    "name": "Client#suspend",
+    "short": "suspend",
+    "group": "Client",
+    "concept": "suspend",
+    "signature": "def suspend: (?timeout: Numeric?) -> bool",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L149"
+  },
+  {
+    "slug": "client-resume",
+    "name": "Client#resume",
+    "short": "resume",
+    "group": "Client",
+    "concept": "resume",
+    "signature": "def resume: () -> nil",
+    "summary": "Starts the session again after [`Client#suspend`](client-suspend.md).",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L158"
+  },
+  {
+    "slug": "client-close",
+    "name": "Client#close",
+    "short": "close",
+    "group": "Client",
+    "concept": "close",
+    "signature": "def close: (?timeout: Numeric?) -> bool",
+    "summary": "Ends the session for good.",
+    "source": "https://github.com/osc508/ruby/blob/v0.4.1/lib/osc508/client.rb#L169"
+  }
+]

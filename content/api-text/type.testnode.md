@@ -1,0 +1,1 @@
+An element in the tree that {type.testterminal} keeps. It has the fields of {type.element}, but as a terminal knows them: with an `id` in place of its key, and ids where the element had other elements' keys.

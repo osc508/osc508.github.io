@@ -213,6 +213,12 @@ Whether what's in it is still loading or changing, such as search results that a
 
 Whether it's there but can't be used right now, such as a "Save" button when there's nothing to save.
 
+## hidden
+
+Whether it's kept from screen readers and other tools, together with everything inside it. The terminal doesn't announce changes in there either.
+
+It's better to leave such an element out of the tree, which does the same and sends less. Use this only where that's hard, such as when your program builds the tree from a framework's own list of elements.
+
 ## required
 
 Whether a form field has to be filled in.

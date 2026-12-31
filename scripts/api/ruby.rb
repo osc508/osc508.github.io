@@ -52,12 +52,13 @@ mod.members.each do |member|
     sig = name == "Client" ? head : [head, *makes.map { |method| source(method).gsub(/^/, "  ") }, "end"].join("\n")
     members = readers.map { |reader| { name: reader.name.to_s, sig: source(reader).delete_prefix("attr_reader "), doc: fields[reader.name.to_s].to_s } }
     items << { name: name, kind: "class", sig: sig, **place, doc: doc, members: members }
-    next unless name == "Client"
+    # What a type's own page shows already isn't listed again.
+    methods -= makes unless name == "Client"
 
     methods.each do |method|
       constructor = method.name == :initialize
       items << {
-        name: constructor ? "Client.new" : "Client##{method.name}",
+        name: constructor ? "Client.new" : "#{name}##{method.name}",
         owner: name,
         kind: constructor ? "constructor" : "method",
         sig: source(method).sub("def initialize:", "def self.new:").sub(/-> void\z/, "-> Client"),

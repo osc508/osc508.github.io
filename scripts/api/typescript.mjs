@@ -3,7 +3,9 @@ import { createRequire } from "node:module";
 import { join, relative } from "node:path";
 const [root, tsPath] = process.argv.slice(2);
 const ts = createRequire(import.meta.url)(tsPath);
-const program = ts.createProgram([join(root, "src/index.ts")], { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, allowImportingTsExtensions: true, noEmit: true, strict: true });
+// osc508 and osc508/testing, which came in 0.4.1.
+const files = ["src/index.ts", "src/testing.ts"].map((file) => join(root, file)).filter((file) => ts.sys.fileExists(file));
+const program = ts.createProgram(files, { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, allowImportingTsExtensions: true, noEmit: true, strict: true });
 const checker = program.getTypeChecker();
 const docOf = (n) => ts.getJSDocCommentsAndTags(n).map((d) => ts.getTextOfJSDocComment(d.comment) ?? "").join("\n");
 // The declaration without comments, private members or bodies.
@@ -13,8 +15,7 @@ const out = [];
 const where = (n) => { const f = n.getSourceFile(); return { file: relative(root, f.fileName), line: f.getLineAndCharacterOfPosition(n.getStart()).line + 1 }; };
 const type = (n) => { const s = checker.getSignatureFromDeclaration(n); return checker.typeToString(checker.getReturnTypeOfSignature(s), n, ts.TypeFormatFlags.NoTruncation); };
 const params = (n) => `(${n.parameters.map((p) => p.getText()).join(", ")})`;
-const index = program.getSourceFile(join(root, "src/index.ts"));
-for (let symbol of checker.getExportsOfModule(checker.getSymbolAtLocation(index))) {
+for (let symbol of files.flatMap((file) => checker.getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(file))))) {
   if (symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
   const n = symbol.declarations[0];
   const name = symbol.name;

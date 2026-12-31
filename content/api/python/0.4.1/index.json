@@ -1,0 +1,302 @@
+[
+  {
+    "slug": "client",
+    "name": "Client",
+    "short": "Client",
+    "group": "Client",
+    "concept": "type.client",
+    "signature": "class Client",
+    "summary": "Your program's connection to the terminal for OSC 508.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L38"
+  },
+  {
+    "slug": "client-new",
+    "name": "Client()",
+    "short": "Client()",
+    "group": "Client",
+    "concept": "new",
+    "signature": "Client(name: str, write: Callable[[str], object], *, on_demand: Callable[[], object] | None=None, on_action: Callable[[Action], object] | None=None, text_actions: bool=False)",
+    "summary": "Makes a client.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L55"
+  },
+  {
+    "slug": "client-supported",
+    "name": "Client.supported",
+    "short": "supported",
+    "group": "Client",
+    "concept": "supported",
+    "signature": "@property\ndef supported(self) -> bool | None",
+    "summary": "Says whether the terminal supports OSC 508.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L98"
+  },
+  {
+    "slug": "client-wanted",
+    "name": "Client.wanted",
+    "short": "wanted",
+    "group": "Client",
+    "concept": "wanted",
+    "signature": "@property\ndef wanted(self) -> bool",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L103"
+  },
+  {
+    "slug": "client-start",
+    "name": "Client.start",
+    "short": "start",
+    "group": "Client",
+    "concept": "start",
+    "signature": "def start(self) -> None",
+    "summary": "Asks the terminal whether it supports OSC 508.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L107"
+  },
+  {
+    "slug": "client-feed",
+    "name": "Client.feed",
+    "short": "feed",
+    "group": "Client",
+    "concept": "feed",
+    "signature": "def feed(self, data: str) -> bool",
+    "summary": "Looks for the terminal's messages in your program's input.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L115"
+  },
+  {
+    "slug": "client-publish",
+    "name": "Client.publish",
+    "short": "publish",
+    "group": "Client",
+    "concept": "publish",
+    "signature": "def publish(self, tree: Tree) -> TreeError | None",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L194"
+  },
+  {
+    "slug": "client-clear",
+    "name": "Client.clear",
+    "short": "clear",
+    "group": "Client",
+    "concept": "clear",
+    "signature": "def clear(self) -> None",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L229"
+  },
+  {
+    "slug": "client-announce",
+    "name": "Client.announce",
+    "short": "announce",
+    "group": "Client",
+    "concept": "announce",
+    "signature": "def announce(self, text: str, priority: Priority=\"polite\") -> None",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L241"
+  },
+  {
+    "slug": "client-suspend",
+    "name": "Client.suspend",
+    "short": "suspend",
+    "group": "Client",
+    "concept": "suspend",
+    "signature": "def suspend(self, timeout: float=1.0) -> bool",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L254"
+  },
+  {
+    "slug": "client-resume",
+    "name": "Client.resume",
+    "short": "resume",
+    "group": "Client",
+    "concept": "resume",
+    "signature": "def resume(self) -> None",
+    "summary": "Starts the session again after [`Client.suspend`](client-suspend.md).",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L268"
+  },
+  {
+    "slug": "client-close",
+    "name": "Client.close",
+    "short": "close",
+    "group": "Client",
+    "concept": "close",
+    "signature": "def close(self, timeout: float=1.0) -> bool",
+    "summary": "Ends the session for good.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L276"
+  },
+  {
+    "slug": "client-drained",
+    "name": "Client.drained",
+    "short": "drained",
+    "group": "Client",
+    "concept": "drained",
+    "signature": "@property\ndef drained(self) -> bool",
+    "summary": "Says whether the terminal has answered everything that the client asked it.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_client.py#L285"
+  },
+  {
+    "slug": "role",
+    "name": "Role",
+    "short": "Role",
+    "group": "Types",
+    "concept": "type.role",
+    "signature": "Role = Literal[\n    \"generic\", \"group\", \"region\", \"heading\", \"paragraph\", \"text\", \"separator\", \"toolbar\",\n    \"document\", \"log\", \"status\", \"alert\", \"timer\", \"figure\", \"image\", \"note\", \"code\", \"terminal\",\n    \"button\", \"link\", \"checkbox\", \"radio\", \"radiogroup\", \"switch\", \"textbox\", \"searchbox\",\n    \"combobox\", \"slider\", \"spinbutton\", \"progressbar\", \"meter\", \"scrollbar\",\n    \"list\", \"listitem\", \"listbox\", \"option\", \"menu\", \"menubar\", \"menuitem\", \"menuitemcheckbox\",\n    \"menuitemradio\", \"tablist\", \"tab\", \"tabpanel\", \"tree\", \"treeitem\", \"table\", \"grid\", \"row\",\n    \"rowgroup\", \"cell\", \"gridcell\", \"columnheader\", \"rowheader\",\n    \"dialog\", \"alertdialog\", \"tooltip\",\n]",
+    "summary": "What an element is.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L6"
+  },
+  {
+    "slug": "actionname",
+    "name": "ActionName",
+    "short": "ActionName",
+    "group": "Types",
+    "concept": "type.actionname",
+    "signature": "ActionName = Literal[\n    \"click\", \"focus\", \"expand\", \"collapse\", \"increment\", \"decrement\", \"scroll_into_view\",\n    \"scroll_up\", \"scroll_down\", \"show_context_menu\", \"dismiss\", \"custom\",\n    \"set_value\", \"set_selection\",\n]",
+    "summary": "Something that can be done to an element (§9.1).",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L18"
+  },
+  {
+    "slug": "live",
+    "name": "Live",
+    "short": "Live",
+    "group": "Types",
+    "concept": "type.live",
+    "signature": "Live = Literal[\"off\", \"polite\", \"assertive\"]",
+    "summary": "How changes to an element are announced (§7.4).",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L25"
+  },
+  {
+    "slug": "priority",
+    "name": "Priority",
+    "short": "Priority",
+    "group": "Types",
+    "concept": "type.priority",
+    "signature": "Priority = Literal[\"polite\", \"assertive\"]",
+    "summary": "How soon an announcement is spoken: once the screen reader has finished speaking, or right away.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L28"
+  },
+  {
+    "slug": "presentation",
+    "name": "Presentation",
+    "short": "Presentation",
+    "group": "Types",
+    "concept": "type.presentation",
+    "signature": "Presentation = Literal[\"replace\", \"supplement\"]",
+    "summary": "Whether a tree stands in for the terminal's text or adds to it (§11.3).",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L31"
+  },
+  {
+    "slug": "customaction",
+    "name": "CustomAction",
+    "short": "CustomAction",
+    "group": "Types",
+    "concept": "type.customaction",
+    "signature": "class CustomAction(NamedTuple):\n    id: int\n    label: str",
+    "summary": "An action of the program's own (§9.2).",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L35"
+  },
+  {
+    "slug": "selection",
+    "name": "Selection",
+    "short": "Selection",
+    "group": "Types",
+    "concept": "type.selection",
+    "signature": "class Selection(NamedTuple):\n    anchor: int\n    focus: int",
+    "summary": "A caret, when both ends are equal, or a selection, as indexes into an element's `value`.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L43"
+  },
+  {
+    "slug": "bounds",
+    "name": "Bounds",
+    "short": "Bounds",
+    "group": "Types",
+    "concept": "type.bounds",
+    "signature": "class Bounds(NamedTuple):\n    col: int\n    row: int\n    cols: int\n    rows: int",
+    "summary": "A rectangle of cells, relative to the program's region: the whole screen for a fullscreen program.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L50"
+  },
+  {
+    "slug": "bounds-clip",
+    "name": "Bounds.clip",
+    "short": "Bounds.clip",
+    "group": "Types",
+    "concept": "clip-bounds",
+    "signature": "def clip(self, to: Bounds) -> Optional[Bounds]",
+    "summary": "Cuts an element's bounds to a rectangle, such as the screen or the pane that it's in.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L60"
+  },
+  {
+    "slug": "bounds-union",
+    "name": "Bounds.union",
+    "short": "Bounds.union",
+    "group": "Types",
+    "concept": "union-bounds",
+    "signature": "def union(self, other: Bounds) -> Bounds",
+    "summary": "Joins two rectangles into the smallest one that has both inside it, such as for a label and the field next to it.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L68"
+  },
+  {
+    "slug": "element",
+    "name": "Element",
+    "short": "Element",
+    "group": "Types",
+    "concept": "type.element",
+    "signature": "@dataclass\nclass Element:\n    role: Role\n    key: Optional[str] = None\n    label: Optional[str] = None\n    value: Optional[str] = None\n    description: Optional[str] = None\n    placeholder: Optional[str] = None\n    lang: Optional[str] = None\n    actions: Sequence[ActionName] = ()\n    custom_actions: Sequence[CustomAction] = ()\n    selected: Optional[bool] = None\n    checked: Union[bool, Literal[\"mixed\"], None] = None\n    expanded: Optional[bool] = None\n    pressed: Optional[bool] = None\n    busy: bool = False\n    disabled: bool = False\n    hidden: bool = False\n    required: bool = False\n    invalid: bool = False\n    secret: bool = False\n    multiline: bool = False\n    multiselectable: bool = False\n    readonly: bool = False\n    num: Optional[float] = None\n    min: Optional[float] = None\n    max: Optional[float] = None\n    step: Optional[float] = None\n    pos: Optional[int] = None\n    size: Optional[int] = None\n    level: Optional[int] = None\n    rows: Optional[int] = None\n    cols: Optional[int] = None\n    row: Optional[int] = None\n    col: Optional[int] = None\n    live: Optional[Live] = None\n    selection: Optional[Selection] = None\n    bounds: Optional[Bounds] = None\n    labelled_by: Sequence[str] = ()\n    described_by: Sequence[str] = ()\n    controls: Sequence[str] = ()\n    active_descendant: Optional[str] = None\n    children: Sequence[Element] = ()",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L82"
+  },
+  {
+    "slug": "region",
+    "name": "Region",
+    "short": "Region",
+    "group": "Types",
+    "concept": "type.region",
+    "signature": "class Region(NamedTuple):\n    rows: int\n    cursor: Optional[int] = None",
+    "summary": "The part of the screen an inline program draws in (§7.5).",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L152"
+  },
+  {
+    "slug": "tree",
+    "name": "Tree",
+    "short": "Tree",
+    "group": "Types",
+    "concept": "type.tree",
+    "signature": "@dataclass\nclass Tree:\n    root: Element\n    focus: Optional[str] = None\n    presentation: Presentation = \"replace\"\n    region: Optional[Region] = None",
+    "summary": "A program's whole interface, as it is on screen now.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L161"
+  },
+  {
+    "slug": "action",
+    "name": "Action",
+    "short": "Action",
+    "group": "Types",
+    "concept": "type.action",
+    "signature": "@dataclass(frozen=True)\nclass Action:\n    key: str\n    name: ActionName\n    custom_id: Optional[int] = None\n    value: Optional[str] = None\n    num: Optional[float] = None\n    selection: Optional[Selection] = None",
+    "summary": "Something a consumer asked the program to do.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_element.py#L174"
+  },
+  {
+    "slug": "format",
+    "name": "format",
+    "short": "format",
+    "group": "Functions",
+    "concept": "format",
+    "signature": "def format(tree: Tree) -> str",
+    "summary": "Writes a tree out as it would be sent, for a test to compare, one element to a line, without a terminal (§11.5).",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_format.py#L21"
+  },
+  {
+    "slug": "treeerror",
+    "name": "TreeError",
+    "short": "TreeError",
+    "group": "Types",
+    "concept": "type.error",
+    "signature": "class TreeError(Exception)",
+    "summary": "Why a tree couldn't be sent.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_node.py#L30"
+  },
+  {
+    "slug": "treeerror-new",
+    "name": "TreeError()",
+    "short": "TreeError()",
+    "group": "Types",
+    "concept": "error.new",
+    "signature": "TreeError(code: Reason)",
+    "summary": "Makes an error of your own.",
+    "source": "https://github.com/osc508/python/blob/v0.4.1/src/osc508/_node.py#L34"
+  }
+]
