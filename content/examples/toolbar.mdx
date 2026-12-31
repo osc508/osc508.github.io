@@ -24,11 +24,11 @@ When the user presses "Move down", the task moves in the list and the focus stay
 
 ## What Screen Readers Say
 
-This example has been tested with VoiceOver and Orca so far. The tests with NVDA, JAWS and Narrator are still to come.
+This example has been tested with VoiceOver, Orca, NVDA, JAWS and Narrator.
 
-Both read the button when the user moves to it, and the announcement after "Move down". Neither says that "Move down" is disabled once the task is the last one. When the user moves through the list, they read only the task, and not the buttons that change.
+All five read the button when the user moves to it, and the announcement after "Move down". Once the task is the last one, NVDA and Narrator also say that "Move down" is disabled. The others only say so when the user comes back to the button. When the user moves through the list, they read only the task, and not the buttons that change.
 
-On the disabled "Move up", Orca says "grayed". VoiceOver says "dimmed", as it does for disabled buttons in other Mac programs.
+On the disabled "Move up", NVDA and JAWS say "unavailable", Narrator says "disabled", Orca says "grayed" and VoiceOver says "dimmed".
 
 ## Example Code
 
