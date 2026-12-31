@@ -1,0 +1,61 @@
+import { Art } from "../../components/example.jsx";
+
+export const title = "Tooltip Pattern";
+export const description = "How to deliver an accessible tooltip in a terminal program using OSC 508";
+
+# Tooltip Pattern
+
+A tooltip is a short text that shows up beside a control when the user moves to it, and says more about that control.
+
+<Art alt="Three buttons in a row: Fetch, Pull and Push. Below Fetch is a box with the text “Gets new commits, but leaves your files alone”.">
+
+```
+[ Fetch ] [ Pull ] [ Push ]
+┌───────────────────────────────────────────────┐
+│ Gets new commits, but leaves your files alone │
+└───────────────────────────────────────────────┘
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) for the web. The role is the same, and so is the key: Escape closes the tooltip.
+
+In the terminal, widgets in [Textual](https://textual.textualize.io/guide/widgets/#tooltips) can have a tooltip, which shows up when the mouse is over them.
+
+## Examples
+
+- [Tooltip](/examples/tooltip/)
+
+## Connecting It To The Control
+
+Add the `tooltip` to the tree while it's on the screen, right after its control, and name it in the control's `described_by`. That works like `aria-describedby` on the web. The text goes in the tooltip's label.
+
+```tree
+button "Fetch", focused
+  described by tooltip "Gets new commits, but leaves your files alone"
+tooltip "Gets new commits, but leaves your files alone"
+```
+
+When the tooltip closes, take it out of the tree and out of `described_by`.
+
+The focus stays on the control. It never moves into the tooltip, so there can't be anything in there to press or type in. If there is, use a [dialog](/patterns/dialog/) that isn't modal instead.
+
+The program doesn't need to announce the tooltip. The text is part of what the screen reader says about the control.
+
+## What To Put In It
+
+A tooltip is for something extra that the user can do without, such as what a button does in more detail.
+
+- If the user needs it to fill in a field, such as the format of a date, show it on the screen all the time. It can still be named in `described_by`.
+- If the button only has a symbol on the screen, such as `↓`, the name goes in the button's label, and not only in the tooltip.
+- Don't repeat the label. A button that says "Push" doesn't need a tooltip that says "Push".
+
+Keep it to one short sentence, because the user hears it each time they move to the control.
+
+## Opening And Closing
+
+Show the tooltip when the control gets the focus, and not only when the mouse is over it. Someone who only uses the keyboard would never see it otherwise.
+
+Close it when the focus moves away, and when the user presses Escape. The tooltip covers what's below it, so somebody has to be able to get it out of the way without moving. Escape should only close the tooltip, and not the dialog or the program around it as well.
+
+Give the tooltip the `dismiss` action too, so that screen readers and AI agents can close it without the keyboard.

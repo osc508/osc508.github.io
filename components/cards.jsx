@@ -189,6 +189,16 @@ const drawings = {
       <path className="stroke dim" d="M12 58H78M12 72H88M12 86H56" />
     </>
   ),
+  // A button with the focus on it, and a box with some text that points up at it
+  tooltip: (
+    <>
+      <rect className="link" x="14" y="16" width="36" height="20" />
+      <path className="stroke on-link" d="M22 26H42" />
+      <rect className="dimmed" x="60" y="16" width="26" height="20" />
+      <path className="stroke" d="M12 52H26L32 44L38 52H88V84H12Z" />
+      <path className="stroke dim" d="M21 63H78M21 74H60" />
+    </>
+  ),
   // Two lines of text in a box, with a cursor at the end of the second
   field: (
     <>

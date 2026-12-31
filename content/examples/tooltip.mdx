@@ -1,0 +1,47 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Tooltip";
+export const description = "Buttons with tooltips in the terminal, with demos in different screen readers and their code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Tooltip Example
+
+These buttons for a Git repository follow the [tooltip pattern](/patterns/tooltip/).
+This example illustrates a tooltip that shows up when a button gets the focus. Tab moves between the buttons, Escape closes the tooltip, and Space or Enter presses the button.
+
+## Demo Video
+
+<Demos example="tooltip" />
+
+## When The Tooltip Shows
+
+Each button has a tooltip, and only the one for the button with the focus is on the screen and in the tree. After Escape there's none, until the user moves to another button.
+
+Pressing a button changes the `status` at the bottom, and leaves the tooltip as it is.
+
+## Example Code
+
+<Code example="tooltip" />
+
+## Example OSC 508 Accessibility Tree
+
+In the tooltip example above, when the user has moved to the second button, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "Repository"
+  button "Fetch"
+  button "Pull", focused
+    described by tooltip "Gets new commits and adds them to your branch"
+  tooltip "Gets new commits and adds them to your branch"
+  button "Push"
+  status ""
+```
+
+When the user presses Escape, the tooltip is gone, and so is the button's description.
+
+```tree
+group "Repository"
+  button "Fetch"
+  button "Pull", focused
+  button "Push"
+  status ""
+```
