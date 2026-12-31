@@ -168,6 +168,16 @@ const drawings = {
       <path className="stroke dim" d="M12 80H64" />
     </>
   ),
+  // A page with a heading, a paragraph, and a block of code with a bar beside it
+  document: (
+    <>
+      <path className="stroke" d="M18 10H82V90H18Z" />
+      <rect className="link" x="28" y="19" width="30" height="10" />
+      <path className="stroke dim" d="M28 41H72M28 53H62" />
+      <path className="stroke pick" d="M29 65V81" />
+      <path className="stroke dim" d="M38 68H64M38 79H56" />
+    </>
+  ),
   // Three settings with a switch after each, and the middle one turned on
   switch: (
     <>

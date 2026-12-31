@@ -1,0 +1,56 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Markdown Reader";
+export const description = "A reader for a formatted text in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Markdown Reader Example
+
+This reader follows the [document pattern](/patterns/document/).
+This example illustrates a text with headings, paragraphs, code, a note and an image, that's longer than the screen.
+
+## Demo Video
+
+<Demos example="markdown-reader" />
+
+## Keys
+
+- Down and Up move to the next and the previous part of the text.
+- H moves to the next heading, and Shift+H to the previous one.
+- Page Down and Page Up show the next and the previous page.
+- Home and End move to the first and the last part.
+
+## The Image
+
+On the screen, the image is a diagram made of brackets and arrows. In the tree, it's an `image`, and its label says what the diagram shows: "A laptop and a phone, both connected to a server".
+
+## Example Code
+
+<Code example="markdown-reader" />
+
+The text is written into the program, to keep the example short. A real reader gets the same parts from a Markdown parser.
+
+## Example OSC 508 Accessibility Tree
+
+In the Markdown reader example above, when the program has just started, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+document "README.md"
+  description "Lines 1 to 11 of 18"
+  heading "Notes", level 1, focused
+  paragraph "Notes keeps your ideas in one place, and syncs them between your devices."
+  heading "Install", level 2
+  code
+    value "make install"
+          "notes login"
+  note "Your old notes aren't changed."
+```
+
+When the user presses Page Down, the tree has the parts on the next page, and the focus is on the first one.
+
+```tree
+document "README.md"
+  description "Lines 13 to 18 of 18"
+  heading "Syncing", level 2, focused
+  paragraph "Notes sync every hour, and you can work offline in between."
+  image "A laptop and a phone, both connected to a server"
+```

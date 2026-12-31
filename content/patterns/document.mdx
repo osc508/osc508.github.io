@@ -1,0 +1,92 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Document Pattern";
+export const description = "How to deliver long, formatted text in a terminal program using OSC 508";
+
+# Document Pattern
+
+A document is a text to read, with parts such as headings, paragraphs and code. A Markdown file, a help page and a coding agent's reply are documents.
+
+<Art alt="A document with the heading “Notes” and a paragraph below it. Then there's a smaller heading, “Install”, with two lines of code and a note.">
+
+```
+Notes
+
+Notes keeps your ideas in one place, and
+syncs them between your devices.
+
+Install
+
+  make install
+  notes login
+
+Note: Your old notes aren't changed.
+```
+
+</Art>
+
+This page is a terminal-specific version of [ARIA's document structure roles](https://www.w3.org/TR/wai-aria-1.2/#document_structure_roles) for the web. In the terminal, [Glow](https://github.com/charmbracelet/glow) is a reader for Markdown files, and coding agents format their replies in the same way.
+
+```tree
+document "README.md"
+  heading "Notes", level 1, focused
+  paragraph "Notes keeps your ideas in one place, and syncs them between your devices."
+  heading "Install", level 2
+  code
+    value "make install"
+          "notes login"
+  note "Your old notes aren't changed."
+```
+
+## Examples
+
+- [Markdown Reader](/examples/markdown-reader/)
+
+## One Element For Each Part
+
+Give each heading, paragraph and block of code an element of its own, in the order that they're read. If the whole text is one element, the user can't skip to the part that they want.
+
+Don't make an element for each line on the screen. A paragraph that wraps onto three lines is still one `paragraph`, and its label is the whole text with spaces instead of the line breaks. Otherwise the screen reader stops in the middle of a sentence.
+
+A label holds 1,024 bytes. Split a longer paragraph into several `text` elements inside the `paragraph`. A paragraph with a [link](/patterns/link/) in it is made in the same way.
+
+## Which Role To Use
+
+- `document` is for the whole text. Its label is the title or the name of the file.
+- `heading` has a `level`, from 1 for the title of the document. Leave out the `#` characters that Markdown has.
+- `paragraph` is for ordinary text.
+- `code` is for code and commands. Put the text in `value`, because a `value` can have line breaks and a `label` can't.
+- `note` is for something beside the main text, such as a tip or a warning. If the screen shows a word like "Note:" in front of it, leave that out, because the role already says it.
+- `image` is for a picture, and that includes a diagram that's drawn with characters. Its label says what the picture shows. Without one, the user hears nothing useful, or every line and arrow in it.
+- `figure` is for a picture, a chart or a piece of code together with its caption. The caption is the label, and what it's about goes inside.
+- `separator` is for a line that divides two parts. If it's only there for looks, leave it out.
+
+Bold text, italics and colours have no role. If one of them means something, say it in words.
+
+## Moving Through The Text
+
+On web pages, many screen reader users press H to go from heading to heading. In a terminal, that key goes to the program instead. So give the program keys for moving through the text, and move the focus with them:
+
+- Down and Up move to the next and the previous part.
+- H moves to the next heading, and Shift+H to the previous one.
+- Page Down and Page Up show the next and the previous page, and move to the first part on it.
+
+A screen reader reads the part that the focus moves to. If the keys only scroll and the focus stays where it is, there's nothing new for it to read.
+
+The parts don't do anything when the user presses Enter, so they don't need a `click` action.
+
+## Long Documents
+
+Only put what's on the screen in the tree, and send a new tree when the user scrolls. Say which part it is in the document's `description`, such as "Lines 1 to 11 of 18".
+
+When the focus moves to a part that isn't on the screen yet, scroll until it is.
+
+Give the document the `scroll_up` and `scroll_down` actions too, and make them do the same as Page Up and Page Down. Then screen readers and AI agents can turn the page without the keyboard.
+
+## Editors
+
+A text that the user edits is a [text field](/patterns/text-field/) with `multiline`. If the user only reads it, but moves a cursor through the letters, it can be one `document` with the text that's on the screen in its `value` and the cursor in `selection`. The specification has a section about <Spec id="79-editors-and-large-text">editors and large text</Spec>.
+
+## Chats
+
+A reply in a chat or a coding agent has the same parts. Put its headings, paragraphs and code inside the element for the message. The [live region pattern](/patterns/live-region/) says how to announce a reply while it's being written and when it's finished.

@@ -4,7 +4,7 @@
   "patterns": [
     { "match": "\"[^\"]*\"", "name": "string.quoted.double" },
     { "match": "\\b(not checked|not expanded|not pressed|level|description|described by|labelled by|value|caret|placeholder|multiline|controls|active|focused|expanded|selected|checked|required|invalid|disabled|secret|pressed)\\b", "name": "entity.other.attribute-name" },
-    { "match": "\\b[a-z]+(?= \")|^ *(list|row|rowgroup|generic|heading|paragraph|textbox)\\b", "name": "entity.name.tag" },
+    { "match": "\\b[a-z]+(?= \")|^ *(list|row|rowgroup|generic|heading|paragraph|textbox|code)\\b", "name": "entity.name.tag" },
     { "match": "\\b\\d+\\b", "name": "constant.numeric" }
   ]
 }
