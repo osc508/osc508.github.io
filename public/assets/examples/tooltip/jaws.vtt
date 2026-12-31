@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:03.667
+Fetch. Button. Gets new commits, but leaves your files alone. To activate press spacebar
+
+00:03.667 --> 00:07.333
+[Tab] Pull. Button. Gets new commits and adds them to your branch. To activate press spacebar
+
+00:07.333 --> 00:08.033
+[Escape] Escape
+
+00:08.033 --> 00:11.167
+[Tab] Push. Button. Sends your commits to the server. To activate press spacebar
+
+00:11.167 --> 00:12.533
+[Enter] Enter… Pushed
