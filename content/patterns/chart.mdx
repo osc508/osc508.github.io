@@ -78,9 +78,11 @@ This is useful to people who can see the chart too, because a program can mark t
 
 ## What Screen Readers Say
 
-In tests with the [example](/examples/bar-chart/), Orca said the chart's title and then the text at the top when the focus got there. For the first number, it said "List with 7 items. Monday, 40", and then only each day and its number. It calls the `figure` "grouping" and the `image` "image".
+In tests with the [example](/examples/bar-chart/), all five said the chart's title and the text at the top when the focus got there. VoiceOver said the title last, and the others said it first.
 
-VoiceOver said the text at the top first and then the chart's title. It calls each number in the list "group" and the `image` "image".
+After that, each of them said the day and its number, such as "Monday, 40". NVDA, Narrator and JAWS added its position, "1 of 7". Orca said "List with 7 items" before the first one, and VoiceOver called each one a "group".
+
+Narrator calls the `figure` a "figure", and NVDA and Orca call it a "grouping". Narrator, VoiceOver and Orca call the `image` an "image", and NVDA and JAWS a "graphic".
 
 ## Charts With Many Points
 
