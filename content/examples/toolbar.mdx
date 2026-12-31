@@ -1,0 +1,57 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Toolbar";
+export const description = "A toolbar for a list of tasks in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Toolbar Example
+
+This list of tasks follows the [toolbar pattern](/patterns/toolbar/) and the [listbox pattern](/patterns/listbox/).
+This example illustrates a toolbar whose buttons act on the current item in a list. Tab moves between the two, Left and Right move between the buttons, and Space or Enter presses one.
+
+## Demo Video
+
+<Demos example="toolbar" />
+
+## Buttons That Depend On The Task
+
+"Done" is a [toggle button](/patterns/button/#toggle-buttons), which is pressed when the current task is done. "Move up" is disabled for the first task, and "Move down" for the last one. The user can still move to a disabled button, but pressing it does nothing.
+
+The buttons change when the user moves through the list. Screen readers don't read those changes, because the focus is on the task.
+
+## Announcing Where The Task Went
+
+When the user presses "Move down", the task moves in the list and the focus stays on the button. So the program sends an announcement with the task's new position, such as "Water the plants, 2 of 3".
+
+## Example Code
+
+<Code example="toolbar" />
+
+## Example OSC 508 Accessibility Tree
+
+In the toolbar example above, when the user has pressed Tab and then Right twice, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+group "To do"
+  toolbar "Task"
+    button "Done", not pressed
+    button "Move up", disabled
+    button "Move down", focused
+  listbox "Tasks"
+    option "Water the plants", 1 of 3, not checked, selected
+    option "Call Sam", 2 of 3, checked
+    option "Book a train", 3 of 3, not checked
+```
+
+When the user presses Enter, the task moves down, and "Move up" isn't disabled any more. Along with this tree, the program sends the announcement "Water the plants, 2 of 3".
+
+```tree
+group "To do"
+  toolbar "Task"
+    button "Done", not pressed
+    button "Move up"
+    button "Move down", focused
+  listbox "Tasks"
+    option "Call Sam", 1 of 3, checked
+    option "Water the plants", 2 of 3, not checked, selected
+    option "Book a train", 3 of 3, not checked
+```

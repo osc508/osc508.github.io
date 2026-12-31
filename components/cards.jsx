@@ -179,6 +179,16 @@ const drawings = {
       <rect className="dimmed" x="60" y="72" width="12" height="12" />
     </>
   ),
+  // A row of three buttons, with the focus on the first one, over the text that they're for
+  toolbar: (
+    <>
+      <path className="stroke dim" d="M8 16H92V44H8Z" />
+      <rect className="link" x="15" y="23" width="20" height="14" />
+      <rect className="dimmed" x="41" y="23" width="18" height="14" />
+      <rect className="dimmed" x="65" y="23" width="18" height="14" />
+      <path className="stroke dim" d="M12 58H78M12 72H88M12 86H56" />
+    </>
+  ),
   // Two lines of text in a box, with a cursor at the end of the second
   field: (
     <>

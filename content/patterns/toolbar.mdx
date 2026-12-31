@@ -1,0 +1,71 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Toolbar Pattern";
+export const description = "How to deliver an accessible toolbar in a terminal program using OSC 508";
+
+# Toolbar Pattern
+
+A toolbar is a row of buttons and other controls that belong together, such as the actions for a task or the formatting of a text.
+
+<Art alt="Three buttons in a row, Done, Move up and Move down, above a list of three tasks: Water the plants, Call Sam and Book a train. An arrow marks the first task.">
+
+```
+[ Done ] [ Move up ] [ Move down ]
+
+> Water the plants
+  Call Sam
+  Book a train
+```
+
+</Art>
+
+This page is a terminal-specific version of W3C's [toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) for the web. The role and the keys are the same.
+
+```tree
+toolbar "Task"
+  button "Done", not pressed, focused
+  button "Move up", disabled
+  button "Move down"
+```
+
+## Examples
+
+- [Toolbar](/examples/toolbar/)
+
+## When To Use One
+
+A toolbar makes several controls into one stop for the Tab key, so the user doesn't have to go through all of them to get to what comes after. W3C recommends it for three controls or more. With one or two, leave them as they are.
+
+- If the buttons open menus, such as File and Edit, use a [menubar](/patterns/menu/).
+- If they choose what to show below them, use [tabs](/patterns/tabs/).
+- If the user can't move to them, it isn't a toolbar. The lines at the bottom of nano, which say that Ctrl+O is "Write Out" and Ctrl+X is "Exit", are only text.
+
+## Labels
+
+Give the toolbar a label that says what its controls are for, such as "Task" or "Formatting". Leave out the word "toolbar", because that's what the role says.
+
+If a button has only a symbol on the screen, its label still needs words, such as "Move up" for `↑`.
+
+## Using The Keyboard
+
+- Tab moves into the toolbar, and out of it again.
+- Left and Right move between the controls.
+- Home goes to the first one, and End to the last one.
+
+When the user comes back to the toolbar, put the focus on the control that they left. Someone who moves several tasks up goes back and forth between the list and the same button.
+
+The focus in the tree is on the control itself, and not on the toolbar.
+
+If the toolbar has a control that needs Left and Right for itself, such as a [text field](/patterns/text-field/) or a [slider](/patterns/slider/), put it last. Then the other controls can be reached without going through it.
+
+## Buttons That Can't Be Used
+
+Send `disabled` with a button that does nothing at the moment, and leave out its `click` action. In the example, the first task in the list can't move up.
+
+Let the user move to it anyway. Otherwise, someone who can't see the toolbar wouldn't know that the button is there. It also keeps the focus where it is when a button disables itself, such as when "Move up" has brought a task to the top.
+
+## Saying What Happened
+
+The focus stays on the button after the user presses it, so the screen reader doesn't read what changed somewhere else. If that isn't clear from the button, send an <Spec id="4-messages-from-the-program">announcement</Spec>. After "Move down", the [example](/examples/toolbar/) sends "Water the plants, 2 of 3".
+
+A [toggle button](/patterns/button/#toggle-buttons) such as "Done" doesn't need one, because its `pressed` property changes.
