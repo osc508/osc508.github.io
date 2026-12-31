@@ -31,7 +31,7 @@ handle_keys(&typed);
 
 ## Things to know
 
-- The terminal can still send messages later, so your framework has to ignore escape sequences that it doesn't know. crossterm 0.29 doesn't, and loses key presses after one. With crossterm, use our [patched version](https://github.com/osc508/crossterm/tree/osc508) and [`Client::start`](client-start.md).
+- The terminal can still send messages later, so your framework has to ignore escape sequences that it doesn't know. crossterm 0.29 doesn't, and loses key presses after one. With crossterm, use the [patched version](https://github.com/osc508/crossterm/tree/osc508) and [`Client::start`](client-start.md).
 
 ## See also
 

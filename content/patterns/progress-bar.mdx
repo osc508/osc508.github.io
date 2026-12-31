@@ -39,7 +39,7 @@ The label says what the progress is for, such as "Tests". The number goes in `nu
 
 Don't send the percentage as an <Spec id="4-messages-from-the-program">announcement</Spec> or put it in a [live region](/patterns/live-region/). The user would hear it all the time, and in some screen readers twice.
 
-Leave it to the screen reader, where users can choose how they want to hear progress. We tested an updater that had one bar with a number, for the download, and then one without, for the install. With the default settings, this is what each screen reader did when the bar with the number moved:
+Leave it to the screen reader, where users can choose how they want to hear progress. The tests used an updater that had one bar with a number, for the download, and then one without, for the install. With the default settings, this is what each screen reader did when the bar with the number moved:
 
 - NVDA beeped at every percent, a little higher each time.
 - Orca read the label and the percentage about every 10 seconds.

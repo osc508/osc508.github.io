@@ -18,7 +18,7 @@ Back in May 2026, a post called [The text mode lie](https://xogium.me/the-text-m
 
 Then, ten days ago, [molerat](https://github.com/orhun/molerat) came out. It gives a TUI an accessibility tree that screen readers and agents can use. When I sat down with it properly, it convinced me the TUI accessibility problem is solvable.
 
-After getting molerat working with VoiceOver, I understood that what I wanted to build was an escape sequence protocol. Solutions like molerat work locally when you're running the TUI on the same computer as your assistive technology. Remote sessions such as SSH are a major stumbling block for them. Plus I want a solution we can retrofit onto all existing TUIs and terminals no matter what language they're built in, so a Rust library isn't a good fit.
+After getting molerat working with VoiceOver, I understood that what I wanted to build was an escape sequence protocol. Solutions like molerat work locally when you're running the TUI on the same computer as your assistive technology. Remote sessions such as SSH are a major stumbling block for them. Plus I want a solution that can be retrofitted onto all existing TUIs and terminals no matter what language they're built in, so a Rust library isn't a good fit.
 
 So OSC 508 starts today. It's a draft escape sequence protocol that lets a terminal program send its accessibility tree to the terminal, wherever the program is running.
 

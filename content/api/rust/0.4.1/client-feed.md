@@ -28,7 +28,7 @@ if !client.feed(input) {
 
 - If this gives your program something to do, the function you gave [`Client::set_waker`](client-set_waker.md) is called before it returns.
 - When a message and a key press arrive in the same read, it counts as something to handle. Your own input handling then sees the message too, so it has to ignore escape sequences that it doesn't know.
-- crossterm drops the terminal's messages before your program sees them. Our [patched version](https://github.com/osc508/crossterm/tree/osc508) passes them on as `Event::Sequence`.
+- crossterm drops the terminal's messages before your program sees them. A [patched version](https://github.com/osc508/crossterm/tree/osc508) passes them on as `Event::Sequence`.
 
 ## See also
 

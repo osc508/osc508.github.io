@@ -40,7 +40,7 @@ A toggle button stays pressed until the user presses it again, such as a button 
 
 Send `pressed` with a toggle button, also as `false` when it isn't pressed. Leave it out for every other button, because `pressed` is what makes a button a toggle button.
 
-We tested the [example](/examples/toggle-button/) with five screen readers. NVDA and Orca called it a "toggle button" that's "pressed" or "not pressed", and JAWS and Narrator a "button" that's "on" or "off". All four said the new state after Space. VoiceOver called it a "toggle button", and said "selected" when it was pressed but nothing about the state when it wasn't. After Space, it said the button again, with or without "selected".
+The [example](/examples/toggle-button/) has been tested with five screen readers. NVDA and Orca called it a "toggle button" that's "pressed" or "not pressed", and JAWS and Narrator a "button" that's "on" or "off". All four said the new state after Space. VoiceOver called it a "toggle button", and said "selected" when it was pressed but nothing about the state when it wasn't. After Space, it said the button again, with or without "selected".
 
 Keep the label the same when the button is pressed. If the label says what the next press does, such as "Start server" and then "Stop server", it's a [button with a changing label](/examples/button-changing-label/), and that one doesn't need `pressed`. Doing both would tell the user that "Stop server" is pressed, which could mean that the server is running or that it has stopped.
 

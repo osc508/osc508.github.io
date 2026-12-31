@@ -28,7 +28,7 @@ async function highlight(code, name) {
 }
 
 // A code block in Markdown. One marked with a language gets colours, except for commands to run, which are marked `sh`.
-// `tree` is how we write down what a program tells the terminal.
+// `tree` is the way to write down what a program tells the terminal.
 export async function Block({ children }) {
   const { className, children: code } = children.props;
   const lang = className?.slice("language-".length);

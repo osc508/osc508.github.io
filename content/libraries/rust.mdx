@@ -18,7 +18,7 @@ cargo add osc508
 
 ### With crossterm
 
-crossterm, which Ratatui uses by default, drops the terminal's OSC 508 messages before your program sees them. Until that changes, use our [patched version](https://github.com/osc508/crossterm/tree/osc508), which passes them on as `Event::Sequence`. Add this to your `Cargo.toml`:
+crossterm, which Ratatui uses by default, drops the terminal's OSC 508 messages before your program sees them. Until that changes, use the [patched version](https://github.com/osc508/crossterm/tree/osc508), which passes them on as `Event::Sequence`. Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
