@@ -208,6 +208,63 @@ const drawings = {
       <rect className="link" x="53" y="58" width="8" height="16" />
     </>
   ),
+  // Three bars of different lengths next to their names, with the focus on the longest
+  chart: (
+    <>
+      <path className="stroke" d="M26 12V88" />
+      <path className="stroke dim" d="M10 24H18M10 76H18" />
+      <path className="stroke" d="M10 50H18" />
+      <rect className="dimmed" x="32" y="16" width="30" height="16" />
+      <rect className="link" x="32" y="42" width="56" height="16" />
+      <rect className="dimmed" x="32" y="68" width="18" height="16" />
+    </>
+  ),
+  // Three boxes that are filled in up to different points, with the focus on the fullest
+  meter: (
+    <>
+      <path className="stroke dim" d="M12 14H88V30H12Z" />
+      <rect className="dimmed" x="16" y="18" width="24" height="8" />
+      <path className="stroke" d="M12 42H88V58H12Z" />
+      <rect className="link" x="16" y="46" width="60" height="8" />
+      <path className="stroke dim" d="M12 70H88V86H12Z" />
+      <rect className="dimmed" x="16" y="74" width="38" height="8" />
+    </>
+  ),
+  // A magnifying glass in a field, over two results
+  search: (
+    <>
+      <path className="stroke" d="M12 14H88V46H12Z" />
+      <circle className="stroke pick" cx="26" cy="28" r="6" />
+      <path className="stroke pick" d="M30 32L36 38" />
+      <rect className="link" x="46" y="22" width="8" height="16" />
+      <path className="stroke dim" d="M18 62H76M18 80H60" />
+    </>
+  ),
+  // Lines of text with a scrollbar on the right, whose handle is near the top
+  scrollbar: (
+    <>
+      <path className="stroke dim" d="M12 18H64M12 34H56M12 50H66M12 66H48M12 82H60" />
+      <path className="stroke" d="M82 12V88" />
+      <rect className="link" x="76" y="20" width="12" height="30" />
+    </>
+  ),
+  // A clock with its hand at ten past
+  timer: (
+    <>
+      <circle className="stroke" cx="50" cy="54" r="32" />
+      <path className="stroke" d="M50 22V12M42 12H58" />
+      <path className="stroke pick" d="M50 32V54L64 46" />
+    </>
+  ),
+  // Two parts with a line between them, which has the focus and an arrow on each side
+  splitter: (
+    <>
+      <path className="stroke dim" d="M10 20H28M10 34H24M10 66H28M10 80H22" />
+      <rect className="link" x="42" y="12" width="6" height="76" />
+      <path className="stroke pick" d="M32 44L26 50L32 56M58 44L64 50L58 56" />
+      <path className="stroke dim" d="M62 20H90M62 34H82M62 66H88M62 80H78" />
+    </>
+  ),
 };
 
 export const Cards = ({ children }) => <ul className="cards">{children}</ul>;
