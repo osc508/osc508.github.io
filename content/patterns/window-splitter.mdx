@@ -50,6 +50,14 @@ If a program has several splitters, this also tells them apart.
 
 When the splitter moves, send the new `num` and keep the focus on it. Don't send an <Spec id="4-messages-from-the-program">announcement</Spec> as well.
 
+## What Screen Readers Say
+
+In tests with the [example](/examples/window-splitter/), VoiceOver said "40 Files vertical splitter" when the focus got there. After each key, it only said the new number, such as "50". Its outline on the screen stayed where the splitter was before.
+
+Orca said "Files separator 40 33 percent", and then also only the new number. The 33 percent is how far 40 is from the smallest size, 20, to the largest, 80.
+
+VoiceOver was tested with a version of Ghostty that isn't released yet. In [Ectoplasm](/downloads/ectoplasm/) 2026.12.31, it leaves out the splitter's name and says other numbers, such as "67%" at 60.
+
 ## Using The Keyboard
 
 - Tab goes to the splitter and away from it.
