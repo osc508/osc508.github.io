@@ -27,6 +27,14 @@ To update, download both files again from the [newest version](https://github.co
 
 ncurses reads the keyboard for you, so it needs to be told [what the terminal's messages start with](https://github.com/osc508/c#with-ncurses).
 
+A third file does that. Include it after ncurses, in the file that reads the keyboard:
+
+```sh
+curl -O https://raw.githubusercontent.com/osc508/c/v0.5.0/osc508_curses.h
+```
+
+Then call [`osc508_curses_start`](/libraries/c/latest/osc508_curses_start/) once, and [`osc508_curses_key`](/libraries/c/latest/osc508_curses_key/) for every key.
+
 ## Example
 
 This is a whole program with a button that starts and stops a dev server, from the [Button With Changing Label example](/examples/button-changing-label/).
