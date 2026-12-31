@@ -55,8 +55,8 @@ A label holds 1,024 bytes. Split a longer paragraph into several `text` elements
 - `region` is for the whole text. Its label is the title or the name of the file.
 - `heading` has a `level`, from 1 for the title of the document. Leave out the `#` characters that Markdown has.
 - `paragraph` is for ordinary text.
-- `code` is for code and commands. Put the text in `value`, because a `value` can have line breaks and a `label` can't. In the tests so far, no screen reader said "code" when it had no label.
-- `note` is for something beside the main text, such as a tip or a warning. JAWS and Narrator say "note" and Orca says "footnote". NVDA only says "grouping", and VoiceOver "group". So if it matters that it's a warning, start the label with that word.
+- `code` is for code and commands. Put the text in `value`, because a `value` can have line breaks and a `label` can't. In the tests so far, no screen reader said "code". VoiceOver said "group" after the text and Orca "grouping", and NVDA only read the text.
+- `note` is for something beside the main text, such as a tip or a warning. Orca says "footnote" before it. NVDA only says "grouping", and VoiceOver "group". So if it matters that it's a warning, start the label with that word.
 - `image` is for a picture, and that includes a diagram that's drawn with characters. Its label says what the picture shows. Without one, the user hears nothing useful, or every line and arrow in it.
 - `figure` is for a picture, a chart or a piece of code together with its caption. The caption is the label, and what it's about goes inside.
 - `separator` is for a line that divides two parts. If it's only there for looks, leave it out.
@@ -69,7 +69,7 @@ There's a `document` role too. But in tests, Orca switched to its browse mode in
 
 In browse mode, Orca only finds the parts that are on the screen. So Down stopped at the last one, and the program didn't scroll, because it never got the key.
 
-With a `region`, every key reached the program, and Down read the whole text. VoiceOver read both in the same way.
+With a `region`, every key reached the program, and Down read the whole text. VoiceOver and NVDA read both in the same way.
 
 ## Moving Through The Text
 
