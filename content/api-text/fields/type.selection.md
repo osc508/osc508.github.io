@@ -3,7 +3,7 @@
 Where the selection starts, which is the end that stays put while people change it. It can come after `{.focus}`.
 
 :::rust go
-It's counted in Unicode code points from 0, not in bytes.
+It's counted in Unicode code points from 0, not in bytes. {code-point-offset} converts from indexes in a string.
 :::
 :::typescript
 It's counted in Unicode code points from 0, which isn't how JavaScript counts. {code-point-offset} converts from an index in a string.

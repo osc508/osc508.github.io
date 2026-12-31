@@ -158,4 +158,28 @@ class Examples {
         // #end
         return file;
     }
+
+    static Tree connectList(Element field, Element list, String selected, boolean pressedArrow) {
+        // #connect-list
+        String focus = field.connectList(list, selected, pressedArrow);
+        Tree tree = new Tree(new Element(Role.GROUP).children(field, list)).focus(focus);
+        // #end
+        return tree;
+    }
+
+    static void split(Client client, String answer) {
+        // #split-text
+        for (String part : LabelText.split(answer)) client.announce(part);
+        // #end
+    }
+
+    static Element caret(String text, int cursor) {
+        // #caret
+        Element field = new Element(Role.TEXTBOX, "search")
+                .label("Search")
+                .value(text)
+                .selection(Selection.caret(text, cursor));
+        // #end
+        return field;
+    }
 }

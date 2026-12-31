@@ -24,6 +24,12 @@ def split(doc)
   [before.to_s.strip, fields]
 end
 
+# The signatures have protected methods too, and can't say that they are.
+def protected?(place, method)
+  before = LINES[place[:file]].drop(place[:line]).take_while { |text| !text.match?(/^\s*def #{Regexp.escape(method.name.to_s)}(?!\w)/) }
+  before.reverse.find { |text| text.match?(/^\s*(class|private|protected|public)\b/) }&.strip == "protected"
+end
+
 def source(node)
   lines = node.location.source.lines
   # The first line starts where the code does, so the others are indented by more than that.
@@ -47,7 +53,7 @@ mod.members.each do |member|
     doc, fields = split(place[:doc])
     readers, methods = member.members.partition { |inner| inner.is_a?(RBS::AST::Members::AttrReader) }
     head = "class OSC508::#{name}#{" < #{member.super_class.name}" if member.super_class}"
-    methods.reject! { |method| method.name == :inspect }
+    methods.reject! { |method| method.name == :inspect || protected?(place, method) }
     makes = methods.select { |method| %i[new initialize].include?(method.name) }
     sig = name == "Client" ? head : [head, *makes.map { |method| source(method).gsub(/^/, "  ") }, "end"].join("\n")
     members = readers.map { |reader| { name: reader.name.to_s, sig: source(reader).delete_prefix("attr_reader "), doc: fields[reader.name.to_s].to_s } }
@@ -58,11 +64,11 @@ mod.members.each do |member|
     methods.each do |method|
       constructor = method.name == :initialize
       items << {
-        name: constructor ? "Client.new" : "#{name}##{method.name}",
+        name: constructor ? "Client.new" : "#{name}#{method.singleton? ? "." : "#"}#{method.name}",
         owner: name,
         kind: constructor ? "constructor" : "method",
         sig: source(method).sub("def initialize:", "def self.new:").sub(/-> void\z/, "-> Client"),
-        **defined(/^\s*def #{Regexp.escape(method.name.to_s)}(?!\w)/, [place[:file]])
+        **defined(/^\s*def #{"self\\." if method.singleton?}#{Regexp.escape(method.name.to_s)}(?!\w)/, [place[:file]])
       }
     end
   end

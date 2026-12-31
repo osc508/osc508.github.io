@@ -167,4 +167,33 @@ static class Examples
         // #end
         return file;
     }
+
+    static Tree ConnectList(Element field, Element list, string selected, bool pressedArrow)
+    {
+        // #connect-list
+        var focus = field.ConnectList(list, selected, atItem: pressedArrow);
+        var tree = new Tree(new Element(Role.Group) { Children = [field, list] }) { Focus = focus };
+        // #end
+        return tree;
+    }
+
+    static void Split(Client client, string answer)
+    {
+        // #split-text
+        foreach (var part in LabelText.Split(answer)) client.Announce(part);
+        // #end
+    }
+
+    static Element Caret(string text, int cursor)
+    {
+        // #caret
+        var field = new Element(Role.Textbox, key: "search")
+        {
+            Label = "Search",
+            Value = text,
+            Selection = Selection.Caret(text, cursor),
+        };
+        // #end
+        return field;
+    }
 }

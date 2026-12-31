@@ -98,6 +98,12 @@ Combine them with `|`, as in `OSC508_ACTION_CLICK | OSC508_ACTION_FOCUS`. Action
 `OSC508_ACTION_SET_VALUE` and `OSC508_ACTION_SET_SELECTION` work only if you turn on `text_actions` in the {type.options}.
 :::
 
+## on-action
+
+What happens when someone acts on the element. {handle} runs it, from the `onAction` in the {type.options}. It's called with the {type.action}, so one function can handle several.
+
+It isn't sent to the terminal. Which actions there are still goes in `{.actions}`.
+
 ## custom-actions
 
 Actions that only your program has, such as "Stage file". Assistive technology can list them for people to choose from. At most 16 are sent for one element. See {type.customaction}.
@@ -205,6 +211,33 @@ Leaving it out means that it's an ordinary button.
 `OSC508_UNSET` means that it's an ordinary button.
 :::
 
+## has-popup
+
+What it opens, for a button, a menu item or a text field that opens something: a menu, a listbox, a tree, a grid or a dialog. Screen readers say it after the name, so that people know what to expect. See {type.popup}.
+
+Put it on the element that opens it, not on the menu itself. If that's something that closes again, say whether it's open in `{.expanded}`.
+
+:::rust python
+`None` means that it doesn't open anything.
+:::
+:::dotnet java
+`null` means that it doesn't open anything.
+:::
+:::ruby
+`nil` means that it doesn't open anything.
+:::
+:::go
+The zero value means that it doesn't open anything.
+:::
+:::typescript
+Leaving it out means that it doesn't open anything.
+:::
+:::c
+0 means that it doesn't open anything.
+:::
+
+It's newer than draft 0.3.26 of the spec, so terminals that follow that one ignore it.
+
 ## busy
 
 Whether what's in it is still loading or changing, such as search results that are still arriving.
@@ -212,12 +245,6 @@ Whether what's in it is still loading or changing, such as search results that a
 ## disabled
 
 Whether it's there but can't be used right now, such as a "Save" button when there's nothing to save.
-
-## hidden
-
-Whether it's kept from screen readers and other tools, together with everything inside it. The terminal doesn't announce changes in there either.
-
-It's better to leave such an element out of the tree, which does the same and sends less. Use this only where that's hard, such as when your program builds the tree from a framework's own list of elements.
 
 ## required
 

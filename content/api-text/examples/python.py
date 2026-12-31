@@ -4,7 +4,7 @@ import time
 import tty
 from typing import Any, Callable
 
-from osc508 import Bounds, Client, Element, Tree
+from osc508 import Bounds, Client, Element, Selection, Tree, split_text
 
 
 def publish(client: Client, draw: Callable[[], object], log: Callable[[Exception], object]) -> None:
@@ -143,3 +143,25 @@ def element() -> Element:
     )
     # #end
     return file
+
+
+def connect_list(field: Element, results: Element, selected: str, pressed_arrow: bool) -> Tree:
+    # #connect-list
+    focus = field.connect_list(results, selected, at_item=pressed_arrow)
+    tree = Tree(Element("group", children=[field, results]), focus=focus)
+    # #end
+    return tree
+
+
+def split(client: Client, answer: str) -> None:
+    # #split-text
+    for part in split_text(answer):
+        client.announce(part)
+    # #end
+
+
+def caret(text: str, cursor: int) -> Element:
+    # #caret
+    field = Element("textbox", key="search", label="Search", value=text, selection=Selection.caret(cursor))
+    # #end
+    return field

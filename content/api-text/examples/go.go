@@ -4,6 +4,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"unicode/utf8"
 
 	osc508 "github.com/osc508/go"
 )
@@ -161,4 +162,37 @@ func Element() *osc508.Element {
 	}
 	// #end
 	return file
+}
+
+func ConnectList(field, list *osc508.Element, selected string, pressedArrow bool) osc508.Tree {
+	// #connect-list
+	focus := field.ConnectList(list, selected, pressedArrow)
+	tree := osc508.Tree{
+		Root:  &osc508.Element{Role: osc508.RoleGroup, Children: []*osc508.Element{field, list}},
+		Focus: focus,
+	}
+	// #end
+	return tree
+}
+
+func SplitText(client *osc508.Client, answer string) error {
+	// #split-text
+	for _, part := range osc508.SplitText(answer) {
+		if err := client.Announce(part, osc508.PriorityPolite); err != nil {
+			return err
+		}
+	}
+	// #end
+	return nil
+}
+
+func Caret(before, after string) *osc508.Element {
+	// #caret
+	field := &osc508.Element{
+		Key: "search", Role: osc508.RoleTextbox, Label: "Search",
+		Value:     before + after,
+		Selection: osc508.Caret(utf8.RuneCountInString(before)),
+	}
+	// #end
+	return field
 }

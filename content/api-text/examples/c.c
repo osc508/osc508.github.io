@@ -1,6 +1,7 @@
 #include <unistd.h>
 
 #include "osc508.h"
+#include "osc508_curses.h"
 
 void draw(void);
 void open_editor(const char *path);
@@ -8,6 +9,7 @@ void log_error(const char *message);
 void enable_raw_mode(void);
 void disable_raw_mode(void);
 void handle_keys(const char *input, size_t length);
+void handle_key(int key);
 void draw_chart(void);
 void copy_selection(void);
 struct osc508_tree *make_tree(void);
@@ -141,5 +143,51 @@ void element(struct osc508_tree *tree, struct osc508_element *list)
 	file->size = 5000;
 	file->actions = OSC508_ACTION_FOCUS | OSC508_ACTION_CLICK;
 	osc508_set_bounds(file, 0, 4, 80, 1);
+	/* #end */
+}
+
+void connect_list(struct osc508_tree *tree, struct osc508_element *field, struct osc508_element *list,
+		  const char *selected, int pressed_arrow)
+{
+	/* #connect-list */
+	/* The list already has its items. */
+	tree->focus = osc508_connect_list(field, list, selected, pressed_arrow);
+	/* #end */
+}
+
+void split_text(struct osc508_client *client, const char *answer)
+{
+	/* #split-text */
+	char part[OSC508_PART_SIZE];
+
+	while (osc508_next_part(&answer, part))
+		osc508_announce(client, part, OSC508_PRIORITY_POLITE);
+	/* #end */
+}
+
+void curses_start(struct osc508_options *options)
+{
+	struct osc508_client *client;
+
+	/* #curses-start */
+	initscr();
+	raw();
+	noecho();
+	keypad(stdscr, TRUE);
+	osc508_curses_start();
+
+	options->text_actions = 1;
+	client = osc508_new(STDIN_FILENO, STDOUT_FILENO, options);
+	osc508_start(client);
+	/* #end */
+}
+
+void curses_key(struct osc508_client *client)
+{
+	/* #curses-key */
+	int key = getch();
+
+	if (!osc508_curses_key(client, stdscr, key))
+		handle_key(key);
 	/* #end */
 }

@@ -139,3 +139,26 @@ def element
   # #end
   file
 end
+
+def connect_list(field, results, selected, pressed_arrow)
+  # #connect-list
+  field, focus = field.connect_list(results, current: selected, at_item: pressed_arrow)
+  tree = OSC508::Tree.new(OSC508::Element.new(:group, children: [field, results]), focus: focus)
+  # #end
+  tree
+end
+
+def split(client, answer)
+  # #split-text
+  OSC508.split_text(answer).each { |part| client.announce(part) }
+  # #end
+end
+
+def caret(text, cursor)
+  # #caret
+  field = OSC508::Element.new(
+    :textbox, key: "search", label: "Search", value: text, selection: OSC508::Selection.caret(cursor)
+  )
+  # #end
+  field
+end

@@ -1,4 +1,4 @@
-use osc508::{Action, ActionKind, ActionName, Bounds, Client, Element, Priority, Role, Tree};
+use osc508::{Action, ActionKind, ActionName, Bounds, Client, Element, Priority, Role, Selection, Tree};
 use std::sync::mpsc::Sender;
 
 pub fn whole(
@@ -162,4 +162,34 @@ pub fn element() -> Element {
     };
     // #end
     file
+}
+
+pub fn connect_list(mut field: Element, list: Element, selected: &str, pressed_arrow: bool) -> Tree {
+    // #connect-list
+    let focus = field.connect_list(Some(&list), Some(selected), pressed_arrow);
+    let root = Element { children: [field, list].into(), ..Element::new(Role::Group, "search") };
+    let tree = Tree { root, focus, ..Tree::default() };
+    // #end
+    tree
+}
+
+pub fn split_text(client: &Client, answer: &str) -> Result<(), osc508::Error> {
+    // #split-text
+    for part in osc508::split_text(answer) {
+        client.announce(part, Priority::Polite)?;
+    }
+    // #end
+    Ok(())
+}
+
+pub fn caret(before: &str, after: &str) -> Element {
+    // #caret
+    let field = Element {
+        label: Some("Search".into()),
+        value: Some([before, after].concat()),
+        selection: Some(Selection::caret(before.chars().count())),
+        ..Element::new(Role::Textbox, "search")
+    };
+    // #end
+    field
 }

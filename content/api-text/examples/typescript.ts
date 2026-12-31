@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process"
-import { Client, type Action, type Element, type Tree } from "osc508"
+import { caret, Client, connectList, splitText, type Action, type Element, type Tree } from "osc508"
+import { drainSync } from "osc508/exit"
 
 export function publish(client: Client, draw: () => void, log: (error: Error) => void) {
   // #publish
@@ -146,4 +147,57 @@ export function element(): Element {
   }
   // #end
   return file
+}
+
+export function connect(field: Element, list: Element, selected: string, pressedArrow: boolean): Tree {
+  // #connect-list
+  const focus = connectList(field, list, { current: selected, atItem: pressedArrow })
+  const tree: Tree = { root: { role: "group", children: [field, list] }, focus }
+  // #end
+  return tree
+}
+
+export function split(client: Client, answer: string) {
+  // #split-text
+  for (const part of splitText(answer)) client.announce(part)
+  // #end
+}
+
+export function moveCaret(text: string, cursor: number): Element {
+  // #caret
+  const field: Element = { key: "search", role: "textbox", label: "Search", value: text, selection: caret(text, cursor) }
+  // #end
+  return field
+}
+
+export function handle(write: (data: string) => void, openFile: (path: string) => void) {
+  // #handle
+  const client = new Client({ name: "myapp", write, onAction: (action) => void client.handle(action) })
+
+  const file: Element = {
+    key: "file:main.ts",
+    role: "option",
+    label: "main.ts",
+    actions: ["click"],
+    onAction: () => openFile("main.ts"),
+  }
+  // #end
+  return file
+}
+
+export function exit(client: Client) {
+  // #drain-sync
+  process.on("exit", () => {
+    void client.close()
+    drainSync(client)
+  })
+  // #end
+}
+
+export async function drained(client: Client, readInput: () => string) {
+  // #drained
+  void client.close()
+  const deadline = Date.now() + 1000
+  while (!client.drained && Date.now() < deadline) client.feed(readInput())
+  // #end
 }

@@ -3,8 +3,8 @@ import { createRequire } from "node:module";
 import { join, relative } from "node:path";
 const [root, tsPath] = process.argv.slice(2);
 const ts = createRequire(import.meta.url)(tsPath);
-// osc508 and osc508/testing, which came in 0.4.1.
-const files = ["src/index.ts", "src/testing.ts"].map((file) => join(root, file)).filter((file) => ts.sys.fileExists(file));
+// osc508, osc508/testing, which came in 0.4.1, and osc508/exit, which came in 0.5.0.
+const files = ["src/index.ts", "src/testing.ts", "src/exit.ts"].map((file) => join(root, file)).filter((file) => ts.sys.fileExists(file));
 const program = ts.createProgram(files, { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, allowImportingTsExtensions: true, noEmit: true, strict: true });
 const checker = program.getTypeChecker();
 const docOf = (n) => ts.getJSDocCommentsAndTags(n).map((d) => ts.getTextOfJSDocComment(d.comment) ?? "").join("\n");
