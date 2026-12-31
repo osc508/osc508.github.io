@@ -61,4 +61,6 @@ Change a `status` when something happens that the user would want to know about,
 
 W3C's pattern has no keys, because a web page's meters are read by moving the screen reader through the page. A program in a terminal can also let the arrow keys move between its meters, with the focus on the current one. Then the user can go to a meter to check it, without any commands from the screen reader.
 
+Don't send new numbers too often for the meter that has the focus. In our tests with the [example](/examples/meter/), Orca read each new number of that meter by itself, every three seconds. Once a second would be too much.
+
 A meter can't be changed, so it has no actions. If the user can set the number, it's a [slider](/patterns/slider/).
