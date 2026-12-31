@@ -49,6 +49,12 @@ So a group's name helps, but nothing should depend on it. A field called "Host" 
 
 A panel that only holds a list doesn't need a group. Give the panel's title to the list instead. When a group and the list in it had the same name, NVDA and Orca read it twice: "Commits grouping, Commits list". The list's name was also the one that VoiceOver read.
 
+## Groups With Loose Text
+
+If a group has `text` in it, Orca can read all of that text along with the group's name, before the element that has the focus. In a program with a text that scrolls, it read almost every line on the screen when the program started.
+
+This happened when the whole program was one group. The `region` role didn't cause it, so use that for the outermost element of a program with a lot of text. The [scrollbar example](/examples/scrollbar/) does.
+
 ## Containers Without A Name
 
 A program's layout has boxes that only put things next to each other, such as a column of panels or a box with a margin. They mean nothing to the user, so they shouldn't be groups.

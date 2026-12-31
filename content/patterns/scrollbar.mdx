@@ -58,6 +58,10 @@ If the scrollbar can be used only with the mouse, that's fine as long as the key
 
 If Tab does stop there, Up and Down move it by one line, Page Up and Page Down by a screen, and Home and End go to the top and the bottom. Put the size of a step in `step`.
 
+## What Screen Readers Say
+
+In tests with the [example](/examples/scrollbar/), VoiceOver said "0 Rules vertical scroll bar" when the focus got there, and Orca said "Rules scroll bar 0 0 percent". After each key, both only said the new number, such as "1".
+
 ## Which Role The Text Has
 
 If the arrow keys move from line to line in your program, put the lines in a `group`, or in whatever else fits them, such as a [listbox](/patterns/listbox/). Don't use a `document`. When this was tested, Orca switched to its browse mode there and used the arrow keys itself, so they never reached the program.
