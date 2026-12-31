@@ -1,0 +1,89 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Chart Pattern";
+export const description = "How to deliver an accessible chart in a terminal program using OSC 508";
+
+# Chart Pattern
+
+A chart is a drawing of numbers, such as bars for the visitors on each day or a line for how the load on a server has changed.
+
+<Art alt="A bar chart called Visitors this week, with a line that says which day had the most and the fewest, and a bar for each day from Monday to Sunday. Thursday has the longest, with 84, and Sunday the shortest, with 12.">
+
+```
+Visitors this week
+Most on Thursday, 84. Fewest on Sunday, 12.
+Mon  ##########             40
+Tue  ###############        62
+Wed  #############          55
+Thu  #####################  84
+Fri  #################      71
+Sat  #####                  23
+Sun  ###                    12
+```
+
+</Art>
+
+Charts in the terminal are drawn with characters. A screen reader can't make sense of a row of blocks or dots, so the tree has the numbers instead. W3C has no chart pattern. This page uses [ARIA's `figure` role](https://www.w3.org/TR/wai-aria-1.2/#figure) for a chart with its numbers inside, and [its `img` role](https://www.w3.org/TR/wai-aria-1.2/#img), which is called `image` in OSC 508, for one that's described as a whole.
+
+Libraries such as [Ratatui](https://docs.rs/ratatui-widgets/) have widgets for both kinds: bar charts and sparklines.
+
+## Examples
+
+- [Bar Chart](/examples/bar-chart/)
+
+## Figure Or Image
+
+Which one to use depends on whether the user would want the numbers one by one.
+
+**`figure`** is for a chart whose numbers can be read. Its label is the chart's title. Inside it are a line of `text` that sums it up, and a `list` with a `listitem` for each number.
+
+```tree
+figure "Visitors this week"
+  text "Most on Thursday, 84. Fewest on Sunday, 12."
+  list
+    listitem "Monday, 40", 1 of 7
+    listitem "Tuesday, 62", 2 of 7
+    listitem "Wednesday, 55", 3 of 7
+```
+
+**`image`** is for a small chart that's only there to show the shape of something, such as a sparkline in a line of text. It has only a label, and nothing inside it.
+
+```tree
+image "Response time, down from 180 to 95 ms over the week"
+```
+
+## Saying What The Chart Shows
+
+Someone who sees the chart notices the longest bar first. Say the same in the `text` at the top, so nobody has to listen to every number to find it: the highest, the lowest, or whether it goes up or down. It helps to have that line on the screen too.
+
+For an `image`, that goes in the label, along with what the chart is about. "Sparkline" or "Chart" isn't enough.
+
+Write that text from the numbers each time they change. One that's fixed in the code is wrong as soon as the numbers are.
+
+## Labels
+
+- Put the name before the number, such as "Monday, 40". The user is usually looking for a day and not for a number.
+- Write the names in full, even if the screen has room only for "Mon".
+- If the numbers have a unit, include it, such as "Monday, 40 ms".
+
+If each bar has several numbers, such as visitors from phones and from computers, use a [table](/patterns/table/) instead of a list. If the chart is one bar that says how full something is, use a [meter](/patterns/meter/).
+
+## Using The Keyboard
+
+Let the arrow keys go through the chart, first to the text at the top and then to each number. Then the user can stop there, or go on for the numbers.
+
+Don't move the focus to the `figure` itself. In a test where it was the first stop, VoiceOver stayed on the first bar when the user went back up to the figure around it.
+
+This is useful to people who can see the chart too, because a program can mark the current bar, or show its exact number.
+
+## What Screen Readers Say
+
+In tests with the [example](/examples/bar-chart/), Orca said the chart's title and then the text at the top when the focus got there. For the first number, it said "List with 7 items. Monday, 40", and then only each day and its number. It calls the `figure` "grouping" and the `image` "image".
+
+## Charts With Many Points
+
+A line of a hundred points is too long to listen to. Send fewer of them, such as one for each hour, and say how it changed in the text at the top.
+
+## Charts That Move
+
+In a monitor, a chart gets new numbers all the time. Don't send them as <Spec id="4-messages-from-the-program">announcements</Spec>. Change the tree, so that the user finds the latest numbers when they go there, and announce only what matters, as with a [meter](/patterns/meter/#announcing-changes).

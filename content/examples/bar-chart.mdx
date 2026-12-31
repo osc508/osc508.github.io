@@ -1,0 +1,42 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Bar Chart";
+export const description = "A bar chart and a sparkline in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Bar Chart Example
+
+These website statistics follow the [chart pattern](/patterns/chart/).
+This example illustrates a bar chart that can be read bar by bar, and a sparkline that's described as a whole. Up and Down go through them, and Home and End go to the first and the last.
+
+## Demo Video
+
+<Demos example="bar-chart" />
+
+## Two Kinds Of Chart
+
+The bar chart is a `figure`. Its first line says which day had the most visitors and which had the fewest. After that come the seven days, each with its number.
+
+The sparkline is an `image`. It's seven characters wide, and all it shows is that the response time went down. The label says that in words, with the first and the last number.
+
+## Example Code
+
+<Code example="bar-chart" />
+
+## Example OSC 508 Accessibility Tree
+
+In the bar chart example above, when the user has pressed Down once, the OSC 508 accessibility tree sent from the program to the terminal looks like this.
+
+```tree
+region "Website statistics"
+  figure "Visitors this week"
+    text "Most on Thursday, 84. Fewest on Sunday, 12."
+    list
+      listitem "Monday, 40", 1 of 7, focused
+      listitem "Tuesday, 62", 2 of 7
+      listitem "Wednesday, 55", 3 of 7
+      listitem "Thursday, 84", 4 of 7
+      listitem "Friday, 71", 5 of 7
+      listitem "Saturday, 23", 6 of 7
+      listitem "Sunday, 12", 7 of 7
+  image "Response time, down from 180 to 95 ms over the week"
+```
