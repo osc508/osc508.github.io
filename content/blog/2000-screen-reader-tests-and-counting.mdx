@@ -1,0 +1,21 @@
+
+import { Posted } from "../../components/posts.jsx";
+
+export const title = "2000 screen reader tests and counting";
+export const description = "Towards a fully implemented and tested spec";
+export const date = "2026-12-31";
+
+# 2000 screen reader tests and counting
+
+<Posted date={date} />
+
+It's been full steam ahead for the past few days on implementing the full OSC 508 spec. The progress has been tremendous!
+
+There are 57 different UI element roles to work through (button, checkbox and so on). For each one, the general process has been to document common UI patterns for it along with examples with demo videos, and to implement and test it where applicable in every proof of concept.
+
+Every incremental step gets tested in every supported screen reader in every supported terminal emulator. This is time consuming, and it's absolutely worth it, because it means each step uncovers bugs and ways to improve the spec itself. It's incredibly fruitful at every step, and I'm starting to feel very confident in the quality of the work as it becomes more and more refined by each iteration. 50 bugfixes and seven [iterations of the spec](/specification/history/) have arisen directly from this process.
+
+By midnight tonight, the milestone figure of 2000 screen reader test runs will be crossed. And the site currently has 166 demo videos showcasing the examples running in different screen readers. My poor little MacBook Air is running screen reader tests and recording demo videos 24/7 at this point.
+
+I'm proud of how much of the effort in this project has been invested into the QA and the documentation. Convincing the entire terminal ecosystem to buy into this concept initially is going to require the technical side of it to be rock solid tecnically, and nurturing a long-term culture shift towards accessibility as a first class consideration in TUI development requires it to be easy to learn how to deliver an accessible TUI. I think we have the seeds of both those things here and I'm increasingly optimistic about the prospects of success!
+
