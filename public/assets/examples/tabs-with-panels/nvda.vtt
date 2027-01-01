@@ -1,19 +1,19 @@
 WEBVTT
 
-00:00.000 --> 00:03.130
+00:00.000 --> 00:03.167
 Settings, tab control. General, tab, selected, 1 of 3
 
-00:03.130 --> 00:05.050
+00:03.167 --> 00:05.133
 [Right] Display, tab, selected, 2 of 3
 
-00:05.050 --> 00:06.820
-[Tab] Line numbers, check box, checked
+00:05.133 --> 00:07.900
+[Tab] Display, grouping. Line numbers, check box, checked
 
-00:06.820 --> 00:07.740
+00:07.900 --> 00:08.867
 [Space] not checked
 
-00:07.740 --> 00:09.770
+00:08.867 --> 00:11.000
 [Tab] Wrap long lines, check box, not checked
 
-00:09.770 --> 00:11.033
+00:11.000 --> 00:12.333
 [Space] checked
