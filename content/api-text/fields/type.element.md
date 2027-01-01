@@ -238,6 +238,37 @@ Leaving it out means that it doesn't open anything.
 
 It's newer than draft 0.3.26 of the spec, so terminals that follow that one ignore it.
 
+## orientation
+
+Which way it runs, if that isn't the usual way for its role, such as a slider that goes up and down. It tells people which arrow keys to press. See {type.orientation}.
+
+- A `slider`, `tablist`, `toolbar`, `menubar` and `separator` are usually horizontal.
+- A `scrollbar`, `listbox`, `menu` and `tree` are usually vertical.
+- A `radiogroup` has no usual way.
+
+Terminals ignore it on other roles. All four arrow keys should work on a slider, whichever way it runs, with the up and right arrows increasing the value.
+
+:::rust python
+`None` means that it runs the usual way.
+:::
+:::dotnet java
+`null` means that it runs the usual way.
+:::
+:::ruby
+`nil` means that it runs the usual way.
+:::
+:::go
+The zero value means that it runs the usual way.
+:::
+:::typescript
+Leaving it out means that it runs the usual way.
+:::
+:::c
+0 means that it runs the usual way.
+:::
+
+It's new in draft 0.3.28 of the spec, so terminals that follow an earlier one ignore it.
+
 ## busy
 
 Whether what's in it is still loading or changing, such as search results that are still arriving.
