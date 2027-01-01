@@ -6,11 +6,11 @@ groceries.txt. 1 of 3
 00:01.867 --> 00:03.967
 [Down] to-do.txt. 2 of 3
 
-00:03.967 --> 00:06.733
-[Tab] Files. separator. to-do.txt. 2 of 3
+00:03.967 --> 00:05.567
+[Tab] Files. separator. 40
 
-00:06.733 --> 00:08.033
-[Right] (nothing is said)
+00:05.567 --> 00:06.433
+[Right] 50
 
-00:08.033 --> 00:09.233
-[Left] (nothing is said)
+00:06.433 --> 00:07.767
+[Left] 40
