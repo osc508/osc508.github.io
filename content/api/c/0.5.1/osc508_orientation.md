@@ -1,0 +1,17 @@
+# `osc508_orientation`
+
+```c
+enum osc508_orientation {
+	OSC508_ORIENTATION_UNSET,
+	OSC508_ORIENTATION_HORIZONTAL,
+	OSC508_ORIENTATION_VERTICAL
+};
+```
+
+Which way an element runs (§7.3).
+
+## Values
+
+- `OSC508_ORIENTATION_UNSET`
+- `OSC508_ORIENTATION_HORIZONTAL`
+- `OSC508_ORIENTATION_VERTICAL`

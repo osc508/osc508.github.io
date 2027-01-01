@@ -1,0 +1,412 @@
+[
+  {
+    "slug": "action",
+    "name": "Action",
+    "short": "Action",
+    "group": "Types",
+    "concept": "type.action",
+    "signature": "pub struct Action {\n    pub key: String,\n    pub kind: ActionKind,\n}",
+    "summary": "Something a screen reader or an agent asked the program to do.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L34"
+  },
+  {
+    "slug": "action-new",
+    "name": "Action::new",
+    "short": "Action::new",
+    "group": "Types",
+    "concept": "action.new",
+    "signature": "pub fn new(key: impl Into<String>, kind: ActionKind) -> Self",
+    "summary": "An action, for a program's own tests.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L43"
+  },
+  {
+    "slug": "actionkind",
+    "name": "ActionKind",
+    "short": "ActionKind",
+    "group": "Types",
+    "concept": "type.actionkind",
+    "signature": "pub enum ActionKind {\n    Click,\n    Focus,\n    Expand,\n    Collapse,\n    Increment,\n    Decrement,\n    ScrollIntoView,\n    ScrollUp,\n    ScrollDown,\n    ShowContextMenu,\n    Dismiss,\n    SetValue(String),\n    SetNumber(f64),\n    SetSelection(Selection),\n    Custom(u16),\n}",
+    "summary": "What to do to an element, with what it takes to do it.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L56"
+  },
+  {
+    "slug": "client",
+    "name": "Client",
+    "short": "Client",
+    "group": "Client",
+    "concept": "type.client",
+    "signature": "pub struct Client;",
+    "summary": "Your program's connection to the terminal for OSC 508.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L118"
+  },
+  {
+    "slug": "client-start",
+    "name": "Client::start",
+    "short": "start",
+    "group": "Client",
+    "concept": "new",
+    "signature": "pub fn start(name: &str) -> Self",
+    "summary": "Makes a client and asks the terminal whether it supports OSC 508.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L187"
+  },
+  {
+    "slug": "client-probe",
+    "name": "Client::probe",
+    "short": "probe",
+    "group": "Client",
+    "concept": "probe",
+    "signature": "pub fn probe(name: &str) -> (Self, Vec<u8>)",
+    "summary": "Makes a client for a program that can't pass its input to [`Client::feed`](client-feed.md), such as one whose framework reads the terminal and drops what it doesn't recognise.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L219"
+  },
+  {
+    "slug": "client-set_waker",
+    "name": "Client::set_waker",
+    "short": "set_waker",
+    "group": "Client",
+    "concept": "set-waker",
+    "signature": "pub fn set_waker(&self, wake: impl Fn() + Send + Sync + 'static)",
+    "summary": "Sets a function to call when the terminal gives your program something to do.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L246"
+  },
+  {
+    "slug": "client-feed",
+    "name": "Client::feed",
+    "short": "feed",
+    "group": "Client",
+    "concept": "feed",
+    "signature": "pub fn feed(&self, input: &[u8]) -> bool",
+    "summary": "Looks for the terminal's messages in your program's input.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L255"
+  },
+  {
+    "slug": "client-supported",
+    "name": "Client::supported",
+    "short": "supported",
+    "group": "Client",
+    "concept": "supported",
+    "signature": "pub fn supported(&self) -> Option<bool>",
+    "summary": "Says whether the terminal supports OSC 508.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L276"
+  },
+  {
+    "slug": "client-wanted",
+    "name": "Client::wanted",
+    "short": "wanted",
+    "group": "Client",
+    "concept": "wanted",
+    "signature": "pub fn wanted(&self) -> bool",
+    "summary": "Says whether anything is reading your program's tree now, such as a screen reader.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L286"
+  },
+  {
+    "slug": "client-publish",
+    "name": "Client::publish",
+    "short": "publish",
+    "group": "Client",
+    "concept": "publish",
+    "signature": "pub fn publish(&self, tree: &Tree) -> Result<(), Error>",
+    "summary": "Tells the terminal what's on screen, so that a screen reader can describe it.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L297"
+  },
+  {
+    "slug": "client-clear",
+    "name": "Client::clear",
+    "short": "clear",
+    "group": "Client",
+    "concept": "clear",
+    "signature": "pub fn clear(&self) -> Result<(), Error>",
+    "summary": "Tells the terminal that your program has no tree for what's on screen now.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L309"
+  },
+  {
+    "slug": "client-announce",
+    "name": "Client::announce",
+    "short": "announce",
+    "group": "Client",
+    "concept": "announce",
+    "signature": "pub fn announce(&self, text: &str, priority: Priority) -> Result<(), Error>",
+    "summary": "Asks a screen reader to say something that isn't on screen, such as \"Copied to clipboard\".",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L321"
+  },
+  {
+    "slug": "client-drain_actions",
+    "name": "Client::drain_actions",
+    "short": "drain_actions",
+    "group": "Client",
+    "concept": "drain-actions",
+    "signature": "pub fn drain_actions(&self) -> Vec<Action>",
+    "summary": "Takes the actions that have arrived since the last call.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L336"
+  },
+  {
+    "slug": "client-suspend",
+    "name": "Client::suspend",
+    "short": "suspend",
+    "group": "Client",
+    "concept": "suspend",
+    "signature": "pub fn suspend(&self)",
+    "summary": "Ends the session for a while, so that another program can use the terminal.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L344"
+  },
+  {
+    "slug": "client-resume",
+    "name": "Client::resume",
+    "short": "resume",
+    "group": "Client",
+    "concept": "resume",
+    "signature": "pub fn resume(&self)",
+    "summary": "Starts the session again after [`Client::suspend`](client-suspend.md).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L354"
+  },
+  {
+    "slug": "priority",
+    "name": "Priority",
+    "short": "Priority",
+    "group": "Types",
+    "concept": "type.priority",
+    "signature": "pub enum Priority {\n    Polite,\n    Assertive,\n}",
+    "summary": "How soon an announcement is spoken.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/client.rs#L108"
+  },
+  {
+    "slug": "actionname",
+    "name": "ActionName",
+    "short": "ActionName",
+    "group": "Types",
+    "concept": "type.actionname",
+    "signature": "pub enum ActionName {\n    Click,\n    Focus,\n    Expand,\n    Collapse,\n    Increment,\n    Decrement,\n    ScrollIntoView,\n    ScrollUp,\n    ScrollDown,\n    ShowContextMenu,\n    Dismiss,\n    SetValue,\n    SetSelection,\n}",
+    "summary": "Something that can be done to an element (§9.1).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L77"
+  },
+  {
+    "slug": "bounds",
+    "name": "Bounds",
+    "short": "Bounds",
+    "group": "Types",
+    "concept": "type.bounds",
+    "signature": "pub struct Bounds {\n    pub col: u16,\n    pub row: u16,\n    pub cols: u16,\n    pub rows: u16,\n}",
+    "summary": "A rectangle of cells, relative to the program's region: the whole screen for a fullscreen program (§7.5).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L207"
+  },
+  {
+    "slug": "bounds-clip",
+    "name": "Bounds::clip",
+    "short": "Bounds::clip",
+    "group": "Types",
+    "concept": "clip-bounds",
+    "signature": "pub fn clip(self, to: Self) -> Option<Self>",
+    "summary": "Cuts an element's bounds to a rectangle, such as the screen or the pane that it's in.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L218"
+  },
+  {
+    "slug": "bounds-union",
+    "name": "Bounds::union",
+    "short": "Bounds::union",
+    "group": "Types",
+    "concept": "union-bounds",
+    "signature": "pub fn union(self, other: Self) -> Self",
+    "summary": "Joins two rectangles into the smallest one that has both inside it, such as for a label and the field next to it.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L232"
+  },
+  {
+    "slug": "checked",
+    "name": "Checked",
+    "short": "Checked",
+    "group": "Types",
+    "concept": "type.checked",
+    "signature": "pub enum Checked {\n    False,\n    True,\n    Mixed,\n}",
+    "summary": "Whether something is checked.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L97"
+  },
+  {
+    "slug": "customaction",
+    "name": "CustomAction",
+    "short": "CustomAction",
+    "group": "Types",
+    "concept": "type.customaction",
+    "signature": "pub struct CustomAction {\n    pub id: u16,\n    pub label: String,\n}",
+    "summary": "An action of the program's own (§9.2).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L276"
+  },
+  {
+    "slug": "element",
+    "name": "Element",
+    "short": "Element",
+    "group": "Types",
+    "concept": "type.element",
+    "signature": "pub struct Element {\n    pub key: String,\n    pub children: Vec<Element>,\n    pub role: Role,\n    pub label: Option<String>,\n    pub value: Option<String>,\n    pub description: Option<String>,\n    pub placeholder: Option<String>,\n    pub lang: Option<String>,\n    pub actions: Vec<ActionName>,\n    pub custom_actions: Vec<CustomAction>,\n    pub selected: Option<bool>,\n    pub checked: Option<Checked>,\n    pub pressed: Option<bool>,\n    pub expanded: Option<bool>,\n    pub has_popup: Option<Popup>,\n    pub orientation: Option<Orientation>,\n    pub busy: bool,\n    pub disabled: bool,\n    pub required: bool,\n    pub invalid: bool,\n    pub secret: bool,\n    pub multiline: bool,\n    pub multiselectable: bool,\n    pub readonly: bool,\n    pub num: Option<f64>,\n    pub min: Option<f64>,\n    pub max: Option<f64>,\n    pub step: Option<f64>,\n    pub pos: Option<usize>,\n    pub size: Option<usize>,\n    pub level: Option<usize>,\n    pub rows: Option<usize>,\n    pub cols: Option<usize>,\n    pub row: Option<usize>,\n    pub col: Option<usize>,\n    pub live: Option<Live>,\n    pub bounds: Option<Bounds>,\n    pub selection: Option<Selection>,\n    pub labelled_by: Vec<String>,\n    pub described_by: Vec<String>,\n    pub controls: Vec<String>,\n    pub active_descendant: Option<String>,\n}",
+    "summary": "One thing on screen, such as a button or an item in a list, and what's inside it.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L287"
+  },
+  {
+    "slug": "element-connect_list",
+    "name": "Element::connect_list",
+    "short": "Element::connect_list",
+    "group": "Types",
+    "concept": "connect-list",
+    "signature": "pub fn connect_list(\n    &mut self,\n    list: Option<&Self>,\n    current: Option<&str>,\n    at_item: bool,\n) -> String",
+    "summary": "Connects a text field to the list that it filters, such as a command palette's search field and its results, and says where the focus belongs.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L458"
+  },
+  {
+    "slug": "element-new",
+    "name": "Element::new",
+    "short": "Element::new",
+    "group": "Types",
+    "concept": "element.new",
+    "signature": "pub fn new(role: Role, key: impl Into<String>) -> Self",
+    "summary": "An element with nothing but a role and a key, to fill in the rest of.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L483"
+  },
+  {
+    "slug": "live",
+    "name": "Live",
+    "short": "Live",
+    "group": "Types",
+    "concept": "type.live",
+    "signature": "pub enum Live {\n    Off,\n    Polite,\n    Assertive,\n}",
+    "summary": "How changes to an element are announced (§7.4).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L147"
+  },
+  {
+    "slug": "orientation",
+    "name": "Orientation",
+    "short": "Orientation",
+    "group": "Types",
+    "concept": "type.orientation",
+    "signature": "pub enum Orientation {\n    Horizontal,\n    Vertical,\n}",
+    "summary": "Which way an element runs (§7.3).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L137"
+  },
+  {
+    "slug": "popup",
+    "name": "Popup",
+    "short": "Popup",
+    "group": "Types",
+    "concept": "type.popup",
+    "signature": "pub enum Popup {\n    Menu,\n    Listbox,\n    Tree,\n    Grid,\n    Dialog,\n}",
+    "summary": "What an element opens (§7.3).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L121"
+  },
+  {
+    "slug": "role",
+    "name": "Role",
+    "short": "Role",
+    "group": "Types",
+    "concept": "type.role",
+    "signature": "pub enum Role {\n    Generic,\n    Group,\n    Region,\n    Heading,\n    Paragraph,\n    Text,\n    Separator,\n    Toolbar,\n    Document,\n    Log,\n    Status,\n    Alert,\n    Timer,\n    Figure,\n    Image,\n    Note,\n    Code,\n    Terminal,\n    Button,\n    Link,\n    Checkbox,\n    Radio,\n    RadioGroup,\n    Switch,\n    Textbox,\n    Searchbox,\n    Combobox,\n    Slider,\n    SpinButton,\n    ProgressBar,\n    Meter,\n    Scrollbar,\n    List,\n    ListItem,\n    Listbox,\n    Option,\n    Menu,\n    MenuBar,\n    MenuItem,\n    MenuItemCheckbox,\n    MenuItemRadio,\n    TabList,\n    Tab,\n    TabPanel,\n    Tree,\n    TreeItem,\n    Table,\n    Grid,\n    Row,\n    RowGroup,\n    Cell,\n    GridCell,\n    ColumnHeader,\n    RowHeader,\n    Dialog,\n    AlertDialog,\n    Tooltip,\n}",
+    "summary": "What an element is.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L10"
+  },
+  {
+    "slug": "selection",
+    "name": "Selection",
+    "short": "Selection",
+    "group": "Types",
+    "concept": "type.selection",
+    "signature": "pub struct Selection {\n    pub anchor: usize,\n    pub focus: usize,\n}",
+    "summary": "A caret, when both ends are the same, or a selection, counted in code points into an element's value (§7.8).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L159"
+  },
+  {
+    "slug": "selection-caret",
+    "name": "Selection::caret",
+    "short": "Selection::caret",
+    "group": "Types",
+    "concept": "caret",
+    "signature": "pub const fn caret(code_points: usize) -> Self",
+    "summary": "Describes a caret in an element's text, with nothing selected.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L169"
+  },
+  {
+    "slug": "selection-from_bytes",
+    "name": "Selection::from_bytes",
+    "short": "Selection::from_bytes",
+    "group": "Types",
+    "concept": "code-point-offset",
+    "signature": "pub fn from_bytes(value: &str, anchor: usize, focus: usize) -> Self",
+    "summary": "Converts indexes into `value`, the element's text, as `str` counts them.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L179"
+  },
+  {
+    "slug": "selection-to_bytes",
+    "name": "Selection::to_bytes",
+    "short": "Selection::to_bytes",
+    "group": "Types",
+    "concept": "string-index",
+    "signature": "pub fn to_bytes(self, value: &str) -> (usize, usize)",
+    "summary": "The anchor and the focus as indexes into `value`, the element's text.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/element.rs#L193"
+  },
+  {
+    "slug": "format",
+    "name": "format",
+    "short": "format",
+    "group": "Functions",
+    "concept": "format",
+    "signature": "pub fn format(tree: &Tree) -> String",
+    "summary": "Writes a tree out as it would be sent, for a test to compare, one element to a line, without a terminal (§11.5).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/format.rs#L20"
+  },
+  {
+    "slug": "one_line",
+    "name": "one_line",
+    "short": "one_line",
+    "group": "Functions",
+    "concept": "one-line",
+    "signature": "pub fn one_line(text: &str) -> String",
+    "summary": "Makes text fit for a label: one line, with only the words in it.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/text.rs#L40"
+  },
+  {
+    "slug": "split_text",
+    "name": "split_text",
+    "short": "split_text",
+    "group": "Functions",
+    "concept": "split-text",
+    "signature": "pub fn split_text(text: &str) -> Vec<&str>",
+    "summary": "Splits long text into parts that each fit into one label or one announcement.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/text.rs#L68"
+  },
+  {
+    "slug": "error",
+    "name": "Error",
+    "short": "Error",
+    "group": "Types",
+    "concept": "type.error",
+    "signature": "pub enum Error {\n    TooDeep,\n    TooManyNodes,\n    TooManyChildren,\n    TooLarge,\n    Write,\n}",
+    "summary": "Why a tree couldn't be sent.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/tree.rs#L177"
+  },
+  {
+    "slug": "presentation",
+    "name": "Presentation",
+    "short": "Presentation",
+    "group": "Types",
+    "concept": "type.presentation",
+    "signature": "pub enum Presentation {\n    Replace,\n    Supplement,\n}",
+    "summary": "What a tree does to the terminal's own text (§11.3).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/tree.rs#L54"
+  },
+  {
+    "slug": "region",
+    "name": "Region",
+    "short": "Region",
+    "group": "Types",
+    "concept": "type.region",
+    "signature": "pub struct Region {\n    pub rows: u16,\n    pub cursor: Option<u16>,\n}",
+    "summary": "The rows of the screen that an inline program draws in (§7.5).",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/tree.rs#L64"
+  },
+  {
+    "slug": "tree",
+    "name": "Tree",
+    "short": "Tree",
+    "group": "Types",
+    "concept": "type.tree",
+    "signature": "pub struct Tree {\n    pub root: Element,\n    pub focus: String,\n    pub region: Option<Region>,\n    pub presentation: Presentation,\n}",
+    "summary": "A program's whole interface, as it is on screen now.",
+    "source": "https://github.com/osc508/rust/blob/v0.5.1/src/tree.rs#L26"
+  }
+]
