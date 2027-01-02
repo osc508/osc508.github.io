@@ -32,6 +32,7 @@ group "Rules", description "Lines 1 to 5 of 12"
 
 ## Examples
 
+- [Scrolling Text](/examples/scrolling-text/)
 - [Scrollbar](/examples/scrollbar/)
 - [Scrollable Listbox](/examples/scrollable-listbox/)
 - [Markdown Reader](/examples/markdown-reader/)
@@ -55,9 +56,30 @@ Give the element that scrolls the `scroll_up` and `scroll_down` actions, and mak
 
 ## What To Send
 
-Send only the lines that are on the screen, and new ones when the user scrolls. Keep the same `key` for the same line, so that it's still the same element after the text has moved.
+Send the lines that are on the screen, with their `bounds`. Keep the same `key` for the same line, so that it's still the same element after the text has moved.
 
 Don't send the lines that came into view as an <Spec id="4-messages-from-the-program">announcement</Spec>. The focus is on the line that the user wants to hear.
+
+## Text That's Out Of View
+
+In a text that the user reads from start to end, such as a help page or a reply, send the lines that are out of view too:
+
+- Put them in the order that they're read, above or below the lines that are on the screen.
+- Leave out their `bounds`, because they have no place on the screen.
+- Give them the `scroll_into_view` action. When the program gets it, it scrolls until the line is on the screen, and leaves the focus where it is.
+
+Then a screen reader's own keys can go past the edge of the screen, and the text scrolls along. The [scrolling text example](/examples/scrolling-text/) does this.
+
+If the whole text is more than a tree can hold, send the part around the screen, and the next part as the user gets closer to it. For a list, `pos` and `size` are enough. Send only the items that are on the screen.
+
+## What Screen Readers Do
+
+The program's own arrow keys work the same way in all of the screen readers that have been tested. What the screen reader's own keys do is different:
+
+- **VoiceOver** reads the lines that are out of view with VO+Right Arrow and VO+Left Arrow, and the text scrolls along.
+- **Narrator** does too with its own keys, and the text scrolls along.
+- **NVDA** reads them with its object navigation. The text only scrolls along with the [OSC 508 add-on](https://github.com/osc508/nvda-addon).
+- **Orca** reads them with its object navigation, and the text scrolls along. Its flat review, on the numeric keypad, only goes through what was on the screen when it started.
 
 ## Which Role To Use
 

@@ -1,0 +1,60 @@
+import { Code, Demos } from "../../components/example.jsx";
+
+export const title = "Scrolling Text";
+export const description = "A poem that's longer than the screen in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
+
+# Scrolling Text Example
+
+This poem follows the [scrolling pattern](/patterns/scrolling/).
+This example illustrates a text that's longer than the screen, where the user can read all of it with the program's own keys or with the screen reader's. It's the start of The Raven, by Edgar Allan Poe.
+
+Up and Down move from line to line, Page Up and Page Down by a screen, and Home and End go to the first and the last line.
+
+## Demo Video
+
+<Demos example="scrolling-text" />
+
+## Every Line Is In The Tree
+
+The poem has 24 lines, and eight of them fit on the screen. Each one is a `text` element of its own, and all 24 are in the tree, in the order that they're read.
+
+Only the lines that are on the screen have `bounds`. Without them, a terminal knows that a line is out of view. All of the lines have the `scroll_into_view` action, which says that the program can show them.
+
+## When The User Presses Down
+
+The program moves the focus to the next line. If that one is below the screen, the text scrolls by as much as it takes to show it. The screen reader reads the line that gets the focus.
+
+## When The Screen Reader Moves By Itself
+
+Screen readers have keys of their own for going through what's on the screen, such as VO+Right Arrow in VoiceOver. The program never gets those keys, and its focus doesn't move.
+
+When the screen reader gets to a line that's out of view, the terminal sends `scroll_into_view` with that line's key. The program does the same as for Down, except that it leaves the focus where it is. If it moved the focus too, the line could be read twice.
+
+The next time that the user presses Down, the focus goes on from where it was, and the text scrolls back to it.
+
+## Keys That Stay The Same
+
+A line's `key` is its number in the whole poem, not its row on the screen. So line 10 is the same element before and after the text has scrolled, and a screen reader that's on it stays there.
+
+## Example Code
+
+<Code example="scrolling-text" />
+
+## Example OSC 508 Accessibility Tree
+
+In the scrolling text example above, when the user has pressed Down eight times, the OSC 508 accessibility tree sent from the program to the terminal looks like this. Lines 2 to 9 have `bounds`. The last 13 lines are left out here.
+
+```tree
+region "The Raven", description "Lines 2 to 9 of 24"
+  text "Once upon a midnight dreary, while I pondered, weak and weary,"
+  text "Over many a quaint and curious volume of forgotten lore—"
+  text "While I nodded, nearly napping, suddenly there came a tapping,"
+  text "As of some one gently rapping, rapping at my chamber door."
+  text "“’Tis some visitor,” I muttered, “tapping at my chamber door—"
+  text "Only this and nothing more.”"
+  text "Ah, distinctly I remember it was in the bleak December;"
+  text "And each separate dying ember wrought its ghost upon the floor."
+  text "Eagerly I wished the morrow;—vainly I had sought to borrow", focused
+  text "From my books surcease of sorrow—sorrow for the lost Lenore—"
+  text "For the rare and radiant maiden whom the angels name Lenore—"
+```

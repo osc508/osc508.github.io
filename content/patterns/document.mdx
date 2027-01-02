@@ -79,7 +79,7 @@ On web pages, many screen reader users press H to go from heading to heading. In
 - H moves to the next heading, and Shift+H to the previous one.
 - Page Down and Page Up show the next and the previous page, and move to the first part on it.
 
-A screen reader's own keys for headings, such as VO+Command+H in VoiceOver, only find the ones that are on the screen. The program's own H finds them all.
+A screen reader's own keys for headings, such as VO+Command+H in VoiceOver, only find the ones that are in the tree. The program's own H finds them all.
 
 A screen reader reads the part that the focus moves to. If the keys only scroll and the focus stays where it is, there's nothing new for it to read.
 
@@ -87,7 +87,7 @@ The parts don't do anything when the user presses Enter, so they don't need a `c
 
 ## Long Documents
 
-Only put what's on the screen in the tree, and send a new tree when the user scrolls. Say which part it is in the region's `description`, such as "Lines 1 to 11 of 18".
+Say which part is on the screen in the region's `description`, such as "Lines 1 to 11 of 18", and send a new tree when the user scrolls. The [scrolling pattern](/patterns/scrolling/#text-thats-out-of-view) says what to send for the parts that are out of view.
 
 When the focus moves to a part that isn't on the screen yet, scroll until it is.
 
