@@ -74,11 +74,12 @@ If the whole text is more than a tree can hold, send the part around the screen,
 
 ## What Screen Readers Do
 
-The program's own arrow keys work the same way in all of the screen readers that have been tested. What the screen reader's own keys do is different:
+With the program's own Up and Down keys, NVDA, JAWS and Narrator read each line once. What the screen reader's own keys do is different:
 
 - **VoiceOver** reads the lines that are out of view with VO+Right Arrow and VO+Left Arrow, and the text scrolls along.
 - **Narrator** does too with its own keys, and the text scrolls along.
 - **NVDA** reads them with its object navigation. The text only scrolls along with the [OSC 508 add-on](https://github.com/osc508/nvda-addon).
+- **JAWS** reads them with its touch cursor, and the text scrolls along.
 - **Orca** reads them with its object navigation, and the text scrolls along. Its flat review, on the numeric keypad, only goes through what was on the screen when it started.
 
 ## Which Role To Use
