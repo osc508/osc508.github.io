@@ -1,11 +1,11 @@
-import { Code, Demos } from "../../components/example.jsx";
+import { Code, Demos, Spec } from "../../components/example.jsx";
 
 export const title = "Scrollbar";
 export const description = "The rules of a garden with a scrollbar in the terminal, with demos in different screen readers and its code in Rust, Go, TypeScript, Python, C#, Java, Ruby and C.";
 
 # Scrollbar Example
 
-This page of rules follows the [scrollbar pattern](/patterns/scrollbar/).
+This page of rules follows the [scrolling pattern](/patterns/scrolling/).
 This example illustrates a text that's longer than the screen, with a scrollbar next to it. Up, Down, Page Up, Page Down, Home and End work in both. Tab moves between the two.
 
 ## Demo Video
@@ -17,6 +17,36 @@ This example illustrates a text that's longer than the screen, with a scrollbar 
 There are 12 lines, and five of them fit. The text's description says which ones they are, such as "Lines 1 to 5 of 12". The scrollbar's number is how many lines are above those, so it goes from 0 to 7.
 
 In the text, the arrow keys move from line to line, and the text scrolls when the next line isn't on the screen. On the scrollbar, they scroll by one line each time.
+
+## The Scrollbar
+
+The role is `scrollbar`, as in [ARIA](https://www.w3.org/TR/wai-aria-1.2/#scrollbar). W3C has no pattern for it, because browsers have scrollbars of their own.
+
+- The label says what it scrolls, which is "Rules".
+- `controls` has the id of what it scrolls.
+- `num` is how many lines are above the screen, `min` is 0, and `max` is the most there can be. With 12 lines and 5 of them on the screen, `max` is 7.
+- `step` is how far one press of an arrow key moves it.
+- The `increment` and `decrement` actions move it without the keyboard.
+
+Don't use the size of the handle, or its row on the screen. Those are about the drawing.
+
+A scrollbar that only shows where the user is, and can't be moved, is decoration and <Spec id="77-what-to-include">stays out of the tree</Spec>.
+
+## Using The Keyboard
+
+When the scrollbar has the focus, Up and Down move it by one line, Page Up and Page Down by a screen, and Home and End go to the top and the bottom.
+
+A scrollbar that can be used only with the mouse is fine too, as long as the keys work in the text. Then Tab doesn't need to stop at it.
+
+## What To Send When It Moves
+
+Send its new `num`, and keep the focus on the scrollbar. Don't send the lines that came into view as an <Spec id="4-messages-from-the-program">announcement</Spec>. The user can go back to the text to read them.
+
+## What Screen Readers Say
+
+In tests with this example, all five said the scrollbar's name, "Rules", and that it's a scroll bar. They also said its number. After each key, four of them only said the new one, such as "1", and JAWS said nothing.
+
+Narrator said the first number as a percentage, "scroll bar at 0%", and Orca said it both ways, "Rules scroll bar 0 0 percent". NVDA and Orca read the description of the text when the user goes back to it, such as "Lines 3 to 7 of 12", so that's where to say which lines are on the screen.
 
 ## Example Code
 

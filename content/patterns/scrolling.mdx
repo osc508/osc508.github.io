@@ -1,0 +1,72 @@
+import { Art, Spec } from "../../components/example.jsx";
+
+export const title = "Scrolling Pattern";
+export const description = "How to deliver text and lists that scroll in a terminal program using OSC 508";
+
+# Scrolling Pattern
+
+A text or a list scrolls when it's longer than the space that it has on the screen. The user has to be able to reach all of it, and to know which part is showing.
+
+<Art alt="Five lines of a garden's rules, with a scrollbar on the right. Its handle is at the top.">
+
+```
+Welcome to the community garden.           █
+Each plot is 3 metres by 4.                █
+Plots are given out in March.              │
+Water your plot in the morning.            │
+The shed has tools for everybody.          │
+```
+
+</Art>
+
+The element that scrolls says which part is on the screen, and has actions for scrolling. In ARIA there's no role or pattern for this, because browsers scroll by themselves. In the terminal, the program does it.
+
+```tree
+group "Rules", description "Lines 1 to 5 of 12"
+  text "Welcome to the community garden."
+  text "Each plot is 3 metres by 4."
+  text "Plots are given out in March."
+  text "Water your plot in the morning."
+  text "The shed has tools for everybody."
+```
+
+## Examples
+
+- [Scrollbar](/examples/scrollbar/)
+- [Scrollable Listbox](/examples/scrollable-listbox/)
+- [Markdown Reader](/examples/markdown-reader/)
+
+## Let The Arrow Keys Reach Everything
+
+Move the focus from line to line, or from part to part, with Up and Down. When the next one isn't on the screen, scroll until it is. A screen reader reads what the focus moves to, so the user hears each part as they get to it.
+
+If the keys only scroll and the focus stays where it is, there's nothing new for the screen reader to read.
+
+Page Up, Page Down, Home and End should work as well, and move the focus to a part that's on the screen after the jump.
+
+## Scrolling Without The Keyboard
+
+Give the element that scrolls the `scroll_up` and `scroll_down` actions, and make them do the same as Page Up and Page Down. Then screen readers and AI agents can scroll without the keyboard.
+
+## Say Which Part Is Showing
+
+- **In a list,** each item has its position. `pos` and `size` say that this is item 40 of 200.
+- **In a text,** put it in the `description` of the element that scrolls, such as "Lines 1 to 5 of 12". NVDA and Orca read it when the user comes back to the text.
+
+## What To Send
+
+Send only the lines that are on the screen, and new ones when the user scrolls. Keep the same `key` for the same line, so that it's still the same element after the text has moved.
+
+Don't send the lines that came into view as an <Spec id="4-messages-from-the-program">announcement</Spec>. The focus is on the line that the user wants to hear.
+
+## Which Role To Use
+
+A list of things to choose from is a [listbox](/patterns/listbox/). For a text with headings and paragraphs, the [document pattern](/patterns/document/) says which roles the parts have. Put plain lines in a `group`.
+
+Don't use the `document` role for any of them if the arrow keys move from line to line. When this was tested, Orca switched to its browse mode there and used the arrow keys itself, so they never reached the program.
+
+## Scrollbars
+
+Many scrollbars in the terminal only show where the user is. Those are decoration, and they <Spec id="77-what-to-include">stay out of the tree</Spec>. A scrollbar is only an element if the user can move it, with the mouse or the keyboard.
+
+Nobody should have to use the scrollbar. Everything above still has to work in the text itself. The [scrollbar example](/examples/scrollbar/) says what to send for one.
