@@ -65,7 +65,8 @@ const readers = [
 ];
 
 // A video of the example with each screen reader. A reader without one yet says so.
-export function Demos({ example }) {
+// windows is the terminal of the videos on Windows, if it isn't Windows Terminal.
+export function Demos({ example, windows = "Windows Terminal" }) {
   const tabs = readers.map(([name, terminal]) => {
     const file = `/assets/examples/${example}/${name.toLowerCase()}`;
     const has = (extension) => existsSync(`public${file}.${extension}`);
@@ -75,7 +76,7 @@ export function Demos({ example }) {
         <video controls preload="metadata" width="960" height="540" src={`${file}.mp4`} poster={`${file}.jpg`} aria-label={`Demo with ${name}`}>
           {has("vtt") && <track kind="captions" srcLang="en" label="What it says" src={`${file}.vtt`} />}
         </video>
-        <p>{name} in {terminal}.</p>
+        <p>{name} in {terminal === "Windows Terminal" ? windows : terminal}.</p>
       </>
     ) };
   });
