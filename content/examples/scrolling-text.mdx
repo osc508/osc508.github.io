@@ -30,6 +30,8 @@ Screen readers have keys of their own for going through what's on the screen, su
 
 When the screen reader gets to a line that's out of view, the terminal sends `scroll_into_view` with that line's key. The program does the same as for Down, except that it leaves the focus where it is. If it moved the focus too, the line could be read twice.
 
+NVDA doesn't tell the terminal where its object navigation is. It still reads every line, but the text only scrolls along with the [OSC 508 add-on for NVDA](https://github.com/osc508/nvda-addon). The [scrolling pattern](/patterns/scrolling/) has the details for each screen reader.
+
 The next time that the user presses Down, the focus goes on from where it was, and the text scrolls back to it.
 
 ## Keys That Stay The Same
