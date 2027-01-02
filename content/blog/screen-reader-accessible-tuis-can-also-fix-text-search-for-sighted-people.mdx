@@ -11,7 +11,7 @@ export const image = { url: "/assets/blog/call-me-ishmael.jpg", width: 960, heig
 
 Search in TUIs has been broken since forever. Terminals lack a means of exposing off-screen content to their search functionality, so you can search for a string you know appears earlier in e.g. your OpenCode session and get 0 results anyway. OSC 508's screen reader accessibility work offers a potential solution to this longstanding usability problem.
 
-Here's an OpenCode session containing the full first chapter of Moby Dick. A text search for “Call me Ishmael” is performed. A result is found, and the conversation is automatically scrolled up to display it.
+Here's an OpenCode session containing the full first chapter of Moby Dick. A text search for “Call me Ishmael” is performed. A result is found despite that string being offscreen at the time of the search, and the conversation is automatically scrolled up to display it.
 
 <figure>
   <video controls preload="metadata" width="960" height="540" src="/assets/blog/call-me-ishmael.mp4" poster="/assets/blog/call-me-ishmael.jpg" aria-label="Demo of searching for “call me Ishmael” in OpenCode" />
