@@ -65,8 +65,9 @@ const readers = [
 ];
 
 // A video of the example with each screen reader. A reader without one yet says so.
-// windows is the terminal of the videos on Windows, if it isn't Windows Terminal.
-export function Demos({ example, windows = "Windows Terminal" }) {
+// mac and windows are the terminals of the videos there, if they aren't the usual ones.
+export function Demos({ example, mac = "Ghostty on macOS", windows = "Windows Terminal" }) {
+  const terminals = { "Ghostty on macOS": mac, "Windows Terminal": windows };
   const tabs = readers.map(([name, terminal]) => {
     const file = `/assets/examples/${example}/${name.toLowerCase()}`;
     const has = (extension) => existsSync(`public${file}.${extension}`);
@@ -76,7 +77,7 @@ export function Demos({ example, windows = "Windows Terminal" }) {
         <video controls preload="metadata" width="960" height="540" src={`${file}.mp4`} poster={`${file}.jpg`} aria-label={`Demo with ${name}`}>
           {has("vtt") && <track kind="captions" srcLang="en" label="What it says" src={`${file}.vtt`} />}
         </video>
-        <p>{name} in {terminal === "Windows Terminal" ? windows : terminal}.</p>
+        <p>{name} in {terminals[terminal] ?? terminal}.</p>
       </>
     ) };
   });
