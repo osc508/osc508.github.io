@@ -1,0 +1,30 @@
+import { Posted } from "../../components/posts.jsx";
+
+export const title = "Screen reader accessible TUIs can also fix text search for sighted people";
+export const description = "Two parts of OSC 508 that were made for screen readers also let Cmd+F find text that has scrolled out of view.";
+export const date = "2027-01-02";
+export const image = { url: "/assets/blog/call-me-ishmael.jpg", width: 960, height: 540, alt: "OpenCode in a terminal, scrolled up to the start of Moby Dick. A search for “call me ishmael” has one result, and “Call me Ishmael” is highlighted." };
+
+# Screen reader accessible TUIs can also fix text search for sighted people
+
+<Posted date={date} />
+
+Search in TUIs has been broken since forever. Terminals lack a means of exposing off-screen content to their search functionality, so you can search for a string you know appears earlier in e.g. your OpenCode session and get 0 results anyway. OSC 508's screen reader accessibility work offers a potential solution to this longstanding usability problem.
+
+Here's an OpenCode session containing the full first chapter of Moby Dick. A text search for “Call me Ishmael” is performed. A result is found despite that string being offscreen at the time of the search, and the conversation is automatically scrolled up to display it.
+
+<figure>
+  <video controls preload="metadata" width="960" height="540" src="/assets/blog/call-me-ishmael.mp4" poster="/assets/blog/call-me-ishmael.jpg" aria-label="Demo of searching for “call me Ishmael” in OpenCode" />
+</figure>
+
+The above is possible thanks to screen reader accessibility work in [OSC 508 spec version 0.3.29](/specification/0.3.29/), which [Ectoplasm](/downloads/ectoplasm/) already supports.
+
+In order for screen reader users to be able to navigate scrollable text content in an intuitive way, it's necessary to provide off-screen content inside the accessibility tree. And in order for the UI to update appropriately as people navigate, we need to scroll content into view as it's read.
+
+I've been publicly thinking through and working on this accessibility problem in [a GitHub discussion](https://github.com/orgs/osc508/discussions/62) since New Year's Day. This morning I arrived at solutions for all five supported screen readers. It was a tough one, and in NVDA it requires the installation of a newly created [OSC 508 add-on](https://github.com/osc508/nvda-addon).
+
+Once the accessibility problem was fixed, it hit me that it also addresses the search problem sighted people have been complaining about in TUIs for years. The off-screen content and the means to scroll it into view are the exact missing ingredients that have prevented anyone from delivering a working search feature in a terminal.
+
+The poor accessibility of the terminal has always been a problem for everyone. The same underlying problem manifests differently if you're not disabled but you're still affected by it.
+
+That's why I think it can be helpful to think of accessibility as a software quality issue. Enabling TUIs to become more accessible is an opportunity for us to raise the quality ceiling for the entire terminal ecosystem. This quality ceiling issue has been a structural limiting factor on usability, and this example shows how OSC 508 can provide the necessary leverage to unleash that potential.

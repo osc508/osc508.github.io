@@ -19,11 +19,11 @@ Here's an OpenCode session containing the full first chapter of Moby Dick. A tex
 
 The above is possible thanks to screen reader accessibility work in [OSC 508 spec version 0.3.29](/specification/0.3.29/), which [Ectoplasm](/downloads/ectoplasm/) already supports.
 
-In order for screen reader users to be able to navigate scrollable text content in an intuitive way, it's necessary to provide off-screen content inside the accessibility tree. And in order for the UI to update appropriately as people navigate, we need to scroll content into view as it's read. That's what the spec's `scroll_into_view` action is for.
+In order for screen reader users to be able to navigate scrollable text content in an intuitive way, it's necessary to provide off-screen content inside the accessibility tree. And in order for the UI to update appropriately as people navigate, we need to scroll content into view as it's read.
 
 I've been publicly thinking through and working on this accessibility problem in [a GitHub discussion](https://github.com/orgs/osc508/discussions/62) since New Year's Day. This morning I arrived at solutions for all five supported screen readers. It was a tough one, and in NVDA it requires the installation of a newly created [OSC 508 add-on](https://github.com/osc508/nvda-addon).
 
-Once the accessibility problem was fixed, it hit me that it also addresses the search problem sighted people have been complaining about in TUIs for years.
+Once the accessibility problem was fixed, it hit me that it also addresses the search problem sighted people have been complaining about in TUIs for years. The off-screen content and the means to scroll it into view are precisely the missing ingredients that have until now prevented anyone from delivering a search feature in a terminal that fully meets user expectations.
 
 The poor accessibility of the terminal has always been a problem for everyone. The same underlying problem manifests differently if you're not disabled but you're still affected by it.
 
